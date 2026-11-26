@@ -75,7 +75,6 @@ const GridToMap: React.FC<{ t: number }> = ({ t }) => {
       <div style={{ position: 'absolute', left: CARD.x + 36, top: CARD.y + 36, opacity: cardIn * (1 - p(t, T.grow, T.grow + 0.15)), transform: `translateY(${(1 - cardIn) * 24}px)` }}>
         <GoldBar style={{ marginBottom: 18 }} />
         <Label>Harta creierului</Label>
-        <Label style={{ marginTop: 6, color: B.c.charcoal }}>Evaluare EEG</Label>
       </div>
       {/* full-screen texts */}
       {fs && (
@@ -95,7 +94,7 @@ const GridToMap: React.FC<{ t: number }> = ({ t }) => {
       {fs && <MapImage name="map1_alerta" box={WINDOW} view={view} bg={B.c.cream} reveal={(r, c) => p(t, fillAt(r, c), fillAt(r, c) + 0.3)} style={{ opacity: winK }} />}
       {fs && (
         <div style={{ position: 'absolute', left: WINDOW.x, top: WINDOW.y + WINDOW.h + 40, opacity: p(t, 11.2, 11.6) }}>
-          <Note tone="navy">Hartă EEG reală · exemplu anonimizat</Note>
+          <Note tone="navy">Hartă reală · exemplu anonimizat</Note>
         </div>
       )}
       {/* outline circles: draw in the card, then fly to the window grid, then fade as the real circles fill */}
@@ -124,7 +123,7 @@ const OpenQuestion: React.FC<{ t: number }> = ({ t }) => {
   return (
     <>
       <Card start={T.back} end={T.qOut} x={1224} y={160} w={600} h={560} from="right">
-        <Label>Hartă EEG reală · exemplu</Label>
+        <Label>Hartă reală · exemplu</Label>
       </Card>
       <MapImage name="map1_alerta" box={{ ...box, y: box.y + 56 }} bg={B.c.cream} style={{ ...enter(k, 'right') }} />
       <div style={{ position: 'absolute', left: 1260, top: 600, width: 528, ...enter(Math.min(k, qk), 'up') }}>

@@ -112,7 +112,7 @@ const Lesson: React.FC = () => {
         <RowBracket name={MAP} box={BOX} view={VIEW} r0={0} r1={0} k={p(t, W.sus, W.sus + 0.45)} />
         <RowBracket name={MAP} box={BOX} view={VIEW} r0={4} r1={4} k={p(t, W.jos, W.jos + 0.45)} />
       </AbsoluteFill>
-      <Note style={{ position: 'absolute', left: BOX.x, top: 790, opacity: kWin }}>Hartă EEG reală · exemplu anonimizat</Note>
+      <Note style={{ position: 'absolute', left: BOX.x, top: 790, opacity: kWin }}>Hartă reală · exemplu anonimizat</Note>
 
       {/* axis band: Hz ranges aligned on the rows + slow→fast arrow */}
       <div style={{ position: 'absolute', left: 612, width: 80, top: ROW_Y[0] - 62, textAlign: 'right', ...sans(24, 600, B.c.sage), ...enter(p(t, 23.95, 24.3), 'left', 12) }}>Hz</div>
