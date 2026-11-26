@@ -11,7 +11,18 @@ import fs from 'node:fs';
 const [mode = 'sheet', ...rest] = process.argv.slice(2);
 const root = path.dirname(new URL(import.meta.url).pathname);
 const out = path.join(root, 'out'); fs.mkdirSync(out, { recursive: true });
-const browserExecutable = process.env.CHROME_PATH || '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell';
+// Headless Chromium: CHROME_PATH, else the newest Playwright headless shell in /opt/pw-browsers (its folder name changes between containers).
+const findShell = () => {
+  const base = '/opt/pw-browsers';
+  if (!fs.existsSync(base)) return undefined;
+  for (const d of fs.readdirSync(base).filter((n) => n.startsWith('chromium_headless_shell-')).sort().reverse()) {
+    for (const rel of ['chrome-headless-shell-linux64/chrome-headless-shell', 'chrome-linux/headless_shell']) {
+      const f = path.join(base, d, rel);
+      if (fs.existsSync(f)) return f;
+    }
+  }
+};
+const browserExecutable = process.env.CHROME_PATH || findShell();
 const serveUrl = await bundle({ entryPoint: path.join(root, 'src/index.tsx'), publicDir: path.join(root, 'public'), outDir: process.env.BUNDLE_DIR || undefined });
 const composition = await selectComposition({ serveUrl, id: 'VSL', browserExecutable });
 const FPS = composition.fps;
