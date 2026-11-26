@@ -16,7 +16,14 @@ export const cameraAt = (t: number) => {
   return { scale: c.f + (c.t - c.f) * k, ax: c.ax, ay: c.ay };
 };
 // Soft colour patches over leftover monitor UI (source-frame coordinates, inside the camera transform; colour sampled from the bar).
-const PATCHES = [{ s: 95.067, e: 96.70, x: 1760, y: 748, w: 260, h: 72, color: 'rgb(84,95,107)' }];
+// Title-bar strip: the blur baked into vsl.mp4 ends at frame 2899, but the map cover (ex5_map, 96.68) fades in over 0.3 s,
+// so a file name with date/time showed for frames 2900–2903. The strip follows the bar's slope and holds until the cover is opaque.
+type Patch = { s: number; e: number; x: number; y: number; w: number; h: number; color: string; rot?: number };
+const PATCHES: Patch[] = [
+  { s: 95.067, e: 96.65, x: 1760, y: 748, w: 260, h: 72, color: 'rgb(84,95,107)' },
+  { s: 96.65, e: 97.05, x: 1715, y: 730, w: 320, h: 112, color: 'rgb(84,95,107)' },  // baked blur gone: cover the watermark + zoom bar fully
+  { s: 96.65, e: 97.05, x: 972, y: 167, w: 970, h: 54, color: 'rgb(72,84,95)', rot: -3.4 },
+];
 export const Footage: React.FC = () => {
   const t = useT();
   if (t >= VIDEO_END + 0.5) return null;
@@ -25,7 +32,7 @@ export const Footage: React.FC = () => {
     <AbsoluteFill style={{ transform: `scale(${scale})`, transformOrigin: `${ax}px ${ay}px` }}>
       <OffthreadVideo src={staticFile('vsl.mp4')} muted />
       {PATCHES.filter((q) => t >= q.s && t < q.e).map((q, i) => (
-        <div key={i} style={{ position: 'absolute', left: q.x, top: q.y, width: q.w, height: q.h, background: q.color, borderRadius: 20, filter: 'blur(10px)' }} />
+        <div key={i} style={{ position: 'absolute', left: q.x, top: q.y, width: q.w, height: q.h, background: q.color, borderRadius: 20, filter: 'blur(10px)', transform: q.rot ? `rotate(${q.rot}deg)` : undefined, transformOrigin: '0% 50%' }} />
       ))}
     </AbsoluteFill>
   );

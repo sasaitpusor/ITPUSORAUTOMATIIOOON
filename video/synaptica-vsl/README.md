@@ -36,12 +36,21 @@ Pentru randări repetate, setează `BUNDLE_DIR` la un singur folder: altfel fiec
 
 **Export complet: folosește `./render_chunks.sh overlay`.** Scriptul randează în bucăți de 30 s, fiecare într-un proces separat, cu reîncercări, apoi le lipește fără re-encodare și verifică numărul de cadre. Exportul dintr-o bucată (`node render.mjs full`) poate pica după câteva minute cu „Failed to fetch …/proxy?src=…vsl.mp4 … disk space is low” (OffthreadVideo), chiar dacă discul are loc.
 
-Sunetul final: limitator cu supraeșantionare înainte de AAC, ca vârful real să rămână sub −1,5 dBFS după codare. Se adaugă și pad până la durata video, ca să nu se piardă ultimele cadre:
+**Masterul final.** Se face într-o singură codare, cu trei reglaje:
+
+- **Imagine:** Remotion scoate `yuvj420p` full range cu matrice BT.601. Masterul se convertește la BT.709 limited (standardul web), cu etichete explicite. Altfel, playerele care ignoră marcajul full range întunecă bleumarinul și ard cremul.
+- **Sunet:** limitator cu supraeșantionare înainte de AAC, ca vârful real să rămână sub −1,5 dBFS după codare. `latency=true` compensează întârzierea de 2 ms a limitatorului.
+- **Durată:** `apad` umple sunetul până la durata video, în loc de `-shortest`, care tăia ultimele 3 cadre.
 
 ```bash
-AF="aresample=192000,alimiter=limit=0.7943:attack=2:release=60:level=false,aresample=48000,apad=whole_dur=229.7"
-ffmpeg -i out/overlay.mp4 -i vsl_audio_final.wav -map 0:v -map 1:a -c:v copy -af "$AF" -c:a aac -b:a 192k -ar 48000 -t 229.7 -movflags +faststart final.mp4
+VF="scale=in_color_matrix=bt601:out_color_matrix=bt709:in_range=full:out_range=limited:flags=accurate_rnd+full_chroma_int,format=yuv420p"
+AF="aresample=192000,alimiter=limit=0.7943:attack=2:release=60:level=false:latency=true,aresample=48000,apad=whole_dur=229.7"
+ffmpeg -i out/overlay.mp4 -i vsl_audio_final.wav -map 0:v -map 1:a -vf "$VF" -c:v libx264 -preset slow -crf 16 -profile:v high -g 60 \
+  -color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 \
+  -af "$AF" -c:a aac -b:a 192k -ar 48000 -t 229.7 -movflags +faststart final.mp4
 ```
+
+Patch-urile UI din `src/core/core.tsx` țin până la 97,05 s. Blur-ul inclus în `vsl.mp4` se oprește la cadrul 2899, iar cardul cu harta 5 intră treptat (0,3 s). Fără patch-uri, la cadrele 2900–2903 s-ar vedea numele fișierului clientului, cu dată și oră.
 
 ## Licență
 
