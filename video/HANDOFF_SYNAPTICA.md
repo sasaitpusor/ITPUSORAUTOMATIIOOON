@@ -119,8 +119,13 @@ Encode pentru Remotion: `-c:v libx264 -crf 14 -g 15 -pix_fmt yuv420p -color_prim
 - **v3:** plus 2 inserturi animate pe tot ecranul. 7,2–11,4 s: harta creierului pe hârtie (senzori → semnal → foaie printată). 20,8–24,8 s: „O evaluare simplă.” în 3 pași + „Fără nicio obligație”.
 - **Decizii:** fraza „trebuie să repare” rămâne așa; „exact” rămâne în voce, dar nu apare pe ecran.
 
-### 5.2 VSL „Ce se întâmplă la o hartă a creierului” (landing page, 16:9), livrat v2
+### 5.2 VSL „Ce se întâmplă la o hartă a creierului” (landing page, 16:9), livrat v3
 - **Fișiere finale** (trimise utilizatorului; în scratchpad doar dacă mai există): `Synaptica_VSL_harta_creierului_16x9_v2.mp4` (1920×1080, 3:49,7, 254 MB, −14,1 LUFS) și `Synaptica_VSL_preview_720p_v2.mp4` (28 MB).
+- **v3 (26 nov.):**
+  - **Ce s-a schimbat:** „EEG” scos din textele de pe ecran din primele ~45 s, la cererea clientului. Acum apar „Harta creierului”, „Hartă reală · exemplu anonimizat” și „Hartă reală · exemplu”. Peticele de la 1:36,67–1:37,05 sunt reparate: la v2 se vedeau 3–4 cadre cu numele fișierului unei hărți, cu dată și oră.
+  - **Fișiere:** `Synaptica_VSL_harta_creierului_16x9_v3.mp4` (BT.709 limited, 207 MB, −14,2 LUFS, vârf real −1,8 dBFS) și `…_v3_preview720.mp4` (31 MB).
+  - **„EEG” rămas pe ecran (întrebare deschisă la client):** 2:25,9–2:32,5 „EVALUARE EEG” (ch05.tsx, eticheta cardului „Harta ta”); 2:36,7–2:38,2 „pornind de la harta ta EEG” (ch05.tsx); 3:42,5–3:45,0 „Programăm evaluarea EEG” (ch07.tsx, pasul 3). Vocea nu spune „EEG”.
+  - **Notat, neschimbat:** pe hărțile 3 și 4, lângă cercul de 45 Hz, se vede foarte slab o urmă de „Activate Windows”, din screenshot-urile originale. Nu am retușat-o, ca să nu modific pixeli din harta reală.
 - **Cod:** `video/synaptica-vsl/` (vezi `README.md`). Capitolele, în timpi de ieșire:
 
 | Cap. | Fișier | Timp | Conținut |
