@@ -27,11 +27,21 @@ Animațiile explicative stau peste Rebeca, iar unele scene acoperă tot ecranul.
 npm ci
 # public/: vsl.mp4 (tăietura SDR, 1920×1080, 6756 cadre), broll_{cabluri,harta,neurofeedback}.mp4, maps/*.png
 node render.mjs sheet verificare 12 47 90 180      # planșă de cadre → out/verificare.jpg
-node render.mjs full                               # out/overlay.mp4 (fără sunet)
-ffmpeg -i out/overlay.mp4 -i vsl_audio_final.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart final.mp4
+./render_chunks.sh overlay                         # out/overlay.mp4 (fără sunet), pe bucăți, vezi mai jos
+node render.mjs full 20 21.5 test                  # o bucată scurtă → out/test.mp4
+# sunetul: comanda ffmpeg de mai jos (limitator + pad)
 ```
 
 Pentru randări repetate, setează `BUNDLE_DIR` la un singur folder: altfel fiecare bundle copiază `public/` într-un folder temporar nou.
+
+**Export complet: folosește `./render_chunks.sh overlay`.** Scriptul randează în bucăți de 30 s, fiecare într-un proces separat, cu reîncercări, apoi le lipește fără re-encodare și verifică numărul de cadre. Exportul dintr-o bucată (`node render.mjs full`) poate pica după câteva minute cu „Failed to fetch …/proxy?src=…vsl.mp4 … disk space is low” (OffthreadVideo), chiar dacă discul are loc.
+
+Sunetul final: limitator cu supraeșantionare înainte de AAC, ca vârful real să rămână sub −1,5 dBFS după codare. Se adaugă și pad până la durata video, ca să nu se piardă ultimele cadre:
+
+```bash
+AF="aresample=192000,alimiter=limit=0.7943:attack=2:release=60:level=false,aresample=48000,apad=whole_dur=229.7"
+ffmpeg -i out/overlay.mp4 -i vsl_audio_final.wav -map 0:v -map 1:a -c:v copy -af "$AF" -c:a aac -b:a 192k -ar 48000 -t 229.7 -movflags +faststart final.mp4
+```
 
 ## Licență
 
