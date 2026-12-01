@@ -67,59 +67,72 @@
   "picks": [
    [
     "0306",
-    0.8,
-    4.66
+    0.85,
+    4.95
    ],
    [
     "0306",
-    11.45,
-    16.06
+    11.55,
+    16.25
    ],
    [
     "0306",
-    17.38,
-    24.34
+    24.95,
+    28.95
    ],
    [
     "0306",
-    42.1,
-    45.9
+    42.4,
+    46.25
    ],
    [
     "0306",
-    47.4,
-    50.8
+    51.05,
+    53.85
    ],
    [
     "0306",
-    55.4,
-    60.5
+    61.4,
+    64.4
    ],
    [
     "0306",
-    65.05,
-    68.73
+    69.2,
+    72.55
    ],
    [
     "0306",
-    72.85,
-    77.3
+    77.75,
+    81.65
    ],
    [
     "0306",
-    84.1,
-    88.0
+    88.4,
+    92.1
    ],
    [
     "0306",
-    95.9,
-    97.9
+    96.3,
+    98.2
    ],
    [
     "0306",
     107.15,
-    110.93
+    111.2
    ]
+  ],
+  "rebeca_text": [
+   "Când fluxul de gânduri nu se mai oprește deloc, simți că o iei raznă.",
+   "Un gând negativ lăsat să crească prea mult poate deveni o problemă reală.",
+   "O întrebare fără răspuns te poate ține treaz toată noaptea.",
+   "La Sinaptica Cluj te ajutăm să ieși din acest cerc vicios.",
+   "Și să îți schimbi automatismele de gândire.",
+   "Metoda noastră nu vine să-ți pună ce ai în cap.",
+   "Ci îi dă creierului tău flexibilitatea de care are nevoie.",
+   "Ca să iasă din blocaje și să se mai odihnească din când în când.",
+   "Creierul nu este împotriva ta, însă are nevoie de ghidajul tău.",
+   "Te putem ghida spre o schimbare.",
+   "Lasă-ne un mesaj, te așteptăm în Cluj la Sinaptica. Ai grijă de mintea ta!"
   ]
  },
  "R3": {
@@ -127,84 +140,102 @@
   "picks": [
    [
     "0307",
-    19.55,
-    22.52
+    19.62,
+    22.8
    ],
    [
     "0307",
-    27.0,
-    29.86
+    27.12,
+    30.08
    ],
    [
     "0307",
-    33.25,
-    35.1
+    33.45,
+    35.45
    ],
    [
     "0307",
-    38.45,
-    40.0
+    38.4,
+    40.51
    ],
    [
     "0307",
-    46.05,
-    48.84
+    46.43,
+    49.05
    ],
    [
     "0307",
-    64.2,
-    68.52
+    64.3,
+    68.9
    ],
    [
     "0307",
-    74.7,
-    78.96
+    74.57,
+    79.42
    ],
    [
     "0307",
-    82.15,
-    84.04
+    82.05,
+    84.26
    ],
    [
     "0307",
-    88.3,
-    90.95
+    88.47,
+    91.15
    ],
    [
     "0307",
-    112.3,
-    115.78
+    129.59,
+    133.48
    ],
    [
     "0307",
-    143.8,
-    146.1
+    143.58,
+    146.19
    ],
    [
     "0307",
-    146.1,
-    147.38
+    147.48,
+    149.26
    ],
    [
     "0307",
-    153.05,
-    157.24
+    153.19,
+    157.66
    ],
    [
     "0307",
-    191.5,
-    195.34
+    191.3,
+    195.56
    ],
    [
     "0307",
-    198.65,
-    200.34
+    198.6,
+    200.47
    ],
    [
     "0307",
-    203.25,
-    205.72
+    203.55,
+    206.02
    ]
+  ],
+  "rebeca_text": [
+   "Dacă te-aș întreba unde este gândul tău acum, ce mi-ai răspunde?",
+   "Pentru că de cele mai multe ori nici măcar nu trăim în prezent.",
+   "Stăm mereu cu mintea ori în trecut,",
+   "încercând să reparăm ceea ce s-a dus,",
+   "ori în viitor, făcând planuri și scenarii.",
+   "Și tocmai de asta uităm ceea ce contează cu adevărat, adică momentul de acum.",
+   "La Sinaptica Cluj te ajutăm să te întorci la tine prin brain mapping",
+   "și prin ședințe de neurofeedback.",
+   "Practic, îi dăm corpului și minții tale",
+   "șansa să iasă din zgomot și să se reconecteze la simțuri.",
+   "Știm că nu este cel mai simplu lucru din lume.",
+   "Dar este esențial.",
+   "Pentru că viața ta se întâmplă doar aici și acum, nu în altă parte.",
+   "Vrei să fii cu adevărat în prezent? Totul pornește de la o reconectare cu tine.",
+   "Scrie-ne, iar noi te ajutăm!",
+   "Te așteptăm la Sinaptica. Ai grijă de mintea ta!"
   ]
  },
  "R4": {
@@ -212,114 +243,132 @@
   "picks": [
    [
     "0304",
-    0.05,
-    9.84
+    5.28,
+    10.05
    ],
    [
     "0304",
-    12.0,
-    15.97
+    16.76,
+    20.92
    ],
    [
     "0304",
-    20.45,
-    23.67
+    23.98,
+    26.33
    ],
    [
     "0304",
-    26.55,
-    29.67
+    30.1,
+    33.23
    ],
    [
     "0304",
-    33.05,
-    34.43
+    34.83,
+    36.33
    ],
    [
     "0304",
-    35.65,
-    40.85
+    40.63,
+    45.76
    ],
    [
     "0304",
-    49.0,
-    51.25
+    49.53,
+    51.47
    ],
    [
     "0304",
-    63.45,
-    67.7
+    63.97,
+    67.92
    ],
    [
     "0304",
-    69.43,
-    70.79
+    70.02,
+    70.94
    ],
    [
     "0304",
-    73.7,
-    76.07
+    74.28,
+    76.2
    ],
    [
     "0304",
-    78.1,
-    80.45
+    78.68,
+    80.62
    ],
    [
     "0304",
-    80.4,
-    81.53
+    81.4,
+    82.66
    ],
    [
     "0304",
-    82.5,
-    83.23
+    84.08,
+    85.2
    ],
    [
     "0304",
-    89.55,
-    91.03
+    90.05,
+    93.85
    ],
    [
     "0304",
-    91.0,
-    93.2
+    98.38,
+    100.24
    ],
    [
     "0304",
-    98.3,
-    100.05
+    107.06,
+    111.5
    ],
    [
     "0304",
-    106.4,
-    111.1
+    115.95,
+    119.8
    ],
    [
     "0304",
-    115.55,
-    119.4
+    126.44,
+    128.85
    ],
    [
     "0304",
-    126.0,
-    128.3
+    137.21,
+    142.7
    ],
    [
     "0304",
-    136.7,
-    142.4
+    146.3,
+    149.27
    ],
    [
     "0304",
-    146.2,
-    149.17
-   ],
-   [
-    "0304",
-    160.0,
-    163.6
+    160.62,
+    163.85
    ]
+  ],
+  "rebeca_text": [
+   "Iată motivul pentru care te poți simți epuizat chiar dacă stai toată ziua pe scaun.",
+   "Creierul consumă enorm de multă energie chiar și atunci când corpul",
+   "pare să nu depună nicio muncă fizică.",
+   "Discuții, mesaje, e-mail-uri, notificări.",
+   "Decizii de luat.",
+   "Le facem pe toate de pe scaun, însă ne cer foarte multă atenție.",
+   "Iar atenția noastră are o limită.",
+   "De aceea se ajunge în situația în care vii seara acasă epuizat",
+   "și extenuat.",
+   "Deși n-ai făcut nimic fizic.",
+   "N-ai alergat, n-ai cărat greutăți.",
+   "N-ai făcut mare lucru.",
+   "În schimb",
+   "ai făcut altceva, ai suprasolicitat mecanismul care",
+   "prelucrează absolut tot.",
+   "La Sinaptica Cluj ne uităm unde s-a oprit mintea printr-un brain mapping,",
+   "iar prin ședințele de neurofeedback o învățăm să se relaxeze,",
+   "ca să-ți recapeți claritatea și energia.",
+   "Dacă vrei să lași în urmă oboseala și să-i dai creierului tău sprijinul de care are nevoie,",
+   "dă click pe butonul de mai jos și completează formularul.",
+   "Te așteptăm în Cluj la Sinaptica. Ai grijă de mintea ta!"
   ]
  },
  "R5": {
@@ -328,118 +377,173 @@
    [
     "0302",
     0.15,
-    8.96
+    9.35
    ],
    [
     "0303",
-    43.0,
-    46.42
+    43.3,
+    46.39
    ],
    [
     "0303",
-    55.65,
-    58.98
+    55.62,
+    59.25
    ],
    [
     "0303",
-    62.35,
-    66.08
+    62.73,
+    66.17
    ],
    [
     "0303",
-    69.65,
+    69.97,
     73.3
    ],
    [
     "0303",
-    77.4,
-    78.68
+    77.55,
+    78.88
    ],
    [
     "0303",
-    92.4,
-    95.52
+    93.04,
+    95.64
    ],
    [
     "0303",
-    112.05,
-    114.78
+    112.36,
+    114.82
    ],
    [
     "0303",
-    117.2,
-    119.22
+    117.31,
+    119.5
    ],
    [
     "0303",
-    121.75,
-    123.58
+    121.62,
+    123.84
    ],
    [
     "0303",
-    125.45,
-    149.68
+    133.57,
+    135.78
    ],
    [
     "0303",
-    149.66,
-    175.1
+    141.54,
+    145.55
    ],
    [
     "0303",
-    180.3,
-    184.48
+    147.98,
+    149.9
    ],
    [
     "0303",
-    186.85,
-    188.58
+    154.28,
+    156.92
    ],
    [
     "0303",
-    192.5,
-    196.06
+    165.27,
+    168.78
    ],
    [
     "0303",
-    206.55,
-    208.79
+    171.39,
+    173.72
    ],
    [
     "0303",
-    215.5,
-    221.28
+    175.66,
+    176.95
    ],
    [
     "0303",
-    225.45,
-    228.24
+    180.55,
+    184.41
    ],
    [
     "0303",
-    233.55,
-    236.56
+    187.08,
+    188.92
    ],
    [
     "0303",
-    236.55,
-    238.5
+    192.73,
+    196.14
    ],
    [
     "0303",
-    245.0,
-    248.9
+    206.8,
+    209.45
    ],
    [
     "0303",
-    255.95,
-    262.02
+    215.6,
+    221.5
    ],
    [
     "0303",
-    265.55,
-    268.3
+    225.5,
+    228.32
+   ],
+   [
+    "0303",
+    233.34,
+    236.7
+   ],
+   [
+    "0303",
+    238.75,
+    240.9
+   ],
+   [
+    "0303",
+    245.18,
+    249.2
+   ],
+   [
+    "0303",
+    256.05,
+    262.34
+   ],
+   [
+    "0303",
+    265.98,
+    268.58
    ]
+  ],
+  "rebeca_text": [
+   "Hai să-ți arăt un truc. Deschide telefonul, intră în configurări, intră pe timp de utilizare și acum spunem cât timp petreci pe zi pe telefon.",
+   "Mulți spun că genul acesta de content îți prăjește creierul.",
+   "Însă lucrurile nu stau chiar așa și o să-ți explic și de ce.",
+   "Atunci când stai pe Instagram cu fiecare reel nou văzut...",
+   "Creierul tău activează sistemul de recompensă și eliberează dopamină.",
+   "Hormonul plăcerii.",
+   "În scurt timp, creierul începe să caute noutatea,",
+   "și devine dependent de plăcere pe loc,",
+   "și vrea din ce în ce mai mult.",
+   "Și exact aici apare problema.",
+   "Cu cât consumi mai mult conținut scurt,",
+   "cu atât devine mai greu să te concentrezi pe sarcini,",
+   "care presupun atenție prelungită.",
+   "De exemplu, când dai scroll pe Instagram,",
+   "aplicația îți arată reel-uri care sunt deja pe placul tău,",
+   "dar și reel-uri complet neașteptate,",
+   "amestecate continuu.",
+   "Iar creierul tău caută întotdeauna să vadă ce urmează după.",
+   "Așa că dai scroll din nou.",
+   "Încă un scroll și tot așa, stând nemișcat în fața telefonului.",
+   "Iar la final, abia când ieși din aplicație...",
+   "Îți dai cu adevărat seama cât de mult timp ai fost prins acolo nefăcând ceva productiv.",
+   "Și viața reală ți se pare mult prea lentă.",
+   "Un task de făcut ți se pare greu de început.",
+   "O conversație ți se pare prea lungă.",
+   "Și asta pentru că ți-ai antrenat creierul să nu mai stea nicăieri.",
+   "Vestea bună este că poți să-ți antrenezi din nou atenția puțin câte puțin prin neurofeedback.",
+   "Te așteptăm la Sinaptica. Ai grijă de mintea ta."
   ]
  },
  "R6": {
@@ -447,119 +551,144 @@
   "picks": [
    [
     "0311",
-    28.0,
-    30.8
+    37.17,
+    41.3
    ],
    [
     "0311",
-    31.45,
-    43.38
+    43.6,
+    45.6
    ],
    [
     "0311",
-    45.0,
-    49.32
+    49.7,
+    52.88
    ],
    [
     "0311",
-    52.25,
-    56.88
+    57.12,
+    60.99
    ],
    [
     "0311",
-    62.25,
-    65.82
+    66.38,
+    69.75
    ],
    [
     "0311",
-    69.35,
-    73.36
+    73.62,
+    77
    ],
    [
     "0311",
-    82.15,
-    83.98
+    82.14,
+    84.16
    ],
    [
     "0311",
-    84.0,
-    86.0
+    87.7,
+    89.21
    ],
    [
     "0311",
-    97.7,
-    103.26
+    103.48,
+    109.16
    ],
    [
     "0311",
-    108.8,
-    110.64
+    110.95,
+    112.8
    ],
    [
     "0311",
-    117.65,
-    120.78
+    117.42,
+    121.92
    ],
    [
     "0311",
-    130.95,
-    134.5
+    131.06,
+    134.78
    ],
    [
     "0311",
-    137.7,
-    140.98
+    137.64,
+    141.3
    ],
    [
     "0311",
-    144.9,
-    148.2
+    145.2,
+    148.5
    ],
    [
     "0311",
-    152.7,
-    156.56
+    152.8,
+    156.84
    ],
    [
     "0311",
-    160.5,
-    162.1
+    160.86,
+    162.33
    ],
    [
     "0311",
-    169.45,
-    172.76
+    169.68,
+    172.96
    ],
    [
     "0311",
-    175.95,
-    178.8
+    176.26,
+    178.88
    ],
    [
     "0311",
-    181.65,
-    184.74
+    182.04,
+    185.05
    ],
    [
     "0311",
-    188.25,
-    190.62
+    188.52,
+    190.92
    ],
    [
     "0311",
-    193.75,
-    196.58
+    194,
+    197.02
    ],
    [
     "0311",
-    200.95,
-    203.86
+    201.22,
+    204.08
    ],
    [
     "0311",
-    207.0,
-    210.2
+    214.42,
+    217.28
    ]
+  ],
+  "rebeca_text": [
+   "Oamenii productivi nu au mai multă voință sau ambiție decât tine,",
+   "ci au mai puține distrageri.",
+   "Ca să fii productiv, trebuie să fii cu adevărat concentrat.",
+   "Dar această concentrare nu înseamnă să adaugi mereu ceva nou pe listă.",
+   "[Ci/Și] să scoți absolut tot ceea ce te distrage.",
+   "Să rămână doar lucrul pe care trebuie să-l faci și o minte limpede.",
+   "Normal, este ușor de spus.",
+   "Dar problema este că",
+   "în tot zgomotul ăsta zilnic, cu telefonul care bipăie la fiecare două minute,",
+   "și o mie de griji pe cap,",
+   "creierul refuză să mai coopereze oricât ai vrea tu să te focusezi.",
+   "Merită să știi exact de ce nu mai ai nicio putere de concentrare.",
+   "Iar ca să afli de unde vine tot haosul ăsta din minte,",
+   "La Sinaptica Cluj începem cu o scanare prin brain mapping.",
+   "Această cartografiere ne arată exact cum funcționează creierul tău",
+   "și care este blocajul.",
+   "Iar pe baza ei intervenim cu terapia prin neurofeedback.",
+   "Ca să-l antrenăm să se decupleze de la distrageri,",
+   "și să se concentreze natural fără niciun efort.",
+   "Dacă vrei să redai claritatea minții tale,",
+   "și să-i oferi creierului tău un sprijin real,",
+   "Dă click pe butonul de mai jos și completează formularul.",
+   "Te așteptăm în Cluj la Sinaptica. Ai grijă de mintea ta!"
   ]
  },
  "R7": {
@@ -567,94 +696,120 @@
   "picks": [
    [
     "0312",
-    10.4,
-    13.95
+    14.1,
+    17.7
    ],
    [
     "0312",
-    21.2,
-    26.33
+    29.15,
+    33.75
    ],
    [
     "0312",
-    33.75,
-    37.25
+    38.06,
+    41.5
    ],
    [
     "0312",
-    61.2,
-    65.73
+    65.85,
+    70
    ],
    [
     "0312",
-    71.65,
-    78.43
+    78.8,
+    84.6
    ],
    [
     "0312",
-    119.75,
-    121.74
+    122.08,
+    124.4
    ],
    [
     "0312",
-    124.05,
-    127.38
+    127.55,
+    130.35
    ],
    [
     "0312",
-    129.9,
-    134.65
+    147.48,
+    151.45
    ],
    [
     "0312",
-    151.5,
-    155.7
+    155.99,
+    160.29
    ],
    [
     "0312",
-    159.7,
-    164.24
+    164.68,
+    169.58
    ],
    [
     "0312",
-    173.35,
-    176.34
+    173.5,
+    176.6
    ],
    [
     "0312",
-    176.6,
-    195.08
+    187.4,
+    190.78
    ],
    [
     "0312",
-    208.85,
-    220.06
+    195.2,
+    198.72
    ],
    [
     "0312",
-    227.2,
-    229.92
+    220.1,
+    223.15
    ],
    [
     "0312",
-    238.0,
-    242.38
+    227.5,
+    230.32
    ],
    [
     "0312",
-    247.4,
-    250.12
+    239.93,
+    242.58
    ],
    [
     "0312",
-    254.45,
-    258.66
+    247.6,
+    250.4
    ],
    [
     "0312",
-    262.0,
-    263.49
+    254.5,
+    258.9
+   ],
+   [
+    "0312",
+    269.7,
+    272.35
    ]
+  ],
+  "rebeca_text": [
+   "Știai că felul în care gândești zi de zi îți poate remodela creierul?",
+   "Creierul tău are aproximativ 86 de miliarde de neuroni care comunică între ei.",
+   "Fiecare gând pe care tu îl repeți întărește o conexiune în creier.",
+   "De aceea, dacă ești atent doar la ce este rău, o să vezi numai probleme.",
+   "Dar dacă alegi să te uiți doar la lucrurile bune, mintea se va obișnui să aleagă doar părțile bune.",
+   "Sigur, asta nu se întâmplă dintr-o dată.",
+   "Un singur gând bun nu schimbă totul peste noapte.",
+   "Este o abilitate pe care o antrenez prin mici exerciții făcute zi de zi.",
+   "Iar dacă cumva simți că mintea ta are nevoie de un impuls în această direcție,",
+   "și vrei să-i oferi creierului tău un suport real, ca să se reechilibreze,",
+   "La Sinaptica Cluj te ajutăm prin terapia cu neurofeedback.",
+   "Această metodă ajută creierul să funcționeze optim",
+   "și să își refacă tiparele pozitive fără niciun efort.",
+   "Dacă vrei să lași gândurile negative sau stresul în urmă,",
+   "și să-i oferi creierului tău un sprijin real,",
+   "Dă click pe butonul de mai jos și completează formularul.",
+   "Te așteptăm la Sinaptica Cluj și nu uita!",
+   "Mintea ta devine exact ceea ce gândești cel mai des zi de zi.",
+   "Hai de la Sinaptica, ai grijă de mintea ta!"
   ]
  },
  "R8": {
@@ -662,94 +817,138 @@
   "picks": [
    [
     "0310",
-    33.6,
-    34.95
+    33.8,
+    35.2
    ],
    [
     "0310",
-    78.6,
-    82.65
+    80.35,
+    82.85
    ],
    [
     "0310",
-    89.6,
-    93.65
+    90.02,
+    93.9
    ],
    [
     "0310",
-    103.0,
-    106.25
+    103.2,
+    106.4
    ],
    [
     "0310",
-    116.7,
-    119.45
+    117.33,
+    119.68
    ],
    [
     "0310",
-    123.95,
-    127.25
+    124.14,
+    127.08
    ],
    [
     "0310",
-    155.9,
-    158.55
+    155.96,
+    158.76
    ],
    [
     "0310",
-    162.95,
-    165.66
+    163,
+    165.7
    ],
    [
     "0310",
-    170.3,
-    174.52
+    170.75,
+    174.72
    ],
    [
     "0310",
-    253.5,
-    257.36
+    253.92,
+    257.62
    ],
    [
     "0310",
-    275.15,
-    278.66
+    275.47,
+    278.95
    ],
    [
     "0310",
-    292.8,
-    302.5
+    293.6,
+    294.06
    ],
    [
     "0310",
-    309.8,
-    314.14
+    295.86,
+    298.5
    ],
    [
     "0310",
-    330.5,
-    335.95
+    302.82,
+    305.81
    ],
    [
     "0310",
-    346.9,
-    356.0
+    310.17,
+    314.52
    ],
    [
     "0310",
-    367.25,
-    374.27
+    340.21,
+    343.85
    ],
    [
     "0310",
-    386.55,
-    389.44
+    345.54,
+    346.99
    ],
    [
     "0310",
-    403.7,
-    406.52
+    352.7,
+    356.3
+   ],
+   [
+    "0310",
+    367.51,
+    370.02
+   ],
+   [
+    "0310",
+    377.6,
+    381.85
+   ],
+   [
+    "0310",
+    386.57,
+    389.59
+   ],
+   [
+    "0310",
+    411.3,
+    414.2
    ]
+  ],
+  "rebeca_text": [
+   "Vrei detox pentru creier?",
+   "Îl cauți degeaba în suplimente alimentare.",
+   "Pentru că de fapt îl pierzi în fiecare noapte în care nu dormi cum trebuie.",
+   "În timp ce dormi adânc, creierul își face mentenanța.",
+   "Consolidează memoria, reglează emoțiile",
+   "și activează mecanismele prin care se debarasează",
+   "de metaboliții toxici acumulați peste zi.",
+   "De aceea, după o noapte în care n-ai închis un ochi,",
+   "ești mai nervos, mai neatent, uiți lucruri și iei decizii greșite.",
+   "Și nu, cafeaua nu rezolvă problema, doar o acoperă temporar.",
+   "Dacă nopțile tale au devenit un chin și nu poți să adormi nicicum,",
+   "Și dacă",
+   "creierul tău este mereu agitat",
+   "și mintea refuză să se decupleze noaptea.",
+   "La Sinaptica Cluj te ajutăm să echilibrezi acest lucru prin neurofeedback.",
+   "Această metodă antrenează creierul ca să-și refacă",
+   "tiparele corecte de somn.",
+   "Și să reînvețe să doarmă corect, fără niciun efort.",
+   "Dacă vrei să depășești starea de oboseală",
+   "și vrei să-i oferi creierului tău un suport real pentru a se odihni,",
+   "Dă click pe butonul de mai jos și completează formularul.",
+   "Te așteptăm în Cluj la Sinaptica. Ai grijă de mintea ta!"
   ]
  },
  "R9": {
@@ -757,134 +956,180 @@
   "picks": [
    [
     "0300",
-    84.4,
-    85.96
+    84.1,
+    86.22
    ],
    [
     "0300",
-    69.9,
-    78.9
+    73.55,
+    78.88
    ],
    [
     "0300",
-    86.05,
-    87.22
+    86.2,
+    87.55
    ],
    [
     "0300",
-    97.5,
-    102.96
+    161.8,
+    166.85
    ],
    [
     "0300",
-    172.3,
-    176.86
+    172.28,
+    177.05
    ],
    [
     "0300",
-    177.4,
-    185.03
+    185.8,
+    191
    ],
    [
     "0300",
-    191.0,
-    192.83
+    193.45,
+    195.08
    ],
    [
     "0300",
-    199.35,
-    201.19
+    199.5,
+    201.45
    ],
    [
     "0300",
-    203.2,
-    205.15
+    203.56,
+    205.45
    ],
    [
     "0300",
-    205.5,
-    207.85
+    208.05,
+    210.5
    ],
    [
     "0300",
-    210.3,
-    216.09
+    218.78,
+    222.68
    ],
    [
     "0300",
-    233.45,
-    236.28
+    233.06,
+    236.6
    ],
    [
     "0300",
-    236.2,
-    254.72
+    240.28,
+    243.3
+   ],
+   [
+    "0300",
+    246.4,
+    249
+   ],
+   [
+    "0300",
+    251.1,
+    252.74
+   ],
+   [
+    "0300",
+    255.42,
+    257.92
    ],
    [
     "0300",
     260.2,
-    261.49
+    261.8
    ],
    [
     "0300",
-    269.1,
-    275.48
+    270.9,
+    275.95
    ],
    [
     "0300",
-    279.95,
-    282.81
+    279.6,
+    283.08
    ],
    [
     "0300",
-    286.2,
-    288.67
+    286.47,
+    288.85
    ],
    [
     "0300",
-    291.65,
-    295.14
+    291.97,
+    295.42
    ],
    [
     "0300",
-    299.3,
-    303.52
+    299.38,
+    303.82
    ],
    [
     "0300",
-    310.0,
-    314.57
+    309.8,
+    314.9
    ],
    [
     "0300",
-    334.0,
-    337.26
+    335.15,
+    337.74
    ],
    [
     "0300",
-    338.5,
-    339.2
+    338.76,
+    339.98
    ],
    [
     "0300",
-    346.7,
-    350.68
+    346.87,
+    350.72
    ],
    [
     "0300",
-    350.65,
-    352.76
+    352.92,
+    355.22
    ],
    [
     "0300",
-    355.25,
-    363.72
+    359.48,
+    363.92
    ],
    [
     "0300",
-    363.75,
-    366.88
+    367.58,
+    370.3
    ]
+  ],
+  "rebeca_text": [
+   "Stai! Nu dea scroll încă!",
+   "Dar de ce ne ține aplicația asta atât de captivi, încât nu ne dăm seama cum trece timpul?",
+   "Să-ți explic și de ce.",
+   "Cu fiecare clip nou văzut, creierul tău își activează sistemul de recompensă și de dopamină.",
+   "Acea substanță care îți dă o stare de bine și te face să vrei mereu mai mult.",
+   "Adică dopamina îi oferă creierului tău mici recompense constante.",
+   "La fiecare clip nou.",
+   "Bun, dar asta nu e tot.",
+   "Știi ce se întâmplă în paralel?",
+   "Creierul tău este o mașină de predicție.",
+   "Are nevoie în permanență să știe exact ce se întâmplă în continuare.",
+   "Hai să-ți explic. Gândește-te la feed-ul tău.",
+   "Dai swipe, apare un clip care te face să râzi,",
+   "apoi altul cu drame și scandal,",
+   "unul despre viața perfectă,",
+   "altul care te enervează și tot așa.",
+   "Amestecate continuu.",
+   "Cu fiecare swipe, creierul tău începe să caute următorul stimul,",
+   "înainte să-l proceseze bine pe cel de dinainte.",
+   "Iar atunci creierul tău se bulversează.",
+   "Pentru că el vrea să știe ce urmează, dar nu reușește.",
+   "Așa că te ține lipit de ecran, dând swipe peste swipe.",
+   "Acesta este motivul principal pentru care devenim atât de dependenți de TikTok.",
+   "Se poate îmbunătăți această dependență?",
+   "Cu siguranță!",
+   "Dacă îți înveți creierul să nu mai caute mereu agitație și noutăți...",
+   "Asta facem noi prin neurofeedback.",
+   "Antrenăm mintea să se liniștească și să se concentreze pe ceea ce contează.",
+   "Te așteptăm la Synaptica! Ai grijă de mintea ta!"
   ]
  }
 }
