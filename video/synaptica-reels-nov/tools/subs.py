@@ -17,7 +17,10 @@ raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', wav, '-ac', '1', '-ar', '16
 A = np.frombuffer(raw, np.float32); n = len(A) // 160
 db = 20 * np.log10(np.sqrt((A[:n * 160].reshape(n, 160) ** 2).mean(1)) + 1e-9); nf = np.percentile(db[db > -90], 10)
 
-# 1 · join hyphen tokens ("Gândește" + "-te"), apply fixes
+# 1 · fixes that create a hyphen token ("îți" → "-ți") apply before joining; join hyphen tokens; then the other fixes
+for w in W:
+    for a, b in spec.get('fix', []):
+        if w['w'] == a and b.startswith('-'): w['w'] = b
 J = []
 for w in W:
     if w['w'].startswith('-') and J: J[-1]['w'] += w['w']; J[-1]['e'] = w['e']

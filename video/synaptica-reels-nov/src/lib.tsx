@@ -222,3 +222,57 @@ export const EndCard: React.FC<{ s: number }> = ({ s }) => {
     </AbsoluteFill>
   );
 };
+
+// ─── generic top-band hook card: phases of two lines rolling through masked slots, plus an icon zone ───
+export type HookPhase = { in: number; out: number; lines: string[][]; gold?: Record<string, number>; strike?: Record<string, number> };
+export const TopCard: React.FC<{ phases: HookPhase[]; hideAt: number; icon?: React.ReactNode; size?: number }> = ({ phases, hideAt, icon, size = 70 }) => {
+  const t = useT();
+  if (t > hideAt + 0.3) return null;
+  const vis = 1 - p(t, hideAt - 0.2, hideAt + 0.1);
+  const lh = Math.round(size * 1.12), h = 2 * lh + 40, iconW = icon ? 196 : 0;
+  return (
+    <div style={{ position: 'absolute', left: B.x.left, top: B.y.top, width: B.x.right - B.x.left, height: h, background: B.c.navy,
+      borderRadius: B.r.card, overflow: 'hidden', opacity: vis }}>
+      <div style={{ position: 'absolute', left: 36, top: 20, right: iconW + 20, height: h - 40, ...display(size) }}>
+        {phases.map((ph, pi) => ph.lines.map((ln, li) => {
+          const a = ph.in + li * 0.08, b = ph.out + li * 0.06;
+          const shift = (1 - p(t, a, a + 0.34)) * 110 - p(t, b, b + 0.3) * 110;
+          if (shift >= 110 || shift <= -110) return null;
+          return (
+            <Slot key={`${pi}-${li}`} y={li * lh} h={lh} shift={shift}>
+              {ln.map((w, wi) => {
+                const g = ph.gold?.[w] !== undefined ? p(t, ph.gold[w] - 0.05, ph.gold[w] + 0.25) : 0;
+                const st = ph.strike?.[w] !== undefined ? p(t, ph.strike[w], ph.strike[w] + 0.4) : 0;
+                return (
+                  <Rise key={wi} t={t} at={a + wi * 0.05} style={{ color: colorMix(g, B.c.cream, B.c.gold), position: 'relative', opacity: mix(1, 0.45, st) }}>
+                    {w}
+                    {st > 0 && <span style={{ position: 'absolute', left: -4, top: '55%', height: 6, marginTop: -3, borderRadius: 3,
+                      width: `calc(${st} * (100% + 8px))`, background: B.c.gold }} />}
+                  </Rise>
+                );
+              })}
+            </Slot>
+          );
+        }))}
+      </div>
+      {icon && <svg width={176} height={176} viewBox="-88 -88 176 176" style={{ position: 'absolute', right: 18, top: (h - 176) / 2 }}>{icon}</svg>}
+    </div>
+  );
+};
+
+/** Navy pill „Synaptica Cluj · Neurofeedback”, centred in the chest zone; the second half grows in at `s2`. */
+export const ClinicPill: React.FC<{ s: number; s2: number; top?: number }> = ({ s, s2, top = 1150 }) => {
+  const t = useT();
+  if (t < s) return null;
+  const k = p(t, s, s + 0.45), k2 = p(t, s2, s2 + 0.45);
+  return (
+    <div style={{ position: 'absolute', left: 0, width: W, top, display: 'flex', justifyContent: 'center', ...enter(k) }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 18, height: 84, padding: '0 34px 0 20px', borderRadius: 999, background: B.c.navy }}>
+        <Img src={staticFile('logo_symbol.png')} style={{ height: 52, width: 'auto' }} />
+        <span style={{ ...label, fontSize: 26, color: B.c.cream }}>Synaptica Cluj</span>
+        <span style={{ ...label, fontSize: 26, color: B.c.gold, display: 'inline-block', whiteSpace: 'nowrap', overflow: 'hidden',
+          maxWidth: 330 * k2, opacity: k2, marginLeft: -18 * (1 - k2) }}>· Neurofeedback</span>
+      </div>
+    </div>
+  );
+};

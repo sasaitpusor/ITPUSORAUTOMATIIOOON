@@ -3,7 +3,7 @@ For each pick [clip, a, b]: find voiced regions (RMS > noise floor + 16 dB, 10 m
 longer than MAXGAP (keeping GAPKEEP of silence), pad the outer edges. Output: segments with source in/out and
 output start, plus every transcript word mapped to output time (for subtitles).
 usage: edl.py <picks.json> <reel> <out.json> [--fps 30]"""
-import json, sys, subprocess, numpy as np
+import json, math, sys, subprocess, numpy as np
 S = '/tmp/claude-0/-home-user-ITPUSORAUTOMATIIOOON/f72d7cae-7018-51a6-a352-1ddcdc7e1b79/scratchpad/raw20'
 picks_path, reel, out_path = sys.argv[1:4]
 FPS = 30; PAD_IN, PAD_OUT, MAXGAP, GAPKEEP = 0.10, 0.16, 0.42, 0.16
@@ -56,10 +56,10 @@ for pk in cfg['picks']:
         r0, r1 = e0, e1
         sin = a + r0/100 - (PAD_IN if k == 0 else GAPKEEP/2)
         sout = a + r1/100 + (PAD_OUT if k == len(merged)-1 else GAPKEEP/2)
-        sin = max(a - 0.05, sin); sout = min(b + 0.1, sout)
-        if k == 0 and 'in' in opts: sin = opts['in']                          # forced in/out (frame-exact)
+        sin = max(a, sin); sout = min(b, sout)                                # never outside the pick: the dictation can sit
+        if k == 0 and 'in' in opts: sin = opts['in']                          # 0.05 s away (forced in/out are frame-exact)
         if k == len(merged) - 1 and 'out' in opts: sout = opts['out']
-        sin, sout = snap(sin), snap(sout)
+        sin, sout = math.ceil(sin * FPS - 1e-6) / FPS, math.floor(sout * FPS + 1e-6) / FPS   # snap inwards
         if sout - sin < 0.2: continue
         segs.append(dict(clip=clip, src_in=round(sin,4), src_out=round(sout,4), out_in=round(t_out,4)))
         t_out = snap(t_out + (sout - sin))

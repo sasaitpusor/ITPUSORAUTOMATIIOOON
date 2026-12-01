@@ -6,7 +6,10 @@ E = json.load(open(edl)); F = json.load(open(faces))
 cams = []
 for i, sg in enumerate(E['segments']):
     s = sg['out_in']; e = s + sg['src_out'] - sg['src_in']
-    boxes = [max(r['faces'], key=lambda b: b[2] * b[3]) for r in F if s <= r['t'] < e and r['faces']]
+    # Rebeca's face sits in the upper part of the 9:16 frame; Haar also fires on hands, the mic and the shirt
+    ok = lambda b: b[1] + b[3] / 2 < 1150 and b[2] >= 150
+    boxes = [max([b for b in r['faces'] if ok(b)], key=lambda b: b[2] * b[3]) for r in F
+             if s <= r['t'] < e and any(ok(b) for b in r['faces'])]
     if boxes:
         ax = st.median(b[0] + b[2] / 2 for b in boxes); ay = st.median(b[1] + b[3] / 2 for b in boxes)
     else:
