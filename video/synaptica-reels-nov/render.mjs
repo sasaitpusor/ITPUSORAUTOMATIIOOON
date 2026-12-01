@@ -1,4 +1,4 @@
-// Usage (COMP env picks the composition, default R1):
+// Usage (COMP env picks the composition, default R1; ENTRY env picks the entry file, default src/index.tsx):
 //   COMP=R1 node render.mjs sheet <name> <sec> [sec...]   → out/<name>.jpg (half-res 9:16 stills, 4 per row, timestamps burned in)
 //   COMP=R1 node render.mjs stills <sec> [sec...]         → out/still_<frame>.png (SCALE env, default 0.5)
 //   COMP=R1 node render.mjs full [name]                   → out/<name|COMP>.mp4 (video only, BT.709; CONCURRENCY env, default 3)
@@ -24,7 +24,7 @@ const findShell = () => {
   }
 };
 const browserExecutable = process.env.CHROME_PATH || findShell();
-const serveUrl = await bundle({ entryPoint: path.join(root, 'src/index.tsx'), publicDir: path.join(root, 'public'), outDir: process.env.BUNDLE_DIR || undefined });
+const serveUrl = await bundle({ entryPoint: path.join(root, process.env.ENTRY || 'src/index.tsx'), publicDir: path.join(root, 'public'), outDir: process.env.BUNDLE_DIR || undefined });
 const composition = await selectComposition({ serveUrl, id, browserExecutable });
 const FPS = composition.fps;
 const SCALE = Number(process.env.SCALE || 0.5);
