@@ -144,6 +144,28 @@ Encode pentru Remotion: `-c:v libx264 -crf 14 -g 15 -pix_fmt yuv420p -color_prim
 
 ---
 
+### 5.3 Reels din filmările „Brute 20 noiembrie” (9:16), în lucru: R1 livrat
+- **Sursa:** folderul Drive `18wLzob1c--Fq4DM1BCGMWmoyZLmkDuio`, cu 11 clipuri DJI Osmo Pocket 3 (1080×1920, 60 fps, SDR, ~37 min). Rezultă 9 scripturi, deci 9 reels.
+- **Tabelul reels-urilor, transcrierile și dublele alese:** `video/synaptica-reels-nov/README.md`, `data/picks.json` și `docs/Plan_reels_Synaptica_20nov.html`.
+- **Deciziile clientului (1 dec.):**
+  - din fiecare reel, versiune întreagă pentru organic + variantă de reclamă ≤ 30 s;
+  - **vocea rămâne neatinsă**: subtitrarea arată ce spune, iar pe grafice doar formulările din manual;
+  - lucrăm pe rând, începând cu R1; după fiecare aprobare trimit planul detaliat pentru următorul;
+  - în 0306 se spune „nu vine să-ți **spună** ce ai în cap”.
+- **Pipeline-ul unui reel:**
+  1. `tools/edl.py` (dublele → tăieturi exacte; detectează consoanele moi; scoate cozile altor duble);
+  2. verificare prin retranscrierea sunetului montat (niciun cuvânt pierdut sau dublat);
+  3. `tools/build_media.py` (footage 30 fps + voce);
+  4. `faces.py` + `tools/camera.py` (zoom alternativ ancorat pe față);
+  5. Whisper pe vocea montată + `tools/subs.py` (fraze ≤ 40 de caractere, accente aurii, mărci de timp);
+  6. Remotion (`src/lib.tsx` comun + `src/reels/Rn.tsx`);
+  7. `node render.mjs full`, apoi `tools/master.sh` (sunet −14 LUFS, vârf ≤ −1,5 dBTP).
+- **R1 „Telefonul și ochelarii” (0309), livrat:** 41,2 s organic + 27,9 s reclamă (se oprește după „antrenament”), −14,0 LUFS. Conține: hook în bandă de sus, scena „creier bombardat” pe tot ecranul, cardul cu drumurile memoriei și atenției, ✕ moft → ✓ necesitate, pastila Synaptica, card final cu CTA și regula de aur.
+- **Capcane:**
+  - Whisper cu `initial_prompt` a halucinat pe 0300 și 0310: folosește `tools/transcribe_fix.py`;
+  - `-ac 2` coboară fiecare canal cu 3 dB: folosește `pan=stereo|c0=c0|c1=c0`;
+  - loudnorm „linear” cade pe modul dinamic și iese cu ~1 LU sub țintă.
+
 ## 6. Reconstruirea asset-urilor VSL într-o sesiune nouă (nu sunt în repo)
 
 1. **Sursa VSL:** Drive ID `1nNdJDe2DwaCASx_4l-6sz3TWM_pP4k3L` („Vsl synaptica tăiat”, 1920×1078, HDR HLG, 250,57 s). Descarcă → tone-mapping (secțiunea 4) → `scale=1920:1080` → `vsl.mp4` SDR (7517 cadre).
