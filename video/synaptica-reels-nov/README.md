@@ -29,3 +29,23 @@
 | R9 | De ce nu te lasă TikTok | 0300 |
 
 Clipul 0301 e o repetiție a hook-ului din 0302.
+
+## Doar vocea Rebecăi (obligatoriu, verificat la fiecare reel)
+
+La filmare, cineva din afara cadrului **dictează fiecare frază**: o voce masculină, mai rar și o voce feminină care citește. Rebeca o repetă apoi, o dată sau de mai multe ori. Whisper contopește adesea fraza dictată cu repetarea identică, deci o transcriere obișnuită nu vede dublele Rebecăi. **Clientul nu vrea nicio silabă din vocea care dictează.**
+
+| Unealtă | Ce face |
+|---|---|
+| `tools/speakers.py` | amprente vocale (WeSpeaker ResNet34, ONNX) pe ferestre de 1,5 s, grupate în Rebeca (aproape de microfon, ~38–41 dB) și alții (~25–33 dB) |
+| `tools/rebeca_regions.py` | transcrie doar zonele Rebecăi → aici se găsesc dublele ei |
+| `tools/match_rebeca.py` | prima potrivire frază ↔ dublă a Rebecăi |
+| `tools/check_pick.py` | dovada pentru un fragment: cuvintele Rebecăi, % ferestre Rebeca, nivel, mișcarea buzelor |
+| `tools/lips.py` | mișcarea gurii față de restul feței. Doar orientativ: greșește cu ochelari sau cu telefonul la ureche |
+| `tools/verify_voice.py` | **testul final** pe vocea montată: fiecare fereastră trebuie să fie mai aproape de Rebeca decât de vocea care dictează (marjă > 0), plus transcrierea textului |
+
+Rezultatul din 1 dec.:
+
+- **R1:** 4 fraze erau dictarea, au fost înlocuite.
+- **R2–R9:** 65 de fraze erau dictarea, au fost înlocuite.
+- **Toate cele 9 reels:** 0 ferestre care nu sunt Rebeca. Cea mai mică marjă e +0,22, iar dictarea iese −0,5…−0,7 și vocea feminină −0,1…−0,2. Nu lipsește nicio frază.
+- **Unde se găsesc:** `data/picks.json` păstrează și cuvintele pe care le spune efectiv Rebeca (`rebeca_text`); subtitrările le urmează pe ale ei.

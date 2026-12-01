@@ -162,6 +162,8 @@ Encode pentru Remotion: `-c:v libx264 -crf 14 -g 15 -pix_fmt yuv420p -color_prim
   7. `node render.mjs full`, apoi `tools/master.sh` (sunet −14 LUFS, vârf ≤ −1,5 dBTP).
 - **R1 „Telefonul și ochelarii” (0309), livrat:** 41,2 s organic + 27,9 s reclamă (se oprește după „antrenament”), −14,0 LUFS. Conține: hook în bandă de sus, scena „creier bombardat” pe tot ecranul, cardul cu drumurile memoriei și atenției, ✕ moft → ✓ necesitate, pastila Synaptica, card final cu CTA și regula de aur.
 - **Capcane:**
+  - **Vocea care dictează (cea mai importantă).** Fiecare frază e dictată din afara cadrului și apoi repetată de Rebeca. Clientul vrea **doar vocea Rebecăi**: alege dublele cu `tools/rebeca_regions.py` + `check_pick.py` și verifică fiecare reel cu `tools/verify_voice.py` înainte de livrare (vezi README-ul proiectului).
+  - R1 v1 avea vocea care dictează la început. R1 v2 (1 dec.) e verificat.
   - Whisper cu `initial_prompt` a halucinat pe 0300 și 0310: folosește `tools/transcribe_fix.py`;
   - `-ac 2` coboară fiecare canal cu 3 dB: folosește `pan=stereo|c0=c0|c1=c0`;
   - loudnorm „linear” cade pe modul dinamic și iese cu ~1 LU sub țintă.

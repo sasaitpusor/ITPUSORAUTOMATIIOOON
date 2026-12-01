@@ -551,6 +551,11 @@
   "picks": [
    [
     "0311",
+    0.45,
+    2.65
+   ],
+   [
+    "0311",
     37.17,
     41.3
    ],
@@ -666,6 +671,7 @@
    ]
   ],
   "rebeca_text": [
+   "Secretul productivității.",
    "Oamenii productivi nu au mai multă voință sau ambiție decât tine,",
    "ci au mai puține distrageri.",
    "Ca să fii productiv, trebuie să fii cu adevărat concentrat.",
