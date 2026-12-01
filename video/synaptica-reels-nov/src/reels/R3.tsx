@@ -108,7 +108,7 @@ const SceneTimeline: React.FC = () => {
 // ─── 03 · La Synaptica: să te întorci la tine · 01 brainmapping · 02 neurofeedback ───
 const StepsCard: React.FC = () => {
   const t = useT();
-  const s = SEG[6] + 0.25, e = SEG[8] - 0.05;
+  const s = SEG[6] + 0.25, e = SEG[8] + 0.9;                           // „02 Neurofeedback” lands late: keep it ~1.5 s
   const title = p(t, M.intorci - 0.15, M.intorci + 0.3);
   const steps = [{ n: '01', t: 'Brainmapping', at: M.brainmapping }, { n: '02', t: 'Neurofeedback', at: M.neurofeedback }];
   return (
@@ -135,7 +135,7 @@ const StepsCard: React.FC = () => {
 // ─── 04 · noise → calm (out of the noise, back to the senses) ────────────────
 const NoiseCard: React.FC = () => {
   const t = useT();
-  const s = SEG[8] + 0.15, e = SEG[10] - 0.05;
+  const s = SEG[8] + 1.0, e = SEG[10] - 0.05;
   const calm = p(t, M.reconecteze - 0.2, M.simturi + 0.4);
   const lz = p(t, M.zgomot - 0.15, M.zgomot + 0.3), ls = p(t, M.simturi - 0.2, M.simturi + 0.3);
   let d = '';
