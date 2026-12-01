@@ -13,16 +13,19 @@ import edl from '../data/r1_edl.json';
 const M = (subs as { marks: Record<string, number> }).marks;
 const PH = (subs as { phrases: Word[][] }).phrases;
 const CAMS = camera as Cam[];
-export const R1_VIDEO_END = (edl as { total: number }).total;          // 37.6 s of footage
-export const R1_AD_END = 24.25;                                         // ad cut: end card right after „antrenament”
-const INS = { s: 7.88, e: 12.86 };                                      // full-screen „creier bombardat”
+export const R1_VIDEO_END = (edl as { total: number }).total;          // seconds of footage
+const SEG = (edl as { segments: { out_in: number }[] }).segments.map((g) => g.out_in);   // segment starts (output s)
+// segments: 0 phone · 1 glasses · 2 „Aici…oboseală” · 3 „Este…informații” · 4 „Gândește-te…drumuri” · 5 narrowing ·
+// 6 „Partea bună…antrenament” · 7 „mintea limpede” · 8 „impuls rapid” · 9 „Vino la Synaptica” · 10 „Te așteptăm”
+export const R1_AD_END = SEG[7] + 0.05;                                 // ad cut: end card right after „antrenament”
+const INS = { s: SEG[3] - 0.12, e: SEG[4] + 0.03 };                      // full-screen „creier bombardat”
 
 // ─── 01 · HOOK (top band, above the head) ────────────────────────────────────
 const HK = { top: B.y.top, h: 196, size: 70, lh: 78, padX: 36, padY: 20, icon: 176 };
 const PHASES = [
-  { in: -0.4, out: 3.25, lines: [['Cauți', 'telefonul'], ['vorbind', 'la', 'el?']] },
-  { in: 3.28, out: 5.95, lines: [['Sau', 'ochelarii,'], ['cu', 'ei', 'pe', 'ochi?']] },
-  { in: 5.98, out: 99, lines: [['Nu', 'e', 'doar'], ['oboseală.']] },
+  { in: -0.4, out: SEG[1] - 0.05, lines: [['Cauți', 'telefonul'], ['vorbind', 'la', 'el?']] },
+  { in: SEG[1] - 0.02, out: SEG[2] - 0.05, lines: [['Sau', 'ochelarii,'], ['cu', 'ei', 'pe', 'ochi?']] },
+  { in: SEG[2] - 0.02, out: 99, lines: [['Nu', 'e', 'doar'], ['oboseală.']] },
 ];
 const HookCard: React.FC = () => {
   const t = useT();
@@ -63,13 +66,14 @@ const HookCard: React.FC = () => {
 };
 const HookIcon: React.FC = () => {
   const t = useT();
-  const phone = p(t, 0.05, 0.6) * (1 - p(t, 3.2, 3.5));
-  const ring = t > 0.5 && t < 3.2 ? (((t - 0.5) * 1.6) % 1) : -1;                    // ringing arcs, no shake
-  const search = p(t, M.telefonul - 0.1, M.telefonul + 0.3) * (1 - p(t, 3.1, 3.35));
+  const b1 = SEG[1], b2 = SEG[2];
+  const phone = p(t, 0.05, 0.6) * (1 - p(t, b1 - 0.1, b1 + 0.2));
+  const ring = t > 0.5 && t < b1 - 0.1 ? (((t - 0.5) * 1.6) % 1) : -1;              // ringing arcs, no shake
+  const search = p(t, M.telefonul - 0.1, M.telefonul + 0.3) * (1 - p(t, b1 - 0.2, b1 + 0.05));
   const ang = (t - M.telefonul) * 3.1;
-  const glasses = p(t, 3.55, 4.4) * (1 - p(t, 5.95, 6.2));
-  const q = p(t, M.ochi - 0.1, M.ochi + 0.25) * (1 - p(t, 5.95, 6.2));
-  const batt = p(t, 6.05, 6.7) * mix(1, 0.45, p(t, M.oboseala + 0.25, M.oboseala + 0.6));
+  const glasses = p(t, b1 + 0.25, b1 + 1.1) * (1 - p(t, b2 - 0.05, b2 + 0.2));
+  const q = p(t, M.ochi - 0.1, M.ochi + 0.25) * (1 - p(t, b2 - 0.05, b2 + 0.2));
+  const batt = p(t, b2 + 0.05, b2 + 0.7) * mix(1, 0.45, p(t, M.oboseala + 0.25, M.oboseala + 0.6));
   return (
     <svg width={HK.icon} height={HK.icon} viewBox="-88 -88 176 176" style={{ position: 'absolute', right: 18, top: (HK.h - HK.icon) / 2 }}>
       {phone > 0 && <g opacity={Math.min(1, phone * 1.5)}><IconPhone k={phone} />
@@ -85,7 +89,7 @@ const HookIcon: React.FC = () => {
       {glasses > 0 && <g opacity={Math.min(1, glasses * 1.5)} transform="translate(0 6)"><IconGlasses k={glasses} /></g>}
       {q > 0 && <text x="46" y="-26" textAnchor="middle" fontFamily="Fraunces Variable" fontSize={64} fill={B.c.gold}
         opacity={q} transform={`translate(46 -26) scale(${0.7 + 0.3 * q}) translate(-46 26)`}>?</text>}
-      {batt > 0 && <g opacity={batt}><IconBattery k={p(t, 6.05, 6.7)} level={0.2 * p(t, 6.4, 6.8)} /></g>}
+      {batt > 0 && <g opacity={batt}><IconBattery k={p(t, b2 + 0.05, b2 + 0.7)} level={0.2 * p(t, b2 + 0.4, b2 + 0.8)} /></g>}
     </svg>
   );
 };
@@ -161,7 +165,7 @@ const SceneBombarded: React.FC = () => {
 };
 
 // ─── 03 · Roads card: memory and attention as roads (chest zone) ─────────────
-const RD = { s: 13.15, e: 24.32, top: B.y.chest, h: 340, x0: 44, x1: 908 };
+const RD = { s: SEG[4] + 0.3, e: SEG[7] + 0.12, top: B.y.chest, h: 340, x0: 44, x1: 908 };
 const ROADS = [{ name: 'Memorie', y: 160, ph: 0.4, at: M.memoria }, { name: 'Atenție', y: 266, ph: 2.1, at: M.atentia }];
 const roadY = (r: { y: number; ph: number }, x: number) => r.y + 11 * Math.sin(((x - RD.x0) / 430) * 2 * Math.PI + r.ph);
 const roadPath = (r: { y: number; ph: number }) => {
@@ -224,7 +228,7 @@ const RoadsCard: React.FC = () => {
 // ─── 04 · ✕ un moft → ✓ o necesitate ─────────────────────────────────────────
 const MoftCard: React.FC = () => {
   const t = useT();
-  const s = M.moft - 0.45, e = 28.62;
+  const s = M.moft - 0.45, e = SEG[8] - 0.08;
   const a = p(t, M.moft - 0.45, M.moft - 0.05), aOff = p(t, M.moft + 0.45, M.moft + 0.85);
   const b = p(t, M.necesitate - 0.12, M.necesitate + 0.3);
   const row: React.CSSProperties = { display: 'flex', alignItems: 'center', gap: 22, height: 78 };
