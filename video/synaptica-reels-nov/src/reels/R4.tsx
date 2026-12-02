@@ -2,8 +2,8 @@
 // In 0304 Rebeca sits low in the frame (face ≈ y 790–1140 after the camera push-in), so the cards live in the free
 // upper zone (y 192–700, over the painting) and the clinic pill sits on her chest, between chin and subtitles.
 import React from 'react';
-import { AbsoluteFill } from 'remotion';
-import { B, H, W } from '../brand';
+import { AbsoluteFill, Freeze, useCurrentFrame } from 'remotion';
+import { B, FPS, H, W } from '../brand';
 import {
   Card, ClinicPill, EndCard, Footage, GoldBar, IconBattery, IconCheck, IconCross, Insert, Subtitles, TopCard,
   colorMix, display, enter, label, lin, mix, p, useFonts, useT, type Cam, type Word,
@@ -22,6 +22,8 @@ const SEG = (edl as { segments: { out_in: number }[] }).segments.map((g) => g.ou
 // 13 „ai făcut altceva… care” · 14 „prelucrează absolut tot” · 15 „La Synaptica… brainmapping” · 16 neurofeedback ·
 // 17 „claritatea și energia” · 18 „Dacă vrei…” · 19 „dă click…” · 20 „Te așteptăm…”
 export const R4_AD_END = SEG[7] + 0.05;
+// the ad's footage and camera hold the last frame of segment 6 (no flash of the „De aceea…” take under the end-card wipe)
+const AD_LAST = Math.round(SEG[7] * FPS) - 1;
 const INS = { s: SEG[3] - 0.15, e: SEG[7] + 0.03 };
 const TOP = B.y.top;                                                        // upper card zone: 192 … ≤ 700
 
@@ -87,7 +89,7 @@ const EnergyCard: React.FC = () => {
         <div style={{ ...label, fontSize: 20, color: B.c.sage }}>Corpul</div>
         <div style={{ fontFamily: B.f.sans, fontWeight: 600, fontSize: 34, color: B.c.navy, marginTop: 4, ...enter(still) }}>nicio muncă fizică</div>
       </div>
-      <div style={{ position: 'absolute', right: 28, top: 22, fontFamily: B.f.sans, fontSize: 18, color: B.c.charcoal, opacity: 0.55 * brain }}>
+      <div style={{ position: 'absolute', right: 100, top: 22, fontFamily: B.f.sans, fontSize: 18, color: B.c.charcoal, opacity: 0.55 * brain }}>
         Reprezentare ilustrativă
       </div>
     </Card>
@@ -199,7 +201,7 @@ const SceneAttention: React.FC = () => {
 };
 
 // ─── 04 · ✕ n-ai alergat · ✕ n-ai cărat greutăți → ✓ ai suprasolicitat mecanismul care prelucrează tot ───
-const XC = { s: M.seara - 0.2, e: SEG[15] - 0.05, h: 458 };
+const XC = { s: M.epuizat2 - 0.5, e: SEG[15] - 0.05, h: 458 };            // in 0.35 s before „Epuizat” (its first line)
 const txt = (size: number, color: string = B.c.navy): React.CSSProperties => ({ fontFamily: B.f.sans, fontWeight: 600, fontSize: size, color });
 const ExhaustCard: React.FC = () => {
   const t = useT();
@@ -241,11 +243,11 @@ const ExhaustCard: React.FC = () => {
 };
 
 // ─── 05 · La Synaptica Cluj: 01 brainmapping → 02 neurofeedback, and the battery refills ───
-const ST = { s: SEG[15] + 0.1, e: M.oboseala + 0.6, h: 490 };
+const ST = { s: M.brainmapping - 0.55, e: M.oboseala + 0.6, h: 490 };   // in 0.35 s before step 01
 const StepsCard: React.FC = () => {
   const t = useT();
   const steps = [
-    { n: '01', title: 'Brainmapping', sub: 'unde s-a oprit mintea', at: M.mintea - 0.2, subAt: M.mintea - 0.2 },
+    { n: '01', title: 'Brainmapping', sub: 'unde s-a oprit mintea', at: M.brainmapping - 0.1, subAt: M.brainmapping - 0.1 },
     { n: '02', title: 'Neurofeedback', sub: 'o învățăm să se relaxeze', at: M.neurofeedback - 0.15, subAt: M.invatam - 0.1 },
   ];
   const link = p(t, M.iar2, M.neurofeedback);
@@ -286,10 +288,12 @@ const StepsCard: React.FC = () => {
 
 export const R4: React.FC<{ variant: 'full' | 'ad' }> = ({ variant }) => {
   useFonts();
+  const frame = useCurrentFrame();
   const end = variant === 'ad' ? R4_AD_END : R4_VIDEO_END;
+  const footage = <Footage src="r4.mp4" cams={CAMS} videoEnd={R4_VIDEO_END} />;
   return (
     <AbsoluteFill style={{ background: B.c.navy }}>
-      <Footage src="r4.mp4" cams={CAMS} videoEnd={R4_VIDEO_END} />
+      {variant === 'ad' && frame >= AD_LAST ? <Freeze frame={AD_LAST}>{footage}</Freeze> : footage}
       <Insert s={INS.s} e={INS.e}><SceneAttention /></Insert>
       <TopCard hideAt={INS.s + 0.05} icon={<HookIcon />} phases={[
         { in: -0.4, out: 99, lines: [['Epuizat…'], ['stând', 'pe', 'scaun?']], gold: { 'Epuizat…': M.epuizat1 } },

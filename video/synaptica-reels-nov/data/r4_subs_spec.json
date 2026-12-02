@@ -89,5 +89,6 @@
   "asteptam": ["așteptăm", 1],
   "synaptica2": ["Synaptica", 2],
   "grija": ["grijă", 1]
- }
+ },
+ "_onsets_manual": "Applied by hand to src/data/r4_subs.json after tools/subs.py (word: Whisper start → start used). Phrase-initial words that Whisper started in the silence before a segment cut, moved to ≤ 0.05 s before her audio onset (10 ms RMS, public/r4_voice.wav). Marks unchanged. pare 8.56→8.95 · Iar(1) 20.60→20.76 · De 22.48→22.66 · În 32.38→32.53 · ca 47.26→47.46 · dă 55.00→55.30 · Te 58.00→58.20"
 }

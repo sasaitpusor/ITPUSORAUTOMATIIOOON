@@ -1,7 +1,7 @@
 // R1 · „Telefonul și ochelarii” (clip 0309). Full organic cut (~41 s) and a short ad cut (~28 s, ends after „antrenament”).
 import React from 'react';
-import { AbsoluteFill, Img, staticFile } from 'remotion';
-import { B, H, W } from '../brand';
+import { AbsoluteFill, Freeze, Img, staticFile, useCurrentFrame } from 'remotion';
+import { B, FPS, H, W } from '../brand';
 import {
   Card, EndCard, Footage, GoldBar, IconBattery, IconCheck, IconCross, IconGlasses, IconMagnifier, IconPhone, Insert, MiniIcon,
   Rise, Slot, Subtitles, colorMix, display, enter, label, lin, mix, p, useFonts, useT, type Cam, type Word,
@@ -18,6 +18,8 @@ const SEG = (edl as { segments: { out_in: number }[] }).segments.map((g) => g.ou
 // segments: 0 phone · 1 glasses · 2 „Aici…oboseală” · 3 „Este…informații” · 4 „Gândește-te…drumuri” · 5 narrowing ·
 // 6 „Partea bună…antrenament” · 7 „mintea limpede” · 8 „impuls rapid” · 9 „Vino la Synaptica” · 10 „Te așteptăm”
 export const R1_AD_END = SEG[7] + 0.05;                                 // ad cut: end card right after „antrenament”
+// the ad's footage and camera hold the last frame of segment 6 (no flash of the „mintea limpede” take under the end-card wipe)
+const AD_LAST = Math.round(SEG[7] * FPS) - 1;
 const INS = { s: SEG[3] - 0.12, e: SEG[4] + 0.03 };                      // full-screen „creier bombardat”
 
 // ─── 01 · HOOK (top band, above the head) ────────────────────────────────────
@@ -275,10 +277,12 @@ const ClinicPill: React.FC = () => {
 
 export const R1: React.FC<{ variant: 'full' | 'ad' }> = ({ variant }) => {
   useFonts();
+  const frame = useCurrentFrame();
   const end = variant === 'ad' ? R1_AD_END : R1_VIDEO_END;
+  const footage = <Footage src="r1.mp4" cams={CAMS} videoEnd={R1_VIDEO_END} />;
   return (
     <AbsoluteFill style={{ background: B.c.navy }}>
-      <Footage src="r1.mp4" cams={CAMS} videoEnd={R1_VIDEO_END} />
+      {variant === 'ad' && frame >= AD_LAST ? <Freeze frame={AD_LAST}>{footage}</Freeze> : footage}
       <Insert s={INS.s} e={INS.e}><SceneBombarded /></Insert>
       <HookCard />
       <RoadsCard />

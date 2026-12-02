@@ -1,7 +1,7 @@
 // R3 · „Unde îți este gândul” (clip 0307). Full organic cut (~51.5 s) and an ad cut (~21 s, ends after „momentul de acum”).
 import React from 'react';
-import { AbsoluteFill } from 'remotion';
-import { B, H, W } from '../brand';
+import { AbsoluteFill, Freeze, useCurrentFrame } from 'remotion';
+import { B, FPS, H, W } from '../brand';
 import {
   Card, ClinicPill, EndCard, Footage, GoldBar, Insert, Subtitles, TopCard,
   colorMix, display, enter, label, lin, mix, p, useFonts, useT, type Cam, type Word,
@@ -19,6 +19,8 @@ const SEG = (edl as { segments: { out_in: number }[] }).segments.map((g) => g.ou
 // 6 „te ajutăm… brainmapping” · 7 neurofeedback · 8 „Practic…” · 9 zgomot/simțuri · 10 „Știm…” · 11 esențial · 12 „aici și acum” ·
 // 13 „Vrei să fii în prezent?…” · 14 „Scrie-ne…” · 15 „Te așteptăm…”
 export const R3_AD_END = SEG[6] + 0.05;
+// the ad's footage and camera hold the last frame of segment 5 (no flash of the „te ajutăm…” take under the end-card wipe)
+const AD_LAST = Math.round(SEG[6] * FPS) - 1;
 const INS = { s: SEG[2] - 0.15, e: SEG[6] + 0.03 };
 
 // ─── 01 · hook icons: a wandering thought · a clock that runs ─────────────────
@@ -186,10 +188,12 @@ const QuoteCard: React.FC = () => {
 
 export const R3: React.FC<{ variant: 'full' | 'ad' }> = ({ variant }) => {
   useFonts();
+  const frame = useCurrentFrame();
   const end = variant === 'ad' ? R3_AD_END : R3_VIDEO_END;
+  const footage = <Footage src="r3.mp4" cams={CAMS} videoEnd={R3_VIDEO_END} />;
   return (
     <AbsoluteFill style={{ background: B.c.navy }}>
-      <Footage src="r3.mp4" cams={CAMS} videoEnd={R3_VIDEO_END} />
+      {variant === 'ad' && frame >= AD_LAST ? <Freeze frame={AD_LAST}>{footage}</Freeze> : footage}
       <Insert s={INS.s} e={INS.e}><SceneTimeline /></Insert>
       <TopCard hideAt={INS.s + 0.05} icon={<HookIcon />} phases={[
         { in: -0.4, out: SEG[1] - 0.05, lines: [['Unde', 'îți', 'este'], ['gândul', 'acum?']], gold: { 'acum?': M.acum1 } },

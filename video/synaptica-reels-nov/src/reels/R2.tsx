@@ -1,7 +1,7 @@
 // R2 · „Fluxul de gânduri” (clip 0306). Full organic cut (~42.5 s) and an ad cut (~23 s, ends after „automatismele de gândire”).
 import React from 'react';
-import { AbsoluteFill } from 'remotion';
-import { B, H, W } from '../brand';
+import { AbsoluteFill, Freeze, useCurrentFrame } from 'remotion';
+import { B, FPS, H, W } from '../brand';
 import {
   Card, ClinicPill, EndCard, Footage, GoldBar, IconCheck, IconCross, Insert, Subtitles, TopCard,
   colorMix, display, enter, label, lin, mix, p, useFonts, useT, type Cam, type Word,
@@ -18,6 +18,8 @@ const SEG = (edl as { segments: { out_in: number }[] }).segments.map((g) => g.ou
 // segments: 0 flux · 1 gând negativ · 2 întrebare · 3 „La Synaptica… cerc vicios” · 4 automatisme · 5 metoda · 6 flexibilitate ·
 // 7 blocaje/odihnă · 8 „Creierul nu este împotriva ta” · 9 „Te putem ghida” · 10 „Lasă-ne un mesaj…”
 export const R2_AD_END = SEG[5] + 0.05;
+// the ad's footage and camera hold the last frame of segment 4 (no flash of the metoda take under the end-card wipe)
+const AD_LAST = Math.round(SEG[5] * FPS) - 1;
 const INS = { s: SEG[3] - 0.15, e: SEG[5] + 0.03 };
 
 // ─── 01 · hook icons: thoughts looping · a negative thought growing · a question at night ───
@@ -184,10 +186,12 @@ const QuoteCard: React.FC = () => {
 
 export const R2: React.FC<{ variant: 'full' | 'ad' }> = ({ variant }) => {
   useFonts();
+  const frame = useCurrentFrame();
   const end = variant === 'ad' ? R2_AD_END : R2_VIDEO_END;
+  const footage = <Footage src="r2.mp4" cams={CAMS} videoEnd={R2_VIDEO_END} />;
   return (
     <AbsoluteFill style={{ background: B.c.navy }}>
-      <Footage src="r2.mp4" cams={CAMS} videoEnd={R2_VIDEO_END} />
+      {variant === 'ad' && frame >= AD_LAST ? <Freeze frame={AD_LAST}>{footage}</Freeze> : footage}
       <Insert s={INS.s} e={INS.e}><SceneCircle /></Insert>
       <TopCard hideAt={INS.s + 0.05} icon={<HookIcon />} phases={[
         { in: -0.4, out: SEG[1] - 0.05, lines: [['Când', 'gândurile'], ['nu', 'se', 'mai', 'opresc…']], gold: { gândurile: M.ganduri } },
