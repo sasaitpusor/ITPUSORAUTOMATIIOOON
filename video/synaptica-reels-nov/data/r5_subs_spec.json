@@ -1,0 +1,311 @@
+{
+ "fix": [
+  [
+   "Sinaptica",
+   "Synaptica"
+  ],
+  [
+   "Sinaptica.",
+   "Synaptica."
+  ],
+  [
+   "Sinaptica!",
+   "Synaptica."
+  ],
+  [
+   "Sinaptica,",
+   "Synaptica,"
+  ],
+  [
+   "spunem",
+   "spune-mi"
+  ],
+  [
+   "nouătatea",
+   "noutatea"
+  ],
+  [
+   "nemişcat",
+   "nemișcat"
+  ],
+  [
+   "ta!",
+   "ta."
+  ]
+ ],
+ "accent": [
+  "truc.",
+  "dopamină.",
+  "prelungită.",
+  "neurofeedback."
+ ],
+ "breaks": [
+  "telefonul,",
+  "configurări,",
+  "utilizare",
+  "spune-mi",
+  "content",
+  "așa",
+  "Instagram",
+  "activează",
+  "recompensă",
+  "timp:3",
+  "noutatea",
+  "loc",
+  "greu:1",
+  "sarcini",
+  "exemplu,",
+  "arată",
+  "întotdeauna",
+  "final,",
+  "seama",
+  "prins",
+  "pare:1",
+  "făcut",
+  "antrenat",
+  "că:4",
+  "atenția"
+ ],
+ "marks": {
+  "truc": [
+   "truc.",
+   1
+  ],
+  "deschide": [
+   "Deschide",
+   1
+  ],
+  "configurari": [
+   "configurări,",
+   1
+  ],
+  "utilizare": [
+   "utilizare",
+   1
+  ],
+  "cat": [
+   "cât",
+   1
+  ],
+  "telefon": [
+   "telefon.",
+   1
+  ],
+  "multi": [
+   "Mulți",
+   1
+  ],
+  "prajeste": [
+   "prăjește",
+   1
+  ],
+  "insa": [
+   "Însă",
+   1
+  ],
+  "nu_stau": [
+   "stau",
+   1
+  ],
+  "o_sa": [
+   "o",
+   1
+  ],
+  "explic": [
+   "explic",
+   1
+  ],
+  "instagram1": [
+   "Instagram",
+   1
+  ],
+  "fiecare": [
+   "fiecare",
+   1
+  ],
+  "reel1": [
+   "reel",
+   1
+  ],
+  "sistemul": [
+   "sistemul",
+   1
+  ],
+  "recompensa": [
+   "recompensă",
+   1
+  ],
+  "elibereaza": [
+   "eliberează",
+   1
+  ],
+  "dopamina": [
+   "dopamină.",
+   1
+  ],
+  "hormonul": [
+   "Hormonul",
+   1
+  ],
+  "scurt1": [
+   "scurt",
+   1
+  ],
+  "noutatea": [
+   "noutatea",
+   1
+  ],
+  "consumi": [
+   "consumi",
+   1
+  ],
+  "continut": [
+   "conținut",
+   1
+  ],
+  "atat": [
+   "atât",
+   1
+  ],
+  "greu1": [
+   "greu",
+   1
+  ],
+  "concentrezi": [
+   "concentrezi",
+   1
+  ],
+  "atentie": [
+   "atenție",
+   1
+  ],
+  "prelungita": [
+   "prelungită.",
+   1
+  ],
+  "exemplu": [
+   "exemplu,",
+   1
+  ],
+  "scroll1": [
+   "scroll",
+   1
+  ],
+  "aplicatia": [
+   "aplicația",
+   1
+  ],
+  "placul": [
+   "placul",
+   1
+  ],
+  "dar": [
+   "dar",
+   1
+  ],
+  "neasteptate": [
+   "neașteptate,",
+   1
+  ],
+  "amestecate": [
+   "amestecate",
+   1
+  ],
+  "urmeaza": [
+   "urmează",
+   1
+  ],
+  "scroll2": [
+   "scroll",
+   2
+  ],
+  "din_nou": [
+   "nou",
+   2
+  ],
+  "inca": [
+   "încă",
+   1
+  ],
+  "scroll3": [
+   "scroll",
+   3
+  ],
+  "nemiscat": [
+   "nemișcat",
+   1
+  ],
+  "telefonului": [
+   "telefonului.",
+   1
+  ],
+  "viata": [
+   "viața",
+   1
+  ],
+  "lenta": [
+   "lentă.",
+   1
+  ],
+  "task": [
+   "task",
+   1
+  ],
+  "greu2": [
+   "greu",
+   2
+  ],
+  "conversatie": [
+   "conversație",
+   1
+  ],
+  "lunga": [
+   "lungă.",
+   1
+  ],
+  "si_asta": [
+   "asta",
+   1
+  ],
+  "vestea": [
+   "Vestea",
+   1
+  ],
+  "antrenezi": [
+   "antrenezi",
+   1
+  ],
+  "atentia": [
+   "atenția",
+   1
+  ],
+  "putin1": [
+   "puțin",
+   1
+  ],
+  "putin2": [
+   "puțin",
+   2
+  ],
+  "prin": [
+   "prin",
+   1
+  ],
+  "neurofeedback": [
+   "neurofeedback.",
+   1
+  ],
+  "asteptam": [
+   "așteptăm",
+   1
+  ],
+  "synaptica": [
+   "Synaptica.",
+   1
+  ],
+  "prea2": [
+   "prea",
+   2
+  ]
+ }
+}

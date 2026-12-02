@@ -1,0 +1,392 @@
+{
+ "fix": [
+  [
+   "Sinaptica",
+   "Synaptica"
+  ],
+  [
+   "Sinaptica,",
+   "Synaptica,"
+  ],
+  [
+   "Sinaptica.",
+   "Synaptica."
+  ],
+  [
+   "9.",
+   "noapte."
+  ],
+  [
+   "antrenezi",
+   "antrenez"
+  ],
+  [
+   "op",
+   "optim"
+  ],
+  [
+   "direcție",
+   "direcție,"
+  ],
+  [
+   "real",
+   "real,"
+  ],
+  [
+   "urmă",
+   "urmă,"
+  ],
+  [
+   "uita",
+   "uita:"
+  ]
+ ],
+ "accent": [
+  "remodela",
+  "conexiune",
+  "bune.",
+  "abilitate"
+ ],
+ "breaks": [
+  "aproximativ",
+  "neuroni",
+  "atent",
+  "rău",
+  "uiți",
+  "bune:1",
+  "obișnui",
+  "bun",
+  "antrenez",
+  "simți",
+  "impuls",
+  "direcție",
+  "tău:2",
+  "ajutăm",
+  "creierul:3",
+  "optim",
+  "pozitive",
+  "negative",
+  "urmă",
+  "tău:3",
+  "real:2",
+  "jos",
+  "cluj:2",
+  "uita",
+  "gândești:2",
+  "synaptica:3"
+ ],
+ "marks": {
+  "stiai": [
+   "Știai",
+   1
+  ],
+  "gandesti": [
+   "gândești",
+   1
+  ],
+  "iti": [
+   "îți",
+   1
+  ],
+  "remodela": [
+   "remodela",
+   1
+  ],
+  "creierul1": [
+   "creierul?",
+   1
+  ],
+  "creierul2": [
+   "Creierul",
+   2
+  ],
+  "aproximativ": [
+   "aproximativ",
+   1
+  ],
+  "n86": [
+   "86",
+   1
+  ],
+  "miliarde": [
+   "miliarde",
+   1
+  ],
+  "neuroni": [
+   "neuroni",
+   1
+  ],
+  "comunica": [
+   "comunică",
+   1
+  ],
+  "fiecare": [
+   "Fiecare",
+   1
+  ],
+  "gand": [
+   "gând",
+   1
+  ],
+  "repeti": [
+   "repeți",
+   1
+  ],
+  "intareste": [
+   "întărește",
+   1
+  ],
+  "conexiune": [
+   "conexiune",
+   1
+  ],
+  "creier": [
+   "creier.",
+   1
+  ],
+  "de_aceea": [
+   "De",
+   4
+  ],
+  "atent": [
+   "atent",
+   1
+  ],
+  "rau": [
+   "rău,",
+   1
+  ],
+  "vezi": [
+   "vezi",
+   1
+  ],
+  "probleme": [
+   "probleme.",
+   1
+  ],
+  "dar": [
+   "Dar",
+   1
+  ],
+  "alegi": [
+   "alegi",
+   1
+  ],
+  "lucrurile": [
+   "lucrurile",
+   1
+  ],
+  "bune1": [
+   "bune",
+   1
+  ],
+  "mintea1": [
+   "mintea",
+   1
+  ],
+  "obisnui": [
+   "obișnui",
+   1
+  ],
+  "aleaga": [
+   "aleagă",
+   1
+  ],
+  "partile": [
+   "părțile",
+   1
+  ],
+  "bune2": [
+   "bune",
+   2
+  ],
+  "sigur": [
+   "Sigur,",
+   1
+  ],
+  "data": [
+   "dată.",
+   1
+  ],
+  "un_singur": [
+   "Un",
+   1
+  ],
+  "noapte": [
+   "noapte.",
+   1
+  ],
+  "este": [
+   "Este",
+   2
+  ],
+  "abilitate": [
+   "abilitate",
+   1
+  ],
+  "antrenez": [
+   "antrenez",
+   1
+  ],
+  "mici": [
+   "mici",
+   1
+  ],
+  "exercitii": [
+   "exerciții",
+   1
+  ],
+  "facute": [
+   "făcute",
+   1
+  ],
+  "zi_end": [
+   "zi.",
+   4
+  ],
+  "iar": [
+   "Iar",
+   1
+  ],
+  "impuls": [
+   "impuls",
+   1
+  ],
+  "directie": [
+   "direcție,",
+   1
+  ],
+  "vrei": [
+   "vrei",
+   1
+  ],
+  "suport": [
+   "suport",
+   1
+  ],
+  "echilibreze": [
+   "echilibreze,",
+   1
+  ],
+  "la_syn": [
+   "Synaptica",
+   1
+  ],
+  "ajutam": [
+   "ajutăm",
+   1
+  ],
+  "neurofeedback": [
+   "neurofeedback.",
+   1
+  ],
+  "metoda": [
+   "metodă",
+   1
+  ],
+  "optim": [
+   "optim",
+   1
+  ],
+  "refaca": [
+   "refacă",
+   1
+  ],
+  "tiparele": [
+   "tiparele",
+   1
+  ],
+  "pozitive": [
+   "pozitive",
+   1
+  ],
+  "efort": [
+   "efort.",
+   1
+  ],
+  "daca4": [
+   "Dacă",
+   4
+  ],
+  "lasi": [
+   "lași",
+   1
+  ],
+  "ganduri_neg": [
+   "gândurile",
+   1
+  ],
+  "negative": [
+   "negative",
+   1
+  ],
+  "stresul": [
+   "stresul",
+   1
+  ],
+  "urma": [
+   "urmă,",
+   1
+  ],
+  "sprijin": [
+   "sprijin",
+   1
+  ],
+  "click": [
+   "click",
+   1
+  ],
+  "formularul": [
+   "formularul.",
+   1
+  ],
+  "te_asteptam": [
+   "Te",
+   3
+  ],
+  "asteptam": [
+   "așteptăm",
+   1
+  ],
+  "synaptica2": [
+   "Synaptica",
+   2
+  ],
+  "uita": [
+   "uita:",
+   1
+  ],
+  "mintea3": [
+   "mintea",
+   3
+  ],
+  "devine": [
+   "devine",
+   1
+  ],
+  "gandesti3": [
+   "gândești",
+   2
+  ],
+  "des": [
+   "des",
+   1
+  ],
+  "zi_end2": [
+   "zi.",
+   6
+  ],
+  "hai": [
+   "Hai",
+   1
+  ],
+  "synaptica3": [
+   "Synaptica,",
+   3
+  ],
+  "grija": [
+   "grijă",
+   1
+  ]
+ }
+}
