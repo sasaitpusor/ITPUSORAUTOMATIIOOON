@@ -216,11 +216,11 @@ const RoadsCard: React.FC = () => {
           );
         })}
       </svg>
-      <div style={{ position: 'absolute', right: 28, top: 22, display: 'flex', alignItems: 'center', gap: 10, ...enter(pill) }}>
+      <div style={{ position: 'absolute', right: B.x.right - B.x.safeRight, top: 22, display: 'flex', alignItems: 'center', gap: 10, ...enter(pill) }}>
         <IconCheck k={p(t, M.antrenament, M.antrenament + 0.5)} size={44} />
         <span style={{ fontFamily: B.f.sans, fontWeight: 600, fontSize: 28, color: B.c.navy }}>antrenament</span>
       </div>
-      <div style={{ position: 'absolute', right: 30, bottom: 12, fontFamily: B.f.sans, fontSize: 18, color: B.c.charcoal, opacity: 0.55 * draw }}>
+      <div style={{ position: 'absolute', right: B.x.right - B.x.safeRight, bottom: 12, fontFamily: B.f.sans, fontSize: 18, color: B.c.charcoal, opacity: 0.55 * draw }}>
         Reprezentare ilustrativă
       </div>
     </Card>

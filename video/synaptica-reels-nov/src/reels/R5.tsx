@@ -15,7 +15,21 @@ import adCamera from '../data/r5ad_camera.json';
 import adEdl from '../data/r5ad_edl.json';
 
 const M = (subs as { marks: Record<string, number> }).marks;
-const PH = (subs as { phrases: Word[][] }).phrases;
+// Word groups kept on one subtitle line: the balanced two-line wrap would otherwise break inside them („consumi mai / mult”).
+// Joined with a no-break space into one token that lights up on its first word.
+const KEEP = ['genul acesta', 'mai mult conținut'];
+const glue = (ph: Word[]): Word[] => {
+  const out: Word[] = [];
+  for (let i = 0; i < ph.length; i++) {
+    const g = KEEP.map((k) => k.split(' ')).find((k) => k.every((x, j) => ph[i + j]?.t === x));
+    if (!g) { out.push(ph[i]); continue; }
+    const ws = ph.slice(i, i + g.length);
+    out.push({ t: ws.map((w) => w.t).join(' '), s: ws[0].s, e: ws[ws.length - 1].e, a: ws.some((w) => w.a) });
+    i += g.length - 1;
+  }
+  return out;
+};
+const PH = (subs as { phrases: Word[][] }).phrases.map(glue);
 const CAMS = camera as Cam[];
 export const R5_VIDEO_END = (edl as { total: number }).total;
 const SEG = (edl as { segments: { out_in: number }[] }).segments.map((g) => g.out_in);
@@ -136,9 +150,9 @@ const HookCard: React.FC = () => {
 // ─── 02 · myth: ✕ „îți prăjește creierul” → „o să-ți explic de ce” ─────────────
 const MythCard: React.FC = () => {
   const t = useT();
-  const s = M.prajeste - 0.55, e = INS.s + 0.1;                              // comes in with „îți prăjește creierul”, never empty
-  const r1 = p(t, s + 0.12, s + 0.52);
-  const cross = 0.6 * p(t, M.prajeste - 0.3, M.prajeste + 0.3) + 0.4 * p(t, M.nu_stau - 0.15, M.nu_stau + 0.35);
+  const s = Math.max(SEG[1] + 0.02, M.multi - 0.06), e = INS.s + 0.1;       // card + label come in on „Mulți” (segment 1 starts just before)
+  const r1 = p(t, M.prajeste - 0.43, M.prajeste - 0.03);                     // the ✕ row comes in with „îți prăjește creierul”
+  const cross = p(t, M.prajeste - 0.3, M.prajeste + 0.3);                     // the whole ✕ (ring + both strokes) draws on „prăjește”
   const strike = p(t, M.nu_stau, M.nu_stau + 0.45);
   const r2 = p(t, M.o_sa - 0.15, M.o_sa + 0.25);
   const row: React.CSSProperties = { display: 'flex', alignItems: 'center', gap: 18, height: 60 };
@@ -296,6 +310,9 @@ const AttentionCard: React.FC = () => {
 // ─── 05 · the feed: „pe placul tău” and „neașteptat” mixed, scrolling faster (illustrative) ───
 const FD = { s: SEG[13] + 0.12, e: SEG[20] - 0.05, h: 262, top: 84, winH: 152, tileH: 64, gap: 12, colW: 430 };
 const PITCH = FD.tileH + FD.gap;
+// Tiles fade out over 18 px at the window's top and bottom edges: cream gradients over the window, equivalent to a mask on the cream card
+// (a CSS mask-image on the window dropped all tiles on random frames in renderMedia).
+const EDGE = 18, CREAM0 = 'rgba(250,247,241,0)';
 const speedAt = (t: number) => 70 * p(t, M.scroll1 - 0.2, M.scroll1 + 0.4) + 80 * p(t, M.urmeaza - 0.2, M.urmeaza + 0.4)
   + 160 * p(t, M.scroll2 - 0.2, M.scroll2 + 0.3) + 240 * p(t, M.scroll3 - 0.2, M.scroll3 + 0.3);
 const offsetAt = (t: number) => { let o = 0; for (let x = FD.s; x < t; x += 1 / 60) o += speedAt(x) / 60; return o; };
@@ -345,7 +362,11 @@ const FeedCard: React.FC = () => {
         <span style={{ ...label, color: B.c.sage }}>Când dai scroll</span>
         <span style={illus}>Reprezentare ilustrativă</span>
       </div>
-      <div style={{ position: 'absolute', left: 40, right: 40, top: FD.top, height: FD.winH, overflow: 'hidden' }}>{tiles}</div>
+      <div style={{ position: 'absolute', left: 40, right: 40, top: FD.top, height: FD.winH, overflow: 'hidden' }}>
+        {tiles}
+        <div style={{ position: 'absolute', left: 0, right: 0, top: 0, height: EDGE, background: `linear-gradient(${B.c.cream}, ${CREAM0})` }} />
+        <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: EDGE, background: `linear-gradient(${CREAM0}, ${B.c.cream})` }} />
+      </div>
     </Card>
   );
 };
@@ -391,7 +412,7 @@ const STEPS = 5, SW = 168, RISE = 15, BASE = 104;
 const StepsCard: React.FC = () => {
   const t = useT();
   const { M, stepsE: e } = useTL();
-  const s = M.antrenezi - 0.45;                                              // comes in on „antrenezi”, never empty
+  const s = M.vestea - 0.06;                                                 // card + label come in on „Vestea”, the title on „antrenezi”
   const title = p(t, M.antrenezi - 0.2, M.antrenezi + 0.2), nf = p(t, M.neurofeedback - 0.05, M.neurofeedback + 0.3);
   const t0 = M.atentia, dt = (M.prin + 0.1 - M.atentia) / STEPS;
   const ks = Array.from({ length: STEPS }, (_, j) => p(t, t0 + j * dt, t0 + (j + 1) * dt));
@@ -436,7 +457,8 @@ export const R5: React.FC<{ variant: 'full' | 'ad' }> = ({ variant }) => {
         {!ad && <LifeCard />}
         <StepsCard />
         {!ad && <ClinicPill s={M.asteptam - 0.2} s2={M.synaptica} />}
-        <Subtitles phrases={phrases} navy={ad ? [] : [[INS.s + 0.2, INS.e]]} hideFrom={tl.end} />
+        {/* ad: the last subtitle stays solid until the end-card wipe has covered it (it used to vanish one frame before the wipe reached it) */}
+        <Subtitles phrases={phrases} navy={ad ? [] : [[INS.s + 0.2, INS.e]]} hideFrom={ad ? tl.end + 0.4 : tl.end} />
         <EndCard s={tl.end} />
       </AbsoluteFill>
     </TLx.Provider>

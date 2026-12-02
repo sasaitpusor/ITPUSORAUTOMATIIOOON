@@ -156,7 +156,7 @@ const NoiseCard: React.FC = () => {
       </svg>
       <div style={{ position: 'absolute', left: 40, bottom: 26, fontFamily: B.f.sans, fontWeight: 600, fontSize: 28, color: B.c.charcoal,
         opacity: lz * mix(1, 0.45, calm) }}>zgomot</div>
-      <div style={{ position: 'absolute', right: 40, bottom: 26, fontFamily: B.f.sans, fontWeight: 600, fontSize: 28, color: B.c.goldDark, ...enter(ls) }}>
+      <div style={{ position: 'absolute', right: B.x.right - B.x.safeRight, bottom: 26, fontFamily: B.f.sans, fontWeight: 600, fontSize: 28, color: B.c.goldDark, ...enter(ls) }}>
         simțuri
       </div>
     </Card>

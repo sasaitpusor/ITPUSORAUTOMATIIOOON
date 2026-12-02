@@ -1,7 +1,7 @@
 // R9 · „De ce nu te lasă TikTok” (clip 0300). Full organic cut (~90 s) and an ad cut (~25.2 s, ends after „La fiecare clip nou.”).
 import React from 'react';
-import { AbsoluteFill } from 'remotion';
-import { B, W } from '../brand';
+import { AbsoluteFill, Freeze, useCurrentFrame } from 'remotion';
+import { B, FPS, W } from '../brand';
 import {
   Card, ClinicPill, EndCard, Footage, GoldBar, IconCross, Insert, Subtitles, TopCard,
   colorMix, display, enter, label, lin, mix, p, useFonts, useT, type Cam, type Word,
@@ -11,7 +11,21 @@ import camera from '../data/r9_camera.json';
 import edl from '../data/r9_edl.json';
 
 const M = (subs as { marks: Record<string, number> }).marks;
-const PH = (subs as { phrases: Word[][] }).phrases;
+// Word groups kept on one subtitle line: the balanced two-line wrap would otherwise leave them split („este o / mașină”).
+// Joined with a no-break space into one token that lights up on its first word.
+const KEEP = ['o mașină'];
+const glue = (ph: Word[]): Word[] => {
+  const out: Word[] = [];
+  for (let i = 0; i < ph.length; i++) {
+    const g = KEEP.map((k) => k.split(' ')).find((k) => k.every((x, j) => ph[i + j]?.t === x));
+    if (!g) { out.push(ph[i]); continue; }
+    const ws = ph.slice(i, i + g.length);
+    out.push({ t: ws.map((w) => w.t).join('\u00a0'), s: ws[0].s, e: ws[ws.length - 1].e, a: ws.some((w) => w.a) });
+    i += g.length - 1;
+  }
+  return out;
+};
+const PH = (subs as { phrases: Word[][] }).phrases.map(glue);
 const CAMS = camera as Cam[];
 export const R9_VIDEO_END = (edl as { total: number }).total;
 const SEG = (edl as { segments: { out_in: number }[] }).segments.map((g) => g.out_in);
@@ -22,6 +36,9 @@ const SEG = (edl as { segments: { out_in: number }[] }).segments.map((g) => g.ou
 // 22 „vrea să știe… nu reușește” · 23 „lipit de ecran…” · 24 „motivul principal… TikTok” · 25 „Se poate îmbunătăți…?” · 26 „Cu siguranță!” ·
 // 27 „Dacă îți înveți…” · 28 „Asta facem noi prin neurofeedback” · 29 „Antrenăm mintea…” · 30 „Te așteptăm…”
 export const R9_AD_END = SEG[7] - 0.02;                                // in the silence before „Bun,” (its voicing starts at the cut)
+// the ad's footage and camera hold the last frame of segment 6 (no flash of the „Bun, dar…” take under the end-card wipe);
+// clamped to the last frame before the end card starts
+const AD_LAST = Math.min(Math.round(SEG[7] * FPS) - 1, Math.ceil(R9_AD_END * FPS) - 1);
 const INS1 = { s: SEG[9] - 0.15, e: SEG[18] + 0.03 };                 // mașină de predicție → feed-ul tău → amestecate continuu
 const INS2 = { s: SEG[21] - 0.15, e: SEG[24] + 0.03 };                // bulversează → nu reușește → swipe peste swipe
 const CARD_TOP = 1100;
@@ -396,7 +413,7 @@ const StimulusCard: React.FC = () => {
   );
 };
 
-// ─── 05 · „Se poate îmbunătăți?” → antrenament prin neurofeedback: agitație → liniște (illustrative wave) ───
+// ─── 05 · „Se poate îmbunătăți?” → antrenament prin neurofeedback: agitații → liniște (illustrative wave) ───
 const CalmCard: React.FC = () => {
   const t = useT();
   const s = SEG[25] + 0.1, e = M.te_ast - 0.25;
@@ -429,7 +446,7 @@ const CalmCard: React.FC = () => {
         {focus > 0 && <circle cx={fx} cy={fy} r={mix(4, 13, focus)} fill={B.c.goldDark} opacity={focus} />}
       </svg>
       <div style={{ position: 'absolute', left: 40, bottom: 24, ...sans(27, B.c.charcoal), opacity: mix(1, 0.45, calm) }}>
-        <span style={{ opacity: ag }}>agitație</span><span style={{ opacity: no }}> · noutăți</span>
+        <span style={{ opacity: ag }}>agitații</span><span style={{ opacity: no }}> · noutăți</span>
       </div>
       <div style={{ position: 'absolute', right: 72, bottom: 24, ...sans(27, B.c.goldDark) }}>
         <span style={{ opacity: li }}>liniște</span><span style={{ opacity: co }}> · concentrare</span>
@@ -440,10 +457,12 @@ const CalmCard: React.FC = () => {
 
 export const R9: React.FC<{ variant: 'full' | 'ad' }> = ({ variant }) => {
   useFonts();
+  const frame = useCurrentFrame();
   const end = variant === 'ad' ? R9_AD_END : R9_VIDEO_END;
+  const footage = <Footage src="r9.mp4" cams={CAMS} videoEnd={R9_VIDEO_END} />;
   return (
     <AbsoluteFill style={{ background: B.c.navy }}>
-      <Footage src="r9.mp4" cams={CAMS} videoEnd={R9_VIDEO_END} />
+      {variant === 'ad' && frame >= AD_LAST ? <Freeze frame={AD_LAST}>{footage}</Freeze> : footage}
       <TopCard hideAt={SEG[3] - 0.1} size={80} icon={<HookIcon />} phases={[
         { in: -0.4, out: SEG[1] - 0.05, lines: [['Stai!'], ['Nu', 'da', 'scroll', 'încă!']], gold: { 'Stai!': -1 } },
         { in: SEG[1] - 0.02, out: M.atat1 - 0.12, lines: [['De', 'ce', 'ne', 'ține'], ['aplicația', 'asta']] },

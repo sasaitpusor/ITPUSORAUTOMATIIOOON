@@ -26,6 +26,9 @@ export const R8_AD_END = SEG[9] + 0.05;
 const AD_VIDEO_END = SEG[9];
 const CAMS_AD = CAMS.filter((c) => c.s < AD_VIDEO_END - 0.01);
 const INS = { s: SEG[2] - 0.15, e: SEG[7] + 0.03 };
+// Hook swap: phase 1 rolls out as „creier?” ends; phase 2 rolls in only once phase 1's second line (exit starts
+// 0.06 s later and lasts 0.3 s, see TopCard) has fully left its slot, so the two phases never share a slot.
+const HOOK_OUT = SEG[1] - 0.3, HOOK_IN = HOOK_OUT + 0.06 + 0.3;
 
 // stroke that draws in with k: 0→1 (same recipe as the lib icons)
 const st = (k: number, color: string, w = 3.5) => ({
@@ -72,6 +75,17 @@ const HookIcon: React.FC = () => {
   );
 };
 
+// The descender of „pentru” stays clipped at the top of line 2's slot for the ~0.2 s tail of its exit ease. A navy
+// strip over that band (the card is navy, so the strip itself is invisible) fades it out once the line's body has
+// left, and is gone before phase 2 rolls in: the card is clean between the two phases.
+const HookSwapMask: React.FC = () => {
+  const t = useT();
+  const a = HOOK_OUT + 0.06 + 0.06;
+  if (t < a || t >= HOOK_IN) return null;
+  const top = B.y.top + 20 + Math.round(70 * 1.12) - 12;                     // TopCard: text top 20, slot 2 starts lh − 10
+  return <div style={{ position: 'absolute', left: B.x.left + 30, top, width: 710, height: 30, background: B.c.navy, opacity: p(t, a, a + 0.05) }} />;
+};
+
 // ─── 02 · full-screen: the night. Restless line → deep slow waves, then the brain's three night jobs ───
 const MOON = { x: 540, y: 690, r: 92 };
 const STARS = [[300, 600, 3], [372, 760, 2.5], [760, 590, 3.5], [820, 770, 2.5], [690, 840, 2], [240, 700, 2], [880, 680, 2], [420, 560, 2]];
@@ -104,7 +118,7 @@ const SceneNight: React.FC = () => {
   const starsK = p(t, s + 0.4, s + 1.4);
   const waveIn = p(t, s + 0.5, s + 1.4);
   // titles: A „Îl pierzi / în fiecare noapte…” → B „Somn adânc” + „creierul își face mentenanța”
-  const aIn = p(t, s, s + 0.4), aL2 = p(t, M.pierzi - 0.1, M.pierzi + 0.3), aOut = p(t, SEG[3] - 0.25, SEG[3] + 0.05);
+  const aIn = p(t, M.pierzi - 0.28, M.pierzi + 0.12), aL2 = p(t, M.pierzi - 0.1, M.pierzi + 0.3), aOut = p(t, SEG[3] - 0.25, SEG[3] + 0.05);
   const aSub = p(t, M.dormi1 - 0.35, M.dormi1 + 0.05);
   const bIn = p(t, SEG[3] + 0.05, SEG[3] + 0.45), bGold = p(t, M.adanc - 0.05, M.adanc + 0.3);
   const bSub = p(t, M.creierul1 - 0.15, M.creierul1 + 0.25), mGold = p(t, M.mentenanta - 0.05, M.mentenanta + 0.3);
@@ -219,7 +233,7 @@ const CoffeeCard: React.FC = () => {
     <Card s={s} e={e} top={1100} h={262} pad="28px 40px">
       <GoldBar />
       <div style={{ ...label, color: B.c.sage, marginTop: 12 }}>Cafeaua</div>
-      <svg width={190} height={190} viewBox="-95 -95 190 190" style={{ position: 'absolute', right: 34, top: 44 }}>
+      <svg width={190} height={190} viewBox="-95 -95 190 190" style={{ position: 'absolute', right: 44, top: 44 }}>
         <path d="M-52 -14 H40 V22 C40 50 22 64 -6 64 C-34 64 -52 50 -52 22 Z" {...st(cup, B.c.navy, 5)} />
         <path d="M40 -2 C66 -2 66 34 38 34" {...st(p(t, s + 0.5, s + 1.0), B.c.navy, 5)} />
         <path d="M-64 76 H52" {...st(p(t, s + 0.6, s + 1.0), B.c.navy, 5)} />
@@ -264,7 +278,7 @@ const NeuroCard: React.FC = () => {
     <Card s={NF.s} e={NF.e} top={1100} h={NF.h} pad="26px 40px">
       <GoldBar />
       <div style={{ ...label, color: B.c.sage, marginTop: 12 }}>Neurofeedback</div>
-      <div style={{ ...display(46, B.c.navy), marginTop: 10, ...enter(title) }}>Antrenează creierul</div>
+      <div style={{ ...display(46, B.c.navy), marginTop: 10, ...enter(title) }}>Poate ajuta creierul</div>
       <div style={{ ...display(46, B.c.navy), marginTop: 2, ...enter(l2) }}>
         să-și refacă <span style={{ color: colorMix(gold, B.c.navy, B.c.goldDark) }}>tiparele de somn</span>
       </div>
@@ -300,14 +314,15 @@ export const R8: React.FC<{ variant: 'full' | 'ad' }> = ({ variant }) => {
         : <Footage src="r8.mp4" cams={CAMS} videoEnd={R8_VIDEO_END} />}
       <Insert s={INS.s} e={INS.e}><SceneNight /></Insert>
       <TopCard hideAt={INS.s + 0.05} icon={<HookIcon />} phases={[
-        { in: -0.4, out: SEG[1] - 0.05, lines: [['Vrei', 'detox'], ['pentru', 'creier?']], gold: { detox: M.detox } },
-        { in: SEG[1] - 0.02, out: 99, lines: [['Nu-l', 'găsești'], ['în', 'suplimente.']], gold: { 'suplimente.': M.suplimente } },
+        { in: -0.4, out: HOOK_OUT, lines: [['Vrei', 'detox'], ['pentru', 'creier?']], gold: { detox: M.detox } },
+        { in: HOOK_IN, out: 99, lines: [['Nu-l', 'găsești'], ['în', 'suplimente.']], gold: { 'suplimente.': M.suplimente } },
       ]} />
+      <HookSwapMask />
       <EffectsCard ad={variant === 'ad'} />
       {variant === 'full' && <CoffeeCard />}
       {variant === 'full' && <PillWindow s={M.la - 0.1} s2={M.neurofeedback} e={NF.s + 0.05} />}
       {variant === 'full' && <NeuroCard />}
-      {variant === 'full' && <PillWindow s={SEG[20] - 0.05} s2={M.te_asteptam} />}
+      {variant === 'full' && <PillWindow s={M.te_asteptam - 0.02} s2={M.te_asteptam + 0.4} />}
       <Subtitles phrases={PH} navy={[[INS.s + 0.2, INS.e]]} hideFrom={end} />
       <EndCard s={end} />
     </AbsoluteFill>

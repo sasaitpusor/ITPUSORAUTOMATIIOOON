@@ -1,6 +1,10 @@
 {
  "fix": [
   [
+   "Stai,",
+   "Stai!"
+  ],
+  [
    "Sinaptica",
    "Synaptica"
   ],
@@ -467,5 +471,7 @@
    "grijă",
    1
   ]
- }
+ },
+ "_manual": "Applied by hand to src/data/r9_subs.json after tools/subs.py: the first „nu” → „Nu” (hook „Stai! Nu da scroll încă!”, as on the hook card; a fix would capitalise every „nu”). „Stai!” ends a phrase, so the subtitle breaks after it.",
+ "_agitatii": "79.40 s „agitații” (plural), kept in the subtitle and now also on the CalmCard: Whisper large-v3 on public/r9_voice.wav snippets 76.70–80.65, 77.50–80.62, 78.50–80.60, 79.00–80.60, 79.20–80.10 and 76.70–82.90 (beam 5) all give „agitații” (p 0.79–0.998); with the prefix forced up to „mereu” the best continuation is „agitații” in every snippet, „agitație” only lower in the beam. After the [ts] of „-ți” (79.86–79.90) there are only ~40 ms of [i] (F1 ≈ 280 Hz, F2 ≈ 2.5–2.8 kHz) before the [ʃ] of „și” (79.96), no [e] vowel. The script and rebeca_text in notes_R9.json have „agitație”; she does not say it."
 }

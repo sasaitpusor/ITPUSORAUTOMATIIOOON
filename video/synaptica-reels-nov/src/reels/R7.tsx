@@ -169,7 +169,7 @@ const SceneNetwork: React.FC = () => {
 // ─── 03 · Ce alegi să vezi: atent la rău → probleme (dims) · atent la bine → părțile bune (gold, gets stronger) ───
 const PathsCard: React.FC = () => {
   const t = useT();
-  const s = SEG[3] + 0.15, e = SEG[5] - 0.05;
+  const s = M.atent - 0.6, e = SEG[5] - 0.05;                            // card enters 0.35 s before its first row
   const r1 = p(t, M.atent - 0.25, M.atent + 0.15), a1 = p(t, M.rau - 0.1, M.probleme + 0.1), e1 = p(t, M.probleme - 0.1, M.probleme + 0.3);
   const off = p(t, M.dar - 0.1, M.dar + 0.4);
   const r2 = p(t, M.alegi - 0.2, M.alegi + 0.2), a2 = p(t, M.bune1 - 0.1, M.aleaga + 0.1), e2 = p(t, M.partile - 0.1, M.partile + 0.3);
@@ -279,7 +279,7 @@ const BalanceCard: React.FC = () => {
 const STRIP = Array.from({ length: 10 }, (_, i) => ({ x: 64 + i * 91.6, y: i % 2 ? 252 : 206 }));
 const NeuroCard: React.FC = () => {
   const t = useT();
-  const s = SEG[10] + 0.15, e = SEG[13] - 0.05;
+  const s = M.neurofeedback - 0.85, e = SEG[13] - 0.05;                 // card enters 0.3 s before its title
   const ti = p(t, M.neurofeedback - 0.55, M.neurofeedback - 0.15), nf = p(t, M.neurofeedback - 0.05, M.neurofeedback + 0.4);
   const r0 = M.refaca - 0.1, r1 = M.pozitive + 0.5;
   const at = (i: number) => mix(r0, r1, i / (STRIP.length - 1));
@@ -370,8 +370,8 @@ export const R7: React.FC<{ variant: 'full' | 'ad' }> = ({ variant }) => {
       {variant === 'ad' && frame >= AD_LAST ? <Freeze frame={AD_LAST}>{footage}</Freeze> : footage}
       <Insert s={INS.s} e={INS.e}><SceneNetwork /></Insert>
       <TopCard hideAt={INS.s + 0.05} icon={<HookIcon />} phases={[
-        { in: -0.4, out: M.iti - 0.1, lines: [['Știai', 'că'], ['gândurile', 'tale']], gold: { gândurile: M.gandesti } },
-        { in: M.iti - 0.06, out: 99, lines: [['îți', 'pot', 'remodela'], ['creierul?']], gold: { remodela: M.remodela } },
+        { in: -0.4, out: M.iti - 0.1, lines: [['Felul', 'în', 'care'], ['gândești…']], gold: { 'gândești…': M.gandesti } },
+        { in: M.iti - 0.06, out: 99, lines: [['…îți', 'poate'], ['remodela', 'creierul?']], gold: { remodela: M.remodela } },
       ]} />
       <PathsCard />
       {variant === 'full' && <DaysCard />}

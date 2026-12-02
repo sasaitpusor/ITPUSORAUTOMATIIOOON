@@ -6,7 +6,7 @@
   ],
   [
    "Sinaptica,",
-   "Synaptica,"
+   "Synaptica."
   ],
   [
    "Sinaptica.",
@@ -39,6 +39,10 @@
   [
    "uita",
    "uita:"
+  ],
+  [
+   "ai",
+   "Ai"
   ]
  ],
  "accent": [
@@ -388,5 +392,7 @@
    "grijă",
    1
   ]
- }
+ },
+ "_antrenez": "27.94 s „antrenez” (not „antrenezi”), kept: Whisper on public/r7_voice.wav snippets 26.60–30.53 pad 0.5 s, 27.00–28.95 pad 0.3 s and 27.45–28.60 pad 0.8 s (beam 5) all give „antrenez” (p 0.84/0.87/0.73); both source transcripts of clip 0312 and rebeca_text/script give „antrenez”. The word ends in a plain alveolar [z] (28.34–28.39, centroid 5.2–5.7 kHz) with no vowel after it (−44 dB, 25 dB under the vowel, until the p of „prin”); her palatalised 2nd-person [zʲ] in „vezi” (14.81–14.87) sits at 3.0–4.4 kHz.",
+ "_optim": "Segment 11 of the EDL now ends at src 191.1333 (was 190.7667, which cut the word to „opt”): it keeps the held m of „optim” (src 190.83–191.10, her voice, speaker window 190.0–191.5 R +0.63); the dictation only starts at src 191.85. Segments 12–18 moved +0.3667 s (R7_VIDEO_END 68.2667). Words: Whisper re-run on the new public/r7_voice.wav (identical audio up to 46.13 s; words before 45.0 s kept from the approved run, they match token for token), plus three onsets aligned to the audio: „optim” ends 46.47 (end of the m), „și” starts at the ș onset 46.64 (segment 12 starts 46.5), „să” at 46.80."
 }

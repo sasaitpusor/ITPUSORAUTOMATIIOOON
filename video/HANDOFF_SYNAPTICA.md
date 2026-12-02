@@ -144,7 +144,7 @@ Encode pentru Remotion: `-c:v libx264 -crf 14 -g 15 -pix_fmt yuv420p -color_prim
 
 ---
 
-### 5.3 Reels din filmările „Brute 20 noiembrie” (9:16), în lucru: R1 livrat
+### 5.3 Reels din filmările „Brute 20 noiembrie” (9:16), livrate toate 9 (2 dec.)
 - **Sursa:** folderul Drive `18wLzob1c--Fq4DM1BCGMWmoyZLmkDuio`, cu 11 clipuri DJI Osmo Pocket 3 (1080×1920, 60 fps, SDR, ~37 min). Rezultă 9 scripturi, deci 9 reels.
 - **Tabelul reels-urilor, transcrierile și dublele alese:** `video/synaptica-reels-nov/README.md`, `data/picks.json` și `docs/Plan_reels_Synaptica_20nov.html`.
 - **Deciziile clientului (1 dec.):**
@@ -160,10 +160,16 @@ Encode pentru Remotion: `-c:v libx264 -crf 14 -g 15 -pix_fmt yuv420p -color_prim
   5. Whisper pe vocea montată + `tools/subs.py` (fraze ≤ 40 de caractere, accente aurii, mărci de timp);
   6. Remotion (`src/lib.tsx` comun + `src/reels/Rn.tsx`);
   7. `node render.mjs full`, apoi `tools/master.sh` (sunet −14 LUFS, vârf ≤ −1,5 dBTP).
+- **Livrate (2 dec.), organic + reclamă pentru fiecare:** R1–R9. Duratele, sonoritatea și fișierele: tabelul „Stare” din README-ul proiectului. Ultimele versiuni: R1 organic v3 + reclamă AD_v3, R2 reclamă AD_v2, R3 organic v2 + reclamă AD_v2; restul fără sufix.
 - **R1 „Telefonul și ochelarii” (0309), livrat:** 41,2 s organic + 27,9 s reclamă (se oprește după „antrenament”), −14,0 LUFS. Conține: hook în bandă de sus, scena „creier bombardat” pe tot ecranul, cardul cu drumurile memoriei și atenției, ✕ moft → ✓ necesitate, pastila Synaptica, card final cu CTA și regula de aur.
 - **Capcane:**
   - **Vocea care dictează (cea mai importantă).** Fiecare frază e dictată din afara cadrului și apoi repetată de Rebeca. Clientul vrea **doar vocea Rebecăi**: alege dublele cu `tools/rebeca_regions.py` + `check_pick.py` și verifică fiecare reel cu `tools/verify_voice.py` înainte de livrare (vezi README-ul proiectului).
   - R1 v1 avea vocea care dictează la început. R1 v2 (1 dec.) e verificat.
+  - **Reclama: îngheață imaginea sub cortina cardului final.** Footage-ul merge mai departe în următoarea dublă, deci fără `Freeze` la `AD_LAST = round(SEG[k]*FPS) - 1` apar 1–2 cadre din altă dublă sub cortină (R1–R3 au fost retrimise din cauza asta). Tăietura sunetului reclamei (`cut_at`) trebuie să cadă în liniște: altfel intră 20–50 ms din dubla următoare (R1 AD_v3, R3 AD_v2).
+  - **Organicul se termină cu fade** de 30 ms: `master.sh … <VIDEO_END>`.
+  - **Text ≤ x 944** (coloana de butoane Reels). Graficele pot trece, textul nu.
+  - Corecturile de timp făcute de mână în `src/data/r4_subs.json` și `r9_subs.json` (descrise în `data/rN_subs_spec.json`) se pierd dacă rulezi din nou `tools/subs.py`. R7 și R8 au EDL-ul corectat direct în `src/data/` (`data/picks.json` neschimbat).
+  - `render.mjs full` pe compoziții lungi (R5, 89 s) a picat cu „disk space low” în Chrome: randează în două intervale de cadre și lipește cu `-c copy`.
   - Whisper cu `initial_prompt` a halucinat pe 0300 și 0310: folosește `tools/transcribe_fix.py`;
   - `-ac 2` coboară fiecare canal cu 3 dB: folosește `pan=stereo|c0=c0|c1=c0`;
   - loudnorm „linear” cade pe modul dinamic și iese cu ~1 LU sub țintă.

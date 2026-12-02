@@ -1,9 +1,9 @@
-// R6 · „Secretul productivității” (clip 0311). Full organic cut (~72.5 s) and an ad cut (~23 s, ends after „Normal, este ușor de spus.”).
+// R6 · „Secretul productivității” (clip 0311). Full organic cut (~72.5 s) and an ad cut (~21.3 s + end card, ends after „…și o minte limpede.”).
 // Subtitles: words from tools/words.py on public/r6_voice.wav, with the positional fix in data/r6_subs_spec.json („fix_at”:
 // „la” → „-l” at 56.22 s, i.e. „să-l antrenăm”) applied to that words file before tools/subs.py.
 import React from 'react';
-import { AbsoluteFill } from 'remotion';
-import { B, H, W } from '../brand';
+import { AbsoluteFill, Freeze, useCurrentFrame } from 'remotion';
+import { B, FPS, H, W } from '../brand';
 import {
   Card, ClinicPill, EndCard, Footage, GoldBar, IconCheck, IconCross, Insert, MiniIcon, Subtitles, TopCard,
   colorMix, display, enter, label, lin, mix, p, useFonts, useT, type Cam, type Word,
@@ -22,11 +22,16 @@ const SEG = (edl as { segments: { out_in: number }[] }).segments.map((g) => g.ou
 // 9 zgomot/telefonul · 10 griji · 11 „creierul refuză…” · 12 „Merită să știi…” · 13 „Iar ca să afli… haosul” · 14 „La Synaptica… brainmapping” ·
 // 15 cartografiere · 16 „și care este blocajul” (voice/subtitles only) · 17 „Iar pe baza ei… neurofeedback” · 18 „Ca să-l antrenăm…” · 19 „natural…” · 20 „Dacă vrei…” ·
 // 21 „sprijin real” · 22 „Dă click…” · 23 „Te așteptăm…”
-export const R6_AD_END = SEG[8] + 0.05;                                 // ad: end card right after „Normal, este ușor de spus.”
+// ad: end card in the pause after „…și o minte limpede.” (the list demo's payoff), before „Normal…” (segment 7). On public/r6_voice.wav
+// „limpede” decays below −45 dBFS RMS at 21.04 s and „Normal” starts at 21.27 s, so SEG[7] + 0.05 = 21.25 s sits in that silence.
+export const R6_AD_END = SEG[7] + 0.05;
+// the ad's footage and camera hold the last frame of segment 6 (no flash of the „Normal…” take under the end-card wipe)
+const AD_LAST = Math.round(SEG[7] * FPS) - 1;
 const INS = { s: SEG[8] - 0.15, e: SEG[12] + 0.03 };                    // full-screen: noise → the brain refuses
 
 // ─── 01 · hook icons: a focus target · ✕ (voință / ambiție) · ✓ (mai puține distrageri) ───
-const P2_IN = M.nu1 - 0.3;                                               // „Nu mai multă…” rolls in as she says „nu au”
+const P2_IN = M.nu1 - 0.3;                                               // „Nu voința.” rolls in as she says „nu au”
+const L2_IN = M.sau - 0.1;                                               // „Nu ambiția.” rolls in as she says „sau ambiție”
 const HOOK_HIDE = SEG[4] - 0.05;
 const HookIcon: React.FC = () => {
   const t = useT();
@@ -116,12 +121,18 @@ const PINGS = (() => {                                                   // a pi
   for (let a = M.telefonul - 0.15; a < M.creierul1 - 0.5 && out.length < SLOTS.length; a += 0.62) out.push(a);
   return out;
 })();
-const WORRIES = [[905, 990, 0], [848, 1150, 1], [700, 1262, 2], [532, 1292, 0], [366, 1262, 3], [232, 1160, 1]] as const;
-const Worry: React.FC<{ kind: number }> = ({ kind }) => {
-  if (kind === 0) return <text y="13" textAnchor="middle" fontFamily="Fraunces Variable" fontSize={40} fill={B.c.gold}>?</text>;
-  if (kind === 1) return <g>{[-12, 0, 12].map((x) => <circle key={x} cx={x} cy={0} r={3.5} fill={B.c.gold} />)}</g>;
-  return <g transform="scale(0.8)"><MiniIcon kind={kind === 2 ? 3 : 1} color={B.c.gold} /></g>;
-};
+// worries are thought clouds with a „?” or „…” (no app icons, so they don't read as more notifications)
+const WORRIES = [[900, 990, 0], [848, 1150, 1], [700, 1262, 0], [532, 1292, 1], [366, 1262, 0], [232, 1160, 1]] as const;
+const CLOUD = 'M-34 20 A14 14 0 0 1 -40 -6 A17 17 0 0 1 -16 -26 A19 19 0 0 1 18 -28 A17 17 0 0 1 40 -4 A14 14 0 0 1 32 20 A70 70 0 0 1 -34 20 Z';
+const Worry: React.FC<{ kind: number; flip: boolean }> = ({ kind, flip }) => (
+  <g>
+    <path d={CLOUD} transform={`scale(${flip ? -0.9 : 0.9} 0.9)`} fill={B.c.navy} stroke={B.c.cream} strokeOpacity={0.75} strokeWidth={2.8}
+      strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+    {kind === 0
+      ? <text y="10" textAnchor="middle" fontFamily="Fraunces Variable" fontSize={38} fill={B.c.gold}>?</text>
+      : <g>{[-12, 0, 12].map((x) => <circle key={x} cx={x} cy={-4} r={3.5} fill={B.c.gold} />)}</g>}
+  </g>
+);
 const SceneNoise: React.FC = () => {
   const t = useT();
   const draw = p(t, INS.s + 0.3, INS.s + 1.3);
@@ -131,14 +142,14 @@ const SceneNoise: React.FC = () => {
   const phone = p(t, M.telefonul - 0.45, M.telefonul - 0.05);
   const focus = p(t, M.oricat - 0.1, M.oricat + 0.5) * (1 - p(t, M.focusezi + 0.2, M.focusezi + 0.7));
   const focusR = mix(230, 150, p(t, M.oricat, M.focusezi + 0.6));
-  const sub = (a: number) => enter(p(t, a - 0.1, a + 0.3));
+  const sub = (a: number) => enter(p(t, a - 0.1, a + 0.3));             // „· grijile” comes in on „o mie”, so it reads ≥ 1.2 s before „Creierul”
   return (
     <AbsoluteFill>
       {tA > 0 && <div style={{ position: 'absolute', left: 0, width: W, top: 300, textAlign: 'center', ...enter(tA) }}>
         <div style={display(84)}>Zgomotul <span style={{ color: colorMix(p(t, M.zilnic - 0.05, M.zilnic + 0.3), B.c.cream, B.c.gold) }}>zilnic</span></div>
         <div style={{ fontFamily: B.f.sans, fontWeight: 600, fontSize: 34, color: B.c.cream, marginTop: 16 }}>
           <span style={{ display: 'inline-block', ...sub(M.telefonul) }}>telefonul</span>
-          <span style={{ display: 'inline-block', opacity: 0.85, ...sub(M.griji) }}>&nbsp;· grijile</span>
+          <span style={{ display: 'inline-block', ...sub(M.mie - 0.3) }}>&nbsp;· grijile</span>
         </div>
       </div>}
       {tB > 0 && <div style={{ position: 'absolute', left: 0, width: W, top: 300, textAlign: 'center', ...enter(tB) }}>
@@ -193,7 +204,7 @@ const SceneNoise: React.FC = () => {
             </g>
           );
         })}
-        {/* „o mie de griji pe cap”: worry bubbles rise around the brain */}
+        {/* „o mie de griji pe cap”: worry clouds rise around the brain */}
         {WORRIES.map(([x, y, kind], i) => {
           const at = M.mie - 0.2 + i * 0.14;
           const k = p(t, at, at + 0.45);
@@ -204,8 +215,7 @@ const SceneNoise: React.FC = () => {
             <g key={i} transform={`translate(${x} ${y + fy})`} opacity={k}>
               <circle cx={dx * 1.6} cy={dy * 1.6} r="5" fill="none" stroke={B.c.cream} strokeOpacity={0.7} strokeWidth="2.2" />
               <circle cx={dx * 2.3} cy={dy * 2.3} r="3" fill="none" stroke={B.c.cream} strokeOpacity={0.7} strokeWidth="2" />
-              <circle r="36" fill={B.c.navy} stroke={B.c.cream} strokeOpacity={0.75} strokeWidth="2.6" />
-              <Worry kind={kind} />
+              <Worry kind={kind} flip={i % 2 === 1} />
             </g>
           );
         })}
@@ -217,7 +227,7 @@ const SceneNoise: React.FC = () => {
 };
 
 // ─── 04 · chest card: „De unde vine haosul?” → 01 Scanare · 02 Cum funcționează creierul tău · 03 Antrenament prin neurofeedback ───
-const ST = { s: SEG[13] + 0.15, e: SEG[20] - 0.02, h: 320 };
+const ST = { s: M.unde - 0.6, e: SEG[20] - 0.02, h: 320 };           // the card comes in 0.3 s before its first line („De unde vine”)
 const STEPS = [
   { n: '01', a: 'Scanare', b: ' prin brainmapping', at: M.scanare - 0.15, bAt: M.brainmapping - 0.2 },
   { n: '02', a: 'Cum funcționează ', g: 'creierul tău', at: M.arata - 0.15, bAt: M.creierul2 - 0.1 },   // her words; never „blocaj” on screen (HANDOFF §7)
@@ -279,21 +289,25 @@ const StepsCard: React.FC = () => {
 
 export const R6: React.FC<{ variant: 'full' | 'ad' }> = ({ variant }) => {
   useFonts();
+  const frame = useCurrentFrame();
   const end = variant === 'ad' ? R6_AD_END : R6_VIDEO_END;
+  const footage = <Footage src="r6.mp4" cams={CAMS} videoEnd={R6_VIDEO_END} />;
   return (
     <AbsoluteFill style={{ background: B.c.navy }}>
-      <Footage src="r6.mp4" cams={CAMS} videoEnd={R6_VIDEO_END} />
+      {variant === 'ad' && frame >= AD_LAST ? <Freeze frame={AD_LAST}>{footage}</Freeze> : footage}
       {variant === 'full' && <Insert s={INS.s} e={INS.e}><SceneNoise /></Insert>}
       <TopCard hideAt={HOOK_HIDE} icon={<HookIcon />} phases={[
         { in: -0.4, out: P2_IN - 0.05, lines: [['Secretul'], ['productivității']], gold: { 'productivității': M.productivitatii } },
-        { in: P2_IN, out: SEG[2] - 0.05, lines: [['Nu', 'mai', 'multă'], ['voință', 'sau', 'ambiție…']],
-          strike: { 'voință': M.decat - 0.15, 'ambiție…': M.decat + 0.1 } },
-        { in: SEG[2] - 0.02, out: 99, lines: [['…ci', 'au', 'mai', 'puține'], ['distrageri.']], gold: { 'distrageri.': M.distrageri1 } },
+        { in: P2_IN, out: SEG[2] - 0.05, lines: [['Nu', 'voința.']] },
+        { in: L2_IN - 0.08, out: SEG[2] - 0.05, lines: [[], ['Nu', 'ambiția.']] },          // line 2 only (TopCard staggers line 2 by 0.08 s)
+        { in: SEG[2] - 0.02, out: 99, lines: [['Ci', 'mai', 'puține'], ['distrageri.']], gold: { 'distrageri.': M.distrageri1 } },
       ]} />
       <TodoCard e={variant === 'ad' ? R6_AD_END + 0.5 : INS.s + 0.35} />
       {variant === 'full' && <StepsCard />}
       {variant === 'full' && <ClinicPill s={SEG[20] + 0.25} s2={M.asteptam} />}
-      <Subtitles phrases={PH} navy={variant === 'full' ? [[INS.s + 0.2, INS.e]] : []} hideFrom={end} />
+      {/* the ad only gets the phrases that are fully spoken before its cut (it ends on „…și o minte limpede.”) */}
+      <Subtitles phrases={variant === 'ad' ? PH.filter((ph) => ph[ph.length - 1].e <= SEG[7]) : PH}
+        navy={variant === 'full' ? [[INS.s + 0.2, INS.e]] : []} hideFrom={end} />
       <EndCard s={end} />
     </AbsoluteFill>
   );

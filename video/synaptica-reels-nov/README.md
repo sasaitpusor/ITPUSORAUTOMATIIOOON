@@ -49,3 +49,21 @@ Rezultatul din 1 dec.:
 - **R2–R9:** 65 de fraze erau dictarea, au fost înlocuite.
 - **Toate cele 9 reels:** 0 ferestre care nu sunt Rebeca. Cea mai mică marjă e +0,22, iar dictarea iese −0,5…−0,7 și vocea feminină −0,1…−0,2. Nu lipsește nicio frază.
 - **Unde se găsesc:** `data/picks.json` păstrează și cuvintele pe care le spune efectiv Rebeca (`rebeca_text`); subtitrările le urmează pe ale ei.
+
+## Stare (2 dec.): toate livrate
+
+Fișierele finale sunt `Synaptica_R{n}_<titlu>_9x16.mp4` (organic), `…_AD.mp4` (reclamă ≤ 30 s), `Synaptica_R{n}_preview720.mp4` și `R{n}_verificare_cadre.jpg`. Toate sunt 1080×1920, 30 fps, la −14 LUFS (±0,1) și au vârful ≤ −1,6 dBTP. Pe toate, `verify_voice.py` dă 0 ferestre care nu sunt Rebeca.
+
+| Reel | Organic | Reclamă | Reclama se oprește după |
+|---|---|---|---|
+| R1 | 42,3 s (v3) | 28,0 s (AD_v3) | „…se pot reface cu un pic de antrenament.” |
+| R2 | 42,5 s | 22,9 s (AD_v2) | „…să îți schimbi automatismele de gândire.” |
+| R3 | 51,5 s (v2) | 21,0 s (AD_v2) | „…adică momentul de acum.” |
+| R4 | 64,9 s | 26,3 s | „Iar atenția noastră are o limită.” |
+| R5 | 92,8 s | 26,9 s | „…prin neurofeedback.” (montaj propriu, `r5ad_*`) |
+| R6 | 76,1 s | 24,9 s | „…și o minte limpede.” |
+| R7 | 71,9 s | 25,2 s | „…să aleagă doar părțile bune.” |
+| R8 | 67,0 s | 29,2 s | „…și iei decizii greșite.” |
+| R9 | 93,7 s | 28,8 s | „La fiecare clip nou.” |
+
+Duratele includ cardul final de 3,6 s. Compozițiile `R1`…`R9` și `R1Ad`…`R9Ad` sunt în `src/index.tsx`. Ca să randezi un singur reel, mai repede, folosește `src/entry_RN.tsx`: `ENTRY=src/entry_R4.tsx COMP=R4 node render.mjs …`.
