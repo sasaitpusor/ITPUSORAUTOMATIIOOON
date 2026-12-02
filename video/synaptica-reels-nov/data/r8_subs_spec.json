@@ -1,0 +1,318 @@
+{
+ "fix": [
+  [
+   "Sinaptica",
+   "Synaptica"
+  ],
+  [
+   "Sinaptica.",
+   "Synaptica."
+  ],
+  [
+   "sau",
+   "și"
+  ],
+  [
+   "nicicum",
+   "nicicum,"
+  ],
+  [
+   "corect",
+   "corect,"
+  ]
+ ],
+ "accent": [
+  "detox",
+  "mentenanța.",
+  "temporar.",
+  "somn"
+ ],
+ "breaks": [
+  "degeaba",
+  "pierzi",
+  "noapte:1",
+  "memoria,",
+  "emoțiile",
+  "mecanismele",
+  "debarasează",
+  "toxici",
+  "noapte:2",
+  "chin",
+  "refuză",
+  "ajutăm",
+  "lucru",
+  "creierul:3",
+  "refacă",
+  "somn",
+  "depășești",
+  "oboseală",
+  "tău:2",
+  "jos"
+ ],
+ "marks": {
+  "detox": [
+   "detox",
+   1
+  ],
+  "creier": [
+   "creier?",
+   1
+  ],
+  "il": [
+   "Îl",
+   1
+  ],
+  "degeaba": [
+   "degeaba",
+   1
+  ],
+  "suplimente": [
+   "suplimente",
+   1
+  ],
+  "alimentare": [
+   "alimentare.",
+   1
+  ],
+  "pierzi": [
+   "pierzi",
+   1
+  ],
+  "noapte1": [
+   "noapte",
+   1
+  ],
+  "dormi1": [
+   "dormi",
+   1
+  ],
+  "trebuie": [
+   "trebuie.",
+   1
+  ],
+  "dormi2": [
+   "dormi",
+   2
+  ],
+  "adanc": [
+   "adânc,",
+   1
+  ],
+  "creierul1": [
+   "creierul",
+   1
+  ],
+  "mentenanta": [
+   "mentenanța.",
+   1
+  ],
+  "consolideaza": [
+   "Consolidează",
+   1
+  ],
+  "memoria": [
+   "memoria,",
+   1
+  ],
+  "regleaza": [
+   "reglează",
+   1
+  ],
+  "emotiile": [
+   "emoțiile",
+   1
+  ],
+  "activeaza": [
+   "activează",
+   1
+  ],
+  "debaraseaza": [
+   "debarasează",
+   1
+  ],
+  "metabolitii": [
+   "metaboliții",
+   1
+  ],
+  "acumulati": [
+   "acumulați",
+   1
+  ],
+  "zi": [
+   "zi.",
+   1
+  ],
+  "aceea": [
+   "aceea,",
+   1
+  ],
+  "dupa": [
+   "după",
+   1
+  ],
+  "noapte2": [
+   "noapte",
+   2
+  ],
+  "ochi": [
+   "ochi,",
+   1
+  ],
+  "nervos": [
+   "nervos,",
+   1
+  ],
+  "neatent": [
+   "neatent,",
+   1
+  ],
+  "uiti": [
+   "uiți",
+   1
+  ],
+  "decizii": [
+   "decizii",
+   1
+  ],
+  "gresite": [
+   "greșite.",
+   1
+  ],
+  "cafeaua": [
+   "cafeaua",
+   1
+  ],
+  "rezolva": [
+   "rezolvă",
+   1
+  ],
+  "problema": [
+   "problema,",
+   1
+  ],
+  "doar": [
+   "doar",
+   1
+  ],
+  "acopera": [
+   "acoperă",
+   1
+  ],
+  "temporar": [
+   "temporar.",
+   1
+  ],
+  "noptile": [
+   "nopțile",
+   1
+  ],
+  "agitat": [
+   "agitat",
+   1
+  ],
+  "decupleze": [
+   "decupleze",
+   1
+  ],
+  "la": [
+   "la",
+   1
+  ],
+  "synaptica1": [
+   "Synaptica",
+   1
+  ],
+  "echilibrezi": [
+   "echilibrezi",
+   1
+  ],
+  "neurofeedback": [
+   "neurofeedback.",
+   1
+  ],
+  "aceasta": [
+   "Această",
+   1
+  ],
+  "metoda": [
+   "metodă",
+   1
+  ],
+  "antreneaza": [
+   "antrenează",
+   1
+  ],
+  "refaca": [
+   "refacă",
+   1
+  ],
+  "tiparele": [
+   "tiparele",
+   1
+  ],
+  "corecte": [
+   "corecte",
+   1
+  ],
+  "somn": [
+   "somn",
+   1
+  ],
+  "reinvete": [
+   "reînvețe",
+   1
+  ],
+  "doarma": [
+   "doarmă",
+   1
+  ],
+  "corect": [
+   "corect,",
+   1
+  ],
+  "efort": [
+   "efort.",
+   1
+  ],
+  "daca_vrei": [
+   "vrei",
+   2
+  ],
+  "oboseala": [
+   "oboseală",
+   1
+  ],
+  "suport": [
+   "suport",
+   1
+  ],
+  "odihni": [
+   "odihni,",
+   1
+  ],
+  "click": [
+   "click",
+   1
+  ],
+  "formularul": [
+   "formularul.",
+   1
+  ],
+  "te_asteptam": [
+   "așteptăm",
+   1
+  ],
+  "synaptica2": [
+   "Synaptica.",
+   2
+  ],
+  "grija": [
+   "grijă",
+   1
+  ],
+  "ta": [
+   "ta!",
+   1
+  ]
+ }
+}

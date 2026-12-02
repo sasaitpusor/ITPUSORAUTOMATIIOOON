@@ -1,0 +1,168 @@
+{
+ "fix": [
+  [
+   "iese",
+   "este"
+  ],
+  [
+   "Sinaptica",
+   "Synaptica"
+  ],
+  [
+   "Sinaptica.",
+   "Synaptica."
+  ]
+ ],
+ "accent": [
+  "prezent.",
+  "acum.",
+  "esențial."
+ ],
+ "breaks": [
+  "întreba",
+  "acum,",
+  "ori:1",
+  "prezent.",
+  "trecut,",
+  "dus,",
+  "viitor,",
+  "scenarii.",
+  "asta",
+  "adevărat,",
+  "Cluj",
+  "tine",
+  "brainmapping",
+  "tale",
+  "zgomot",
+  "simplu",
+  "întâmplă",
+  "prezent?",
+  "pornește"
+ ],
+ "marks": {
+  "unde": [
+   "unde",
+   1
+  ],
+  "gandul": [
+   "gândul",
+   1
+  ],
+  "acum1": [
+   "acum,",
+   1
+  ],
+  "pentru": [
+   "Pentru",
+   1
+  ],
+  "prezent": [
+   "prezent.",
+   1
+  ],
+  "stam": [
+   "Stăm",
+   1
+  ],
+  "trecut": [
+   "trecut,",
+   1
+  ],
+  "reparam": [
+   "reparăm",
+   1
+  ],
+  "viitor": [
+   "viitor,",
+   1
+  ],
+  "planuri": [
+   "planuri",
+   1
+  ],
+  "scenarii": [
+   "scenarii.",
+   1
+  ],
+  "uitam": [
+   "uităm",
+   1
+  ],
+  "momentul": [
+   "momentul",
+   1
+  ],
+  "acum2": [
+   "acum",
+   2
+  ],
+  "la": [
+   "La",
+   1
+  ],
+  "intorci": [
+   "întorci",
+   1
+  ],
+  "brainmapping": [
+   "brainmapping",
+   1
+  ],
+  "neurofeedback": [
+   "neurofeedback.",
+   1
+  ],
+  "practic": [
+   "Practic,",
+   1
+  ],
+  "zgomot": [
+   "zgomot",
+   1
+  ],
+  "reconecteze": [
+   "reconecteze",
+   1
+  ],
+  "simturi": [
+   "simțuri.",
+   1
+  ],
+  "stim": [
+   "Știm",
+   1
+  ],
+  "esential": [
+   "esențial.",
+   1
+  ],
+  "viata": [
+   "viața",
+   1
+  ],
+  "aici": [
+   "aici",
+   1
+  ],
+  "vrei": [
+   "Vrei",
+   1
+  ],
+  "totul": [
+   "Totul",
+   1
+  ],
+  "reconectare": [
+   "reconectare",
+   1
+  ],
+  "scrie": [
+   "Scrie-ne,",
+   1
+  ],
+  "asteptam": [
+   "așteptăm",
+   1
+  ]
+ }
+}

@@ -1,0 +1,406 @@
+{
+ "fix_at": [
+  [
+   56.22,
+   "la",
+   "-l"
+  ]
+ ],
+ "fix": [
+  [
+   "Sinaptica",
+   "Synaptica"
+  ],
+  [
+   "Sinaptica.",
+   "Synaptica."
+  ],
+  [
+   "Sinaptica,",
+   "Synaptica,"
+  ],
+  [
+   "list,",
+   "listă,"
+  ],
+  [
+   "întrenăm",
+   "antrenăm"
+  ]
+ ],
+ "accent": [
+  "distrageri.",
+  "limpede.",
+  "brainmapping.",
+  "neurofeedback."
+ ],
+ "breaks": [
+  "productivi",
+  "voință",
+  "productiv",
+  "concentrare",
+  "adaugi",
+  "tot",
+  "lucrul",
+  "faci",
+  "că",
+  "bipăie",
+  "coopereze",
+  "ce:2",
+  "vine",
+  "începem",
+  "arată",
+  "tău:1",
+  "intervenim",
+  "antrenăm",
+  "distrageri:2",
+  "redai",
+  "tale",
+  "tău:2",
+  "real",
+  "jos"
+ ],
+ "marks": {
+  "secretul": [
+   "Secretul",
+   1
+  ],
+  "productivitatii": [
+   "productivității.",
+   1
+  ],
+  "oamenii": [
+   "Oamenii",
+   1
+  ],
+  "nu1": [
+   "nu",
+   1
+  ],
+  "vointa": [
+   "voință",
+   1
+  ],
+  "sau": [
+   "sau",
+   1
+  ],
+  "ambitie": [
+   "ambiție",
+   1
+  ],
+  "decat": [
+   "decât",
+   1
+  ],
+  "ci1": [
+   "ci",
+   1
+  ],
+  "putine": [
+   "puține",
+   1
+  ],
+  "distrageri1": [
+   "distrageri.",
+   1
+  ],
+  "ca1": [
+   "Ca",
+   1
+  ],
+  "productiv": [
+   "productiv,",
+   1
+  ],
+  "concentrat": [
+   "concentrat.",
+   1
+  ],
+  "dar1": [
+   "Dar",
+   1
+  ],
+  "concentrare1": [
+   "concentrare",
+   1
+  ],
+  "adaugi": [
+   "adaugi",
+   1
+  ],
+  "mereu": [
+   "mereu",
+   1
+  ],
+  "ceva": [
+   "ceva",
+   1
+  ],
+  "nou": [
+   "nou",
+   1
+  ],
+  "lista": [
+   "listă,",
+   1
+  ],
+  "ci2": [
+   "ci",
+   2
+  ],
+  "scoti": [
+   "scoți",
+   1
+  ],
+  "absolut": [
+   "absolut",
+   1
+  ],
+  "tot1": [
+   "tot",
+   1
+  ],
+  "ceea": [
+   "ceea",
+   1
+  ],
+  "distrage": [
+   "distrage.",
+   1
+  ],
+  "ramana": [
+   "rămână",
+   1
+  ],
+  "doar": [
+   "doar",
+   1
+  ],
+  "lucrul": [
+   "lucrul",
+   1
+  ],
+  "faci": [
+   "faci",
+   1
+  ],
+  "minte1": [
+   "minte",
+   1
+  ],
+  "limpede": [
+   "limpede.",
+   1
+  ],
+  "normal": [
+   "Normal,",
+   1
+  ],
+  "spus": [
+   "spus.",
+   1
+  ],
+  "dar2": [
+   "Dar",
+   2
+  ],
+  "problema": [
+   "problema",
+   1
+  ],
+  "zgomotul": [
+   "zgomotul",
+   1
+  ],
+  "zilnic": [
+   "zilnic,",
+   1
+  ],
+  "telefonul": [
+   "telefonul",
+   1
+  ],
+  "bipaie": [
+   "bipăie",
+   1
+  ],
+  "fiecare": [
+   "fiecare",
+   1
+  ],
+  "minute": [
+   "minute,",
+   1
+  ],
+  "si_o_mie": [
+   "și",
+   2
+  ],
+  "mie": [
+   "mie",
+   1
+  ],
+  "griji": [
+   "griji",
+   1
+  ],
+  "cap": [
+   "cap,",
+   1
+  ],
+  "creierul1": [
+   "creierul",
+   1
+  ],
+  "refuza": [
+   "refuză",
+   1
+  ],
+  "coopereze": [
+   "coopereze",
+   1
+  ],
+  "oricat": [
+   "oricât",
+   1
+  ],
+  "focusezi": [
+   "focusezi.",
+   1
+  ],
+  "merita": [
+   "Merită",
+   1
+  ],
+  "putere": [
+   "putere",
+   1
+  ],
+  "iar1": [
+   "Iar",
+   1
+  ],
+  "afli": [
+   "afli",
+   1
+  ],
+  "unde": [
+   "unde",
+   1
+  ],
+  "haosul": [
+   "haosul",
+   1
+  ],
+  "synaptica1": [
+   "Synaptica",
+   1
+  ],
+  "incepem": [
+   "începem",
+   1
+  ],
+  "scanare": [
+   "scanare",
+   1
+  ],
+  "brainmapping": [
+   "brainmapping.",
+   1
+  ],
+  "aceasta": [
+   "Această",
+   2
+  ],
+  "cartografiere": [
+   "cartografiere",
+   1
+  ],
+  "arata": [
+   "arată",
+   1
+  ],
+  "functioneaza": [
+   "funcționează",
+   1
+  ],
+  "creierul2": [
+   "creierul",
+   2
+  ],
+  "blocajul": [
+   "blocajul.",
+   1
+  ],
+  "iar2": [
+   "Iar",
+   2
+  ],
+  "intervenim": [
+   "intervenim",
+   1
+  ],
+  "neurofeedback": [
+   "neurofeedback.",
+   1
+  ],
+  "antrenam": [
+   "antrenăm",
+   1
+  ],
+  "decupleze": [
+   "decupleze",
+   1
+  ],
+  "distrageri2": [
+   "distrageri",
+   2
+  ],
+  "concentreze": [
+   "concentreze",
+   1
+  ],
+  "natural": [
+   "natural,",
+   1
+  ],
+  "efort": [
+   "efort.",
+   1
+  ],
+  "daca": [
+   "Dacă",
+   1
+  ],
+  "claritatea": [
+   "claritatea",
+   1
+  ],
+  "sprijin": [
+   "sprijin",
+   1
+  ],
+  "click": [
+   "click",
+   1
+  ],
+  "te_asteptam": [
+   "Te",
+   3
+  ],
+  "asteptam": [
+   "așteptăm",
+   1
+  ],
+  "synaptica2": [
+   "Synaptica",
+   2
+  ],
+  "grija": [
+   "grijă",
+   1
+  ]
+ },
+ "_note": "fix_at: positional fixes [output time, word, replacement] applied to words.json before subs.py (the global fix would hit every „la”)."
+}

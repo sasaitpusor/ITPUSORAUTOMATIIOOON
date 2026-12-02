@@ -1,0 +1,45 @@
+{
+ "total": 23.3,
+ "segments": [
+  {
+   "clip": "0302",
+   "src_in": 0.1667,
+   "src_out": 9.3333,
+   "out_in": 0.0,
+   "full_in": 0.0,
+   "full_index": 0
+  },
+  {
+   "clip": "0303",
+   "src_in": 133.6667,
+   "src_out": 135.7667,
+   "out_in": 9.1667,
+   "full_in": 33.1667,
+   "full_index": 10
+  },
+  {
+   "clip": "0303",
+   "src_in": 141.5667,
+   "src_out": 145.5333,
+   "out_in": 11.2667,
+   "full_in": 35.2667,
+   "full_index": 11
+  },
+  {
+   "clip": "0303",
+   "src_in": 148.0,
+   "src_out": 149.9,
+   "out_in": 15.2333,
+   "full_in": 39.2333,
+   "full_index": 12
+  },
+  {
+   "clip": "0303",
+   "src_in": 256.0667,
+   "src_out": 262.2333,
+   "out_in": 17.1333,
+   "full_in": 80.5,
+   "full_index": 26
+  }
+ ]
+}
