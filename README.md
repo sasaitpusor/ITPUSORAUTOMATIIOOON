@@ -50,6 +50,7 @@ Nu are dependințe: rulează pe Node 18+ fără `npm install`.
 | [docs/06-kpi-raportare.md](docs/06-kpi-raportare.md) | sursele de date și atribuirea pe flux |
 | [docs/07-generare-continut-claude.md](docs/07-generare-continut-claude.md) | cum se generează conținutul și ce nu are voie să genereze |
 | [docs/08-n8n-local.md](docs/08-n8n-local.md) | mediu local cu Docker, pentru învățat și testat |
+| [docs/bni-radar.md](docs/bni-radar.md) | Radar BNI: membrii BNI care au nevoie de ce oferim, cu skill și panou |
 
 ## Reguli nenegociabile, aplicate de cod
 

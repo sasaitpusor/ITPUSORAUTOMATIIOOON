@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Radar BNI</title>
+<meta name="claude:search" content="Panou de prospectare pentru membrii unei rețele de afaceri. O matrice industrie × serviciu arată câți membri au nevoie de CRM, site, video, Google sau reclame. Dedesubt, un tabel filtrabil cu scor, motiv, semnale și ciornă de mesaj, unde echipa schimbă statusul fiecărui contact și lasă note. Seamănă cu un CRM ușor sau cu o fișă de scouting.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: o unealtă de lucru, cu rigoarea unui desk de grafică de ziar: concluzia drept titlu, cifra cheie, apoi tabelul.
+   IDEA: fișa de scouting a unui recrutor: unde e nevoia, pe cine suni întâi.
+   PICTURE: matricea industrie × serviciu, mare, în dreapta; numărul cheie în câmpul mentă din stânga.
+   COLOUR and TYPE: alb și negru plus un câmp mentă #b8f5d0; noaptea negru cu mentă drept cerneală. Space Grotesk 700 + Inter.
+   LAYOUT: bandă împărțită (mentă cu cifra | alb cu matricea), filtre pe un rând, tabel cu detalii care se deschid pe loc. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0c0b);--ink:light-dark(#0b0b0b,#eef3ef);--mute:light-dark(#5a605c,#9aa39d);--line:light-dark(#e3e6e4,#262a27);--soft:light-dark(#f4f6f5,#141715);--field:light-dark(#b8f5d0,#0b0c0b);--fink:light-dark(#0b0b0b,#b8f5d0);--fline:light-dark(#0b0b0b,#2b3a31);
+--h0:light-dark(#58c98a,#28603f);--h1:light-dark(#33b073,#348152);--h2:light-dark(#1b8f57,#47a56d);--h3:light-dark(#0d6e41,#77cf9a);--h4:light-dark(#064d2d,#b8f5d0);
+--t0:light-dark(#0b0b0b,#f3fff7);--t1:light-dark(#0b0b0b,#f3fff7);--t2:light-dark(#fff,#0b0b0b);--t3:light-dark(#fff,#0b0b0b);--t4:light-dark(#fff,#0b0b0b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;letter-spacing:-.01em}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.05;text-wrap:balance;margin:.3em 0 .5em}
+h2{font-size:22px;line-height:1.2;margin:0 0 4px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border-bottom:1px solid var(--line)}
+.field{background:var(--field);color:var(--fink);border-right:1px solid var(--fline);display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.kick{font-size:14px;font-weight:600;margin:0}
+.big{font-size:clamp(72px,11vw,136px);line-height:.9;margin:0}
+.facts{margin:10px 0 0;padding:0;list-style:none;font-size:15px}.facts li{padding:6px 0;border-top:1px solid color-mix(in srgb,currentColor 25%,transparent)}
+.sub{color:var(--mute);margin:0 0 18px;font-size:15px}
+.hm{display:grid;grid-template-columns:minmax(96px,1.3fr) repeat(5,minmax(0,1fr));gap:2px;font-size:14px}
+.hm .h{font-size:13px;color:var(--mute);padding:0 2px 6px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hm .r{padding:10px 8px 10px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;align-self:center}
+.cell{border:0;border-radius:4px;min-height:44px;font:600 15px Inter,sans-serif;font-variant-numeric:tabular-nums;cursor:pointer;background:var(--soft);color:var(--mute)}
+.cell:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,tr:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.cell.on{box-shadow:inset 0 0 0 3px var(--ink)}
+.l0{background:var(--h0);color:var(--t0)}.l1{background:var(--h1);color:var(--t1)}.l2{background:var(--h2);color:var(--t2)}.l3{background:var(--h3);color:var(--t3)}.l4{background:var(--h4);color:var(--t4)}
+.prio{margin:26px 0 0;padding:0;list-style:none}.prio li{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;padding:12px 0;border-top:1px solid var(--line)}
+.prio b{font-family:"Space Grotesk",sans-serif;font-size:22px;line-height:1.1}.prio span{color:var(--mute);font-size:15px;grid-column:2}
+.empty{background:var(--soft);border-radius:8px;padding:22px;color:var(--mute)}
+.bar{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;align-items:end;padding-bottom:18px}
+.bar label{display:grid;gap:4px;font-size:13px;color:var(--mute)}.bar label.q{grid-column:span 2}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:9px 10px;min-height:44px;width:100%}
+button.b{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button.g{background:transparent;color:var(--ink)}
+.count{font-size:15px;color:var(--mute);margin:0 0 10px}
+table{width:100%;border-collapse:collapse}th{font-size:13px;color:var(--mute);text-align:left;font-weight:600;padding:8px 10px;border-bottom:1px solid var(--ink)}
+td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr.row{cursor:pointer}tbody tr.row:hover{background:var(--soft)}
+.sc{text-align:right;width:64px}.sc span{font:700 22px/1.1 "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums}
+.nm b{display:block}.nm span,.mu{color:var(--mute);font-size:14px}
+.chip{display:inline-block;font-size:13px;font-weight:600;border-radius:4px;padding:2px 8px;margin:0 4px 4px 0;white-space:nowrap}
+.tag{display:inline-block;font-size:13px;border:1px solid var(--line);border-radius:4px;padding:1px 8px;white-space:nowrap}
+tr.det td{background:var(--soft);padding:20px}
+.dg{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:28px}
+.dg h3{font-size:14px;margin:18px 0 6px}.dg h3:first-child{margin-top:0}
+.dg ul{margin:0;padding-left:18px}.dg li{margin:3px 0}
+.msg{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:12px;margin:0 0 8px}
+.links a{color:var(--ink);margin-right:14px;white-space:nowrap}
+.ok{font-size:14px;color:var(--mute);margin-left:10px}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;padding:8px 10px;border-radius:6px;max-width:260px;opacity:0;transition:opacity .12s;z-index:5}
+.more{margin:16px 0 0}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:900px){.top{grid-template-columns:1fr}.field{border-right:0;border-bottom:1px solid var(--fline)}.dg{grid-template-columns:1fr}}
+@media(max-width:520px){.hm{grid-template-columns:minmax(78px,1.1fr) repeat(5,minmax(0,1fr));font-size:13px}.hm .h{font-size:12px}.sc{text-align:left}}
+@media(prefers-reduced-motion:reduce){#tip{transition:none}}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font:400 13px/1.6 Inter,sans-serif}.stack td.sc{width:auto}.stack td:empty{display:none}.stack tr.row{border-bottom:1px solid var(--line)}.stack td.full{padding:16px 12px}.stack td.full::before{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<section class="top">
+  <div class="field band">
+    <div>
+      <p class="kick">Radar BNI · cine are nevoie de ce oferim</p>
+      <h1 id="title">Se încarcă baza…</h1>
+    </div>
+    <div>
+      <p class="big" id="big">–</p>
+      <p class="kick" id="bigcap">membri cu nevoie probabilă sau clară</p>
+      <ul class="facts" id="facts"></ul>
+    </div>
+  </div>
+  <div class="band">
+    <h2>Unde e nevoia: industrie × serviciu</h2>
+    <p class="sub">Câți membri au nevoie de nivel 2 sau 3. Apasă o celulă ca să-i vezi în tabel.</p>
+    <div id="hm"><div class="empty" id="msg">Se încarcă baza…</div></div>
+    <h2 style="margin-top:30px">Ce portofolii să faceți întâi</h2>
+    <ol class="prio" id="prio"></ol>
+  </div>
+</section>
+<section class="band" id="lista">
+  <form class="bar" id="bar" autocomplete="off">
+    <label class="q">Caută<input id="f-q" type="search" placeholder="nume, firmă, clasificare, oraș"></label>
+    <label>Serviciu<select id="f-sv"></select></label>
+    <label>Industrie<select id="f-ind"></select></label>
+    <label>Rol<select id="f-rol"></select></label>
+    <label>Status<select id="f-st"></select></label>
+    <label>Oraș<select id="f-oras"></select></label>
+    <label>Scor minim<select id="f-min"><option value="0">oricare</option><option value="50">50+</option><option value="65">65+</option><option value="75">75+</option></select></label>
+    <button class="b g" type="button" id="reset">Resetează</button>
+  </form>
+  <p class="count" id="count"></p>
+  <div class="scroll">
+    <table class="stack" id="tbl"><thead><tr><th style="text-align:right">Scor</th><th>Membru</th><th>Industrie</th><th>Unde</th><th>Nevoi</th><th>Status</th></tr></thead><tbody id="tb"></tbody></table>
+  </div>
+  <p class="more"><button class="b g" type="button" id="more" hidden>Arată mai mulți</button></p>
+</section>
+<footer class="band">Datele vin din profilurile BNI Connect și din verificări publice (site, Google, rețele, Meta Ad Library), adunate de skill-ul bni-radar. Nu salvăm telefoane, emailuri sau date personale; contactul rămâne în BNI Connect, la linkul fiecărui membru.</footer>
+<div id="tip" role="tooltip"></div>
+<script>
+{
+const SV=[["crm","CRM"],["funnel","Site / funnel"],["video","Video"],["google","Google"],["reclame","Reclame"]];
+const SVN=Object.fromEntries(SV);
+const SVS={crm:"CRM",funnel:"Site",video:"Video",google:"Google",reclame:"Reclame"};
+const SVT={crm:"CRM și automatizări",funnel:"site sau funnel",video:"clipuri video",google:"Google",reclame:"reclame"};
+const IND={auto:"Auto",sanatate:"Sănătate",frumusete:"Frumusețe",imobiliare:"Imobiliare",constructii:"Construcții",turism:"Turism",horeca:"Horeca",educatie:"Educație",fitness:"Fitness",evenimente:"Evenimente",comert:"Comerț",b2b:"B2B",servicii_profesionale:"Servicii profesionale",financiar:"Financiar",it:"IT",marketing:"Marketing",altele:"Altele"};
+const PORT={auto:"avem dovezi: ITP Ușor și service-urile auto",turism:"în lucru: agenții de turism"};
+const ROL={client:"Client",partener:"Partener","client+partener":"Client și partener",concurent:"Concurent"};
+const STATUS=["nou","de contactat","1-2-1 cerut","1-2-1 făcut","ofertă","client","nepotrivit"];
+const SRC={profil:"profil BNI",site:"site",google:"Google",social:"rețele",ads:"Ad Library"};
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=v=>Number.isFinite(+v)?+v:0;
+const lvl=(r,k)=>Math.max(0,Math.min(3,Math.round(num(r.nevoi&&r.nevoi[k]))));
+const isClient=r=>r.rol==="client"||r.rol==="client+partener";
+const isPart=r=>r.rol==="partener"||r.rol==="client+partener";
+const done=r=>r.etapa==="analizat";
+const hasNeed=r=>done(r)&&isClient(r)&&SV.some(([k])=>lvl(r,k)>=2);
+const https=u=>typeof u==="string"&&/^https:\/\/\S+$/i.test(u.trim());
+const indName=k=>IND[k]||String(k||"necunoscută");
+const today=()=>{const d=new Date(),p=n=>String(n).padStart(2,"0");return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())};
+let rows=[],open=null,limit=100,db=null,user=null,me=null,names={};
+const F={q:"",sv:"",ind:"",rol:"",st:"",oras:"",min:"0"};
+try{Object.assign(F,JSON.parse(localStorage.getItem("radar-bni-filtre")||"{}"))}catch(e){}
+const keep=()=>{try{localStorage.setItem("radar-bni-filtre",JSON.stringify(F))}catch(e){}};
+
+function opts(sel,list,all,cur){sel.innerHTML=`<option value="">${esc(all)}</option>`+list.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join("");sel.value=list.some(([v])=>v===cur)?cur:""}
+
+function matrix(){
+  const m={};
+  for(const r of rows){if(!hasNeed(r))continue;const i=r.industrie||"altele";m[i]=m[i]||{n:0,c:{},s:{}};m[i].n++;
+    for(const [k] of SV)if(lvl(r,k)>=2){m[i].c[k]=(m[i].c[k]||0)+1;m[i].s[k]=(m[i].s[k]||0)+num(r.scor)}}
+  return m;
+}
+
+function renderTop(){
+  const an=rows.filter(done),need=rows.filter(hasNeed),m=matrix();
+  const wait=rows.length-an.length,part=an.filter(isPart).length,met=rows.filter(r=>["1-2-1 cerut","1-2-1 făcut","ofertă","client"].includes(r.status)).length;
+  $("#big").textContent=need.length;
+  $("#facts").innerHTML=[`din ${an.length} membri analizați`,`${wait} colectați, încă neanalizați`,`${part} parteneri de recomandare posibili`,`${met} cu 1-2-1 cerut, făcut sau mai departe`].map(t=>`<li>${esc(t)}</li>`).join("");
+  const cells=[];for(const [i,v] of Object.entries(m))for(const [k] of SV)if(v.c[k])cells.push({i,k,n:v.c[k],avg:Math.round(v.s[k]/v.c[k])});
+  cells.sort((a,b)=>b.n-a.n||b.avg-a.avg);
+  if(!rows.length){$("#title").textContent="Baza e goală deocamdată";}
+  else if(!cells.length){$("#title").textContent=an.length?"Niciun membru analizat nu are încă o nevoie clară":"Membrii sunt colectați și așteaptă analiza";}
+  else{const tot={};for(const c of cells)tot[c.k]=(tot[c.k]||0)+c.n;const sk=Object.entries(tot).sort((a,b)=>b[1]-a[1])[0][0];const ti=cells.find(c=>c.k===sk).i;
+    $("#title").textContent=`Cei mai mulți au nevoie de ${SVT[sk]}, mai ales în ${indName(ti).toLowerCase()}`;}
+  const inds=Object.entries(m).sort((a,b)=>b[1].n-a[1].n).map(([i])=>i);
+  if(!inds.length){
+    $("#hm").innerHTML=`<div class="empty">${rows.length?"Matricea apare după ce skill-ul bni-radar analizează primii membri.":"Încă nu e nimic în bază. În Claude, cu skill-ul bni-radar instalat și logat în BNI Connect, scrieți de exemplu: „Rulează radarul pe capitolul BNI Crystal”."}</div>`;
+  }else{
+    const max=Math.max(...cells.map(c=>c.n));
+    let h=`<div></div>`+SV.map(([k])=>`<div class="h" title="${esc(SVN[k])}">${esc(innerWidth<520?SVS[k]:SVN[k])}</div>`).join("");
+    for(const i of inds){h+=`<div class="r" title="${esc(indName(i))}">${esc(indName(i))}</div>`;
+      for(const [k] of SV){const n=m[i].c[k]||0,step=n?Math.min(4,Math.floor((n/max)*4.999)):-1,on=F.ind===i&&F.sv===k;
+        h+=`<button type="button" class="cell${n?" l"+step:""}${on?" on":""}" data-i="${esc(i)}" data-k="${k}" data-t="${esc(indName(i)+" × "+SVN[k]+": "+(n?n+(n===1?" membru":" membri")+", scor mediu "+Math.round(m[i].s[k]/n):"nimeni deocamdată"))}" aria-label="${esc(indName(i)+", "+SVN[k]+": "+n)}">${n||"–"}</button>`}}
+    $("#hm").innerHTML=`<div class="hm" role="group" aria-label="Matrice industrie pe serviciu">${h}</div>`;
+  }
+  $("#prio").innerHTML=cells.slice(0,3).map(c=>`<li><b>${c.n}</b><div><strong>${esc(indName(c.i))} × ${esc(SVN[c.k])}</strong></div><span>${c.n===1?"un membru":c.n+" membri"} cu nevoie, scor mediu ${c.avg} · ${esc(PORT[c.i]||"portofoliu de construit")}</span></li>`).join("")||`<li><span style="grid-column:1/-1">Clasamentul apare când există membri analizați cu nevoi de nivel 2 sau 3.</span></li>`;
+}
+
+function filtered(){
+  const q=F.q.trim().toLowerCase(),min=num(F.min);
+  return rows.filter(r=>(!q||[r.nume,r.firma,r.clasificare,r.oras,r.capitol].join(" ").toLowerCase().includes(q))
+    &&(!F.sv||lvl(r,F.sv)>=2)&&(!F.ind||(r.industrie||"altele")===F.ind)&&(!F.rol||r.rol===F.rol)
+    &&(!F.st||(r.status||"nou")===F.st)&&(!F.oras||r.oras===F.oras)&&(!min||num(r.scor)>=min))
+    .sort((a,b)=>(done(b)-done(a))||num(b.scor)-num(a.scor)||String(a.nume).localeCompare(String(b.nume),"ro"));
+}
+
+function needs(r){
+  if(!done(r))return `<span class="mu">de analizat</span>`;
+  if(r.rol==="concurent")return "";
+  const l=SV.map(([k])=>[k,lvl(r,k)]).filter(x=>x[1]>=2).sort((a,b)=>b[1]-a[1]);
+  return l.map(([k,v])=>`<span class="chip l${v===3?3:1}">${esc(SVS[k])} ${v}</span>`).join("")||`<span class="mu">nimic clar</span>`;
+}
+
+function link(u,t){return https(u)?`<a href="${esc(u.trim())}" target="_blank" rel="noopener">${esc(t)}</a>`:(u?`<span class="mu">${esc(t)}: ${esc(u)}</span>`:"")}
+
+function detail(r){
+  const sg=Array.isArray(r.semnale)?r.semnale:[],sd=r.scor_detaliu||{},so=r.social||{},g=r.google||{};
+  const sig=sg.length?`<ul>${sg.map(s=>`<li><strong>${esc(SVN[s.serviciu]||s.serviciu||"")}</strong>: ${esc(s.text)} <span class="mu">(${esc(SRC[s.sursa]||s.sursa||"")})</span></li>`).join("")}</ul>`:`<p class="mu">Fără semnale salvate.</p>`;
+  const gtxt=g.rating!=null||g.recenzii!=null?`Google: ${g.rating??"?"} stele, ${g.recenzii??"?"} recenzii`:"";
+  const links=[link(r.link_bni,"Profil BNI Connect"),link(r.site,"Site"),link(so.facebook,"Facebook"),link(so.instagram,"Instagram"),link(so.tiktok,"TikTok"),link(so.linkedin,"LinkedIn"),link(g.link,"Google Maps")].filter(Boolean).join(" ");
+  const who=r.status_de?(names[r.status_de]||"cineva"):"",when=r.status_la?` · schimbat ${who?"de "+who+" ":""}la ${r.status_la}`:"";
+  return `<div class="dg"><div>
+    ${r.motiv?`<h3>De ce</h3><p style="margin:0">${esc(r.motiv)}</p>`:""}
+    ${r.rezumat?`<h3>Ce face</h3><p style="margin:0">${esc(r.rezumat)}</p>`:""}
+    <h3>Semnale</h3>${sig}
+    ${r.mesaj_121?`<h3>Ciornă de mesaj pentru 1-2-1</h3><p class="msg">${esc(r.mesaj_121)}</p><button class="b g" type="button" data-copy>Copiază mesajul</button><span class="ok" data-copied></span>`:""}
+  </div><div>
+    <h3>Scor ${esc(num(r.scor))}</h3><p style="margin:0">nevoie ${esc(num(sd.nevoie))}/50 · portofoliu ${esc(num(sd.portofoliu))}/20 · acces ${esc(num(sd.acces))}/15 · mărime ${esc(num(sd.marime))}/15</p>
+    <h3>Rol și portofoliu</h3><p style="margin:0">${esc(ROL[r.rol]||r.rol||"–")}${isPart(r)?` · potențial de partener ${esc(num(r.potential_partener))}/3`:""}<br>${esc(r.portofoliu||"–")}</p>
+    ${gtxt||r.reclame_active!=null?`<h3>Online</h3><p style="margin:0">${esc(gtxt)}${gtxt?"<br>":""}${r.reclame_active==null?"":r.reclame_active?"Rulează reclame acum":"Nu rulează reclame acum"}</p>`:""}
+    <h3>Linkuri</h3><p class="links" style="margin:0">${links||'<span class="mu">niciunul</span>'}</p>
+    <h3>Status</h3><select data-st aria-label="Status">${STATUS.map(s=>`<option${(r.status||"nou")===s?" selected":""}>${esc(s)}</option>`).join("")}</select>
+    <h3>Note</h3><textarea data-note rows="3" aria-label="Note">${esc(r.note||"")}</textarea>
+    <p style="margin:10px 0 0"><button class="b" type="button" data-save>Salvează</button><span class="ok" data-saved>${esc(when.replace(/^ · /,""))}</span></p>
+    <p class="mu" style="margin:8px 0 0">Colectat ${esc(r.colectat_la||"–")} · analizat ${esc(r.analizat_la||"–")}</p>
+  </div></div>`;
+}
+
+function renderTable(){
+  const list=filtered(),shown=list.slice(0,limit);
+  $("#count").textContent=rows.length?`${list.length} din ${rows.length} membri`:"";
+  $("#tb").innerHTML=shown.map(r=>{const id=esc(r.id),o=open===r.id;
+    return `<tr class="row" data-id="${id}" tabindex="0" aria-expanded="${o}"><td class="sc"><span>${done(r)&&r.rol!=="concurent"?esc(num(r.scor)):"–"}</span></td>
+      <td class="nm"><b>${esc(r.firma||r.nume||r.id)}</b><span>${esc(r.firma?r.nume:"")}</span></td>
+      <td>${esc(indName(r.industrie))}<br><span class="mu">${esc(r.clasificare||"")}</span></td>
+      <td>${esc(r.oras||"–")}<br><span class="mu">${esc(r.capitol||"")}</span></td>
+      <td>${needs(r)}${r.rol&&r.rol!=="client"?`${r.rol==="concurent"?"":"<br>"}<span class="tag">${esc(ROL[r.rol]||r.rol)}</span>`:""}</td>
+      <td><span class="tag">${esc(r.status||"nou")}</span></td></tr>`+(o?`<tr class="det" data-id="${id}"><td colspan="6" class="full" data-l="">${detail(r)}</td></tr>`:"")}).join("")
+    ||`<tr><td colspan="6" class="full mu" data-l="">${rows.length?"Niciun membru nu se potrivește cu filtrele.":"Nimic de arătat încă."}</td></tr>`;
+  $("#more").hidden=list.length<=limit;
+}
+
+function renderFilters(){
+  const ind=[...new Set(rows.map(r=>r.industrie||"altele"))].sort((a,b)=>indName(a).localeCompare(indName(b),"ro")).map(i=>[i,indName(i)]);
+  const or=[...new Set(rows.map(r=>r.oras).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"ro")).map(o=>[o,o]);
+  opts($("#f-sv"),SV,"oricare",F.sv);opts($("#f-ind"),ind,"toate",F.ind);opts($("#f-rol"),Object.entries(ROL),"oricare",F.rol);
+  opts($("#f-st"),STATUS.map(s=>[s,s]),"oricare",F.st);opts($("#f-oras"),or,"toate",F.oras);$("#f-min").value=F.min;$("#f-q").value=F.q;
+}
+
+async function resolveNames(){
+  if(!user)return;const ids=[...new Set(rows.map(r=>r.status_de).filter(Boolean))].filter(i=>!(i in names));if(!ids.length)return;
+  try{const ps=await user.profiles(ids);for(const i of ids)names[i]=(ps[i]&&ps[i].name)||"cineva";renderTable()}catch(e){}
+}
+
+function render(){renderTop();renderFilters();renderTable()}
+
+for(const [id,key] of [["#f-q","q"],["#f-sv","sv"],["#f-ind","ind"],["#f-rol","rol"],["#f-st","st"],["#f-oras","oras"],["#f-min","min"]])
+  $(id).addEventListener(id==="#f-q"?"input":"change",e=>{F[key]=e.target.value;limit=100;keep();renderTop();renderTable()});
+$("#bar").addEventListener("submit",e=>e.preventDefault());
+$("#reset").addEventListener("click",()=>{Object.assign(F,{q:"",sv:"",ind:"",rol:"",st:"",oras:"",min:"0"});keep();render()});
+$("#more").addEventListener("click",()=>{limit+=100;renderTable()});
+const tip=$("#tip");
+$("#hm").addEventListener("pointermove",e=>{const c=e.target.closest(".cell");if(!c){tip.style.opacity=0;return}tip.textContent=c.dataset.t;tip.style.left=Math.min(e.clientX+14,innerWidth-270)+"px";tip.style.top=(e.clientY+16)+"px";tip.style.opacity=1});
+$("#hm").addEventListener("pointerleave",()=>{tip.style.opacity=0});
+$("#hm").addEventListener("click",e=>{const c=e.target.closest(".cell");if(!c)return;const same=F.ind===c.dataset.i&&F.sv===c.dataset.k;
+  F.ind=same?"":c.dataset.i;F.sv=same?"":c.dataset.k;F.rol="";limit=100;keep();render();if(!same)$("#lista").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})});
+const toggle=tr=>{open=open===tr.dataset.id?null:tr.dataset.id;renderTable()};
+$("#tb").addEventListener("click",async e=>{
+  const det=e.target.closest("tr.det");
+  if(!det){const tr=e.target.closest("tr.row");if(tr)toggle(tr);return}
+  const r=rows.find(x=>x.id===det.dataset.id);if(!r)return;
+  if(e.target.closest("[data-copy]")){const out=det.querySelector("[data-copied]");try{await navigator.clipboard.writeText(r.mesaj_121||"");out.textContent="Copiat"}catch(err){const s=getSelection(),rg=document.createRange();rg.selectNodeContents(det.querySelector(".msg"));s.removeAllRanges();s.addRange(rg);out.textContent="Textul e selectat: copiați-l cu Ctrl+C"}}
+  if(e.target.closest("[data-save]")){const out=det.querySelector("[data-saved]");
+    if(!db){out.textContent="Nu pot salva: baza nu e disponibilă aici.";return}
+    const data={status:det.querySelector("[data-st]").value,note:det.querySelector("[data-note]").value,status_la:today()};if(me)data.status_de=me;
+    out.textContent="Se salvează…";
+    try{await db.doc("membri/"+r.id).update(data);out.textContent="Salvat"}catch(err){out.textContent="Nu s-a salvat. Aveți drept de editare pe panou? Încercați din nou."}}
+});
+$("#tb").addEventListener("keydown",e=>{const tr=e.target.closest("tr.row");if(tr&&(e.key==="Enter"||e.key===" ")){e.preventDefault();toggle(tr)}});
+addEventListener("resize",()=>{clearTimeout(window.__rz);window.__rz=setTimeout(renderTop,150)});
+
+function fail(t){$("#title").textContent="Baza nu se poate încărca";$("#hm").innerHTML=`<div class="empty">${esc(t)}</div>`;$("#facts").innerHTML="";$("#tb").innerHTML=""}
+
+render();
+(async()=>{
+  const timer=setTimeout(()=>fail("Baza nu răspunde. Deschideți panoul de pe claude.ai, logat, și încercați mai târziu."),10000);
+  try{db=window.claude&&claude.use?await claude.use("db"):null}catch(e){db=null}
+  if(!db){clearTimeout(timer);fail("Panoul își citește datele doar când e deschis pe claude.ai, cu contul vostru.");return}
+  try{user=await claude.use("user");if(user)me=await user.id()}catch(e){user=null}
+  db.collection("membri").onSnapshot(snap=>{
+    clearTimeout(timer);
+    rows=snap.docs.map(d=>Object.assign({},d.data(),{id:d.id}));
+    if(open&&!rows.some(r=>r.id===open))open=null;
+    const det=open&&document.querySelector("tr.det textarea:focus");
+    if(det)renderTop();else render();
+    resolveNames();
+  },err=>{clearTimeout(timer);fail("Nu am acces la bază. Cereți proprietarului panoului drept de vizualizare.")});
+})();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: analiza-manuala-patru-profiluri
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Fără acces la bază, skill-ul scrie un CSV cu cei patru membri analizați. Service-ul auto are
+  portofoliul ITP Ușor și cele 20 de puncte de portofoliu; clinica are nevoi clare pe funnel, google
+  și video; contabilul e client+partener; agenția de social media e concurent cu scor 0 și fără
+  mesaj. Nu se salvează telefoane, emailuri sau date din My Bio, iar mesajele sunt semnate de Andrei,
+  BNI Health Cluj.
