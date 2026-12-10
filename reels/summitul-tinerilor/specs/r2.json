@@ -1,0 +1,47 @@
+{
+ "id": "r2",
+ "title": "Am vrut să renunț de trei ori",
+ "clip": "c1",
+ "tail_frames": 75,
+ "segments": [
+  {"from": 514.8, "to": 519.45, "side": "auto", "zoom": 1.12, "speaker": "Mircea"},
+  {"from": 534.45, "to": 541.1, "side": "auto", "zoom": 1.18, "speaker": "Mircea"},
+  {"from": 588.4, "to": 612.4, "side": "auto", "zoom": 1.12, "speaker": "Mircea"}
+ ],
+ "hook": {
+  "kicker": "Mircea, din Republica Moldova",
+  "until": {"word": "venit", "offset": -0.1},
+  "lines": [
+   {"text": "„Am vrut să", "bg": "#FFFFFF", "fg": "#8016E2"},
+   {"text": "*renunț*", "bg": "#FCE651", "fg": "#E05CD7", "shift": 24, "size": 120},
+   {"text": "de trei ori”", "bg": "#8016E2", "fg": "#FFFFFF", "font": "fun", "size": 64, "shift": 8}
+  ]
+ },
+ "name": {"text": "Mircea", "who": "Mircea", "sub": "la Summitul Tinerilor 11",
+  "from": {"word": "venit", "offset": 0.0}, "to": {"word": "facultate", "offset": 0.5}},
+ "accents": ["provocare", "renunț", "aspirațiile"],
+ "fixes": [],
+ "cta": {
+  "lines": [
+   {"text": "Trimite-l cuiva care", "bg": "#FFFFFF", "fg": "#8016E2"},
+   {"text": "se gândește *să renunțe*.", "bg": "#FCE651", "fg": "#E05CD7", "shift": 24}
+  ],
+  "sub": "",
+  "handle": "@summitul.tinerilor"
+ },
+ "cues": {
+  "mapIn": {"word": "venit", "offset": -0.1, "sfx": "whoosh"},
+  "mapArrow": {"word": "românia", "n": 1, "sfx": null},
+  "dream": {"word": "visat", "sfx": "pop"},
+  "mapOut": {"seg": 2, "offset": -0.05},
+  "n1": {"word": "renunț", "sfx": "pop"},
+  "n2": {"word": "trei", "n": 2, "sfx": "pop"},
+  "n3": {"word": "ori", "sfx": "pop"},
+  "home": {"word": "acasă", "sfx": null},
+  "ox": {"word": "boii", "sfx": "pop"},
+  "vine": {"word": "hectare", "sfx": "pop"},
+  "farmOut": {"word": "așa", "offset": -0.1},
+  "fork": {"word": "despărțit", "offset": -0.05, "sfx": "whoosh"},
+  "end": {"t": -2.5, "sfx": "whoosh"}
+ }
+}

@@ -1,0 +1,7 @@
+node_modules/
+public/
+.pages.cjs
+*.mp4
+*.wav
+*.png
+*.jpg

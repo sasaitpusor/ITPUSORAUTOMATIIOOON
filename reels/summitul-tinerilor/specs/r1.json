@@ -1,0 +1,175 @@
+{
+ "id": "r1",
+ "title": "Tragedia generației voastre",
+ "clip": "c2",
+ "tail_frames": 75,
+ "segments": [
+  {
+   "from": 221.8,
+   "to": 240.2,
+   "side": "auto",
+   "zoom": 1.12,
+   "speaker": "Mircea"
+  },
+  {
+   "from": 242.74,
+   "to": 244.34,
+   "side": "auto",
+   "zoom": 1.22,
+   "speaker": "Mircea"
+  },
+  {
+   "from": 246.28,
+   "to": 251.82,
+   "side": "auto",
+   "zoom": 1.12,
+   "speaker": "Mircea"
+  },
+  {
+   "from": 253.72,
+   "to": 270.64,
+   "side": "auto",
+   "zoom": 1.18,
+   "speaker": "Mircea"
+  }
+ ],
+ "hook": {
+  "kicker": "Mircea, despre pandemie",
+  "until": {
+   "word": "mi",
+   "offset": -0.12
+  },
+  "lines": [
+   {
+    "text": "„Una dintre cele",
+    "bg": "#FFFFFF",
+    "fg": "#8016E2"
+   },
+   {
+    "text": "mai mari *tragedii*",
+    "bg": "#FCE651",
+    "fg": "#E05CD7",
+    "shift": 24
+   },
+   {
+    "text": "ale generației voastre”",
+    "bg": "#8016E2",
+    "fg": "#FFFFFF",
+    "font": "fun",
+    "size": 60,
+    "shift": 8
+   }
+  ]
+ },
+ "name": {
+  "text": "Mircea",
+  "sub": "la Summitul Tinerilor 11",
+  "from": {
+   "word": "mi",
+   "offset": 0.05
+  },
+  "to": {
+   "word": "pentru",
+   "offset": 0.4
+  },
+  "who": "Mircea"
+ },
+ "accents": [
+  "tragedii",
+  "ființe",
+  "sociale",
+  "visceral",
+  "niciodată"
+ ],
+ "fixes": [
+  {
+   "near": 39.71,
+   "from": "eu",
+   "to": ""
+  },
+  {
+   "near": 28.03,
+   "from": "colegile",
+   "to": "colegele"
+  },
+  {
+   "near": 26.51,
+   "from": "încă",
+   "to": "Încă"
+  },
+  {
+   "near": 17.88,
+   "from": "altora",
+   "to": "altora."
+  }
+ ],
+ "cta": {
+  "lines": [
+   {
+    "text": "Când ai simțit ultima dată",
+    "bg": "#FFFFFF",
+    "fg": "#8016E2"
+   },
+   {
+    "text": "o comunitate *offline*?",
+    "bg": "#FCE651",
+    "fg": "#E05CD7",
+    "shift": 24
+   }
+  ],
+  "sub": "Scrie-ne în comentarii.",
+  "handle": "@summitul.tinerilor"
+ },
+ "cues": {
+  "s1": {
+   "word": "căldura",
+   "sfx": "pop"
+  },
+  "s2": {
+   "word": "răceala",
+   "sfx": "pop"
+  },
+  "s3": {
+   "word": "supărarea",
+   "sfx": "pop"
+  },
+  "s4": {
+   "word": "nervii",
+   "sfx": "pop"
+  },
+  "s5": {
+   "word": "dracii",
+   "sfx": "pop"
+  },
+  "sOut": {
+   "word": "visceral",
+   "offset": 0.75
+  },
+  "diaIn": {
+   "word": "tehnologia",
+   "offset": -0.15,
+   "sfx": "whoosh"
+  },
+  "laptop": {
+   "word": "alterează",
+   "sfx": "pop"
+  },
+  "diaOut": {
+   "word": "încă",
+   "offset": -0.1
+  },
+  "card": {
+   "word": "acolo",
+   "offset": -0.05,
+   "sfx": "pop"
+  },
+  "row2": {
+   "word": "emoțională",
+   "sfx": "pop"
+  },
+  "end": {
+   "t": -1.8,
+   "sfx": "whoosh"
+  }
+ }
+}
