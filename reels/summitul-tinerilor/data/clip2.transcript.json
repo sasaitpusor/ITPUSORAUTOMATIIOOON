@@ -1,0 +1,9530 @@
+{
+ "source": "audio16.wav",
+ "start": 0.0,
+ "duration": 444.9493125,
+ "language": "ro",
+ "segments": [
+  {
+   "s": 0.0,
+   "e": 6.72,
+   "text": "A doua întrebare, da, avem nevoie de cineva care să fie acolo și să zică, mă, trebuie să mergem în direcția asta",
+   "avg_logprob": -0.031,
+   "no_speech_prob": 0.37,
+   "words": [
+    {
+     "w": "A",
+     "s": 0.0,
+     "e": 0.0,
+     "p": 0.139,
+     "unsure": true
+    },
+    {
+     "w": "doua",
+     "s": 0.0,
+     "e": 0.26,
+     "p": 0.682,
+     "unsure": false
+    },
+    {
+     "w": "întrebare,",
+     "s": 0.26,
+     "e": 1.6,
+     "p": 0.993,
+     "unsure": false
+    },
+    {
+     "w": "da,",
+     "s": 1.62,
+     "e": 1.82,
+     "p": 0.967,
+     "unsure": false
+    },
+    {
+     "w": "avem",
+     "s": 1.96,
+     "e": 2.48,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "nevoie",
+     "s": 2.48,
+     "e": 2.84,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "de",
+     "s": 2.84,
+     "e": 2.98,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "cineva",
+     "s": 2.98,
+     "e": 3.44,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "care",
+     "s": 3.44,
+     "e": 3.64,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 3.64,
+     "e": 3.8,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "fie",
+     "s": 3.8,
+     "e": 4.02,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "acolo",
+     "s": 4.02,
+     "e": 4.5,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "și",
+     "s": 4.5,
+     "e": 4.96,
+     "p": 0.992,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 4.96,
+     "e": 5.12,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "zică,",
+     "s": 5.12,
+     "e": 5.34,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "mă,",
+     "s": 5.4,
+     "e": 5.52,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "trebuie",
+     "s": 5.54,
+     "e": 5.76,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 5.76,
+     "e": 5.82,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "mergem",
+     "s": 5.82,
+     "e": 6.08,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "în",
+     "s": 6.08,
+     "e": 6.18,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "direcția",
+     "s": 6.18,
+     "e": 6.56,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "asta",
+     "s": 6.56,
+     "e": 6.72,
+     "p": 0.999,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 6.72,
+   "e": 15.26,
+   "text": "Că dacă suntem dezorganizați, mi se pare și cred că nu o să se ajucă la nici o schimbare benefică din punctul ăsta de vedere",
+   "avg_logprob": -0.031,
+   "no_speech_prob": 0.37,
+   "words": [
+    {
+     "w": "Că",
+     "s": 6.72,
+     "e": 6.96,
+     "p": 0.682,
+     "unsure": false
+    },
+    {
+     "w": "dacă",
+     "s": 6.96,
+     "e": 7.14,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "suntem",
+     "s": 7.14,
+     "e": 7.42,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "dezorganizați,",
+     "s": 7.42,
+     "e": 8.1,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "mi",
+     "s": 8.2,
+     "e": 8.6,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "se",
+     "s": 8.6,
+     "e": 8.72,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "pare",
+     "s": 8.72,
+     "e": 8.98,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "și",
+     "s": 8.98,
+     "e": 10.4,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "cred",
+     "s": 10.4,
+     "e": 10.66,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "că",
+     "s": 10.66,
+     "e": 10.82,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "nu",
+     "s": 10.82,
+     "e": 10.94,
+     "p": 0.982,
+     "unsure": false
+    },
+    {
+     "w": "o",
+     "s": 10.94,
+     "e": 11.0,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 11.0,
+     "e": 11.02,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "se",
+     "s": 11.02,
+     "e": 11.2,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "ajucă",
+     "s": 11.2,
+     "e": 11.56,
+     "p": 0.976,
+     "unsure": false
+    },
+    {
+     "w": "la",
+     "s": 11.56,
+     "e": 11.86,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "nici",
+     "s": 11.86,
+     "e": 12.1,
+     "p": 0.979,
+     "unsure": false
+    },
+    {
+     "w": "o",
+     "s": 12.1,
+     "e": 12.3,
+     "p": 0.921,
+     "unsure": false
+    },
+    {
+     "w": "schimbare",
+     "s": 12.3,
+     "e": 13.88,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "benefică",
+     "s": 13.88,
+     "e": 14.4,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "din",
+     "s": 14.4,
+     "e": 14.5,
+     "p": 0.996,
+     "unsure": false
+    },
+    {
+     "w": "punctul",
+     "s": 14.5,
+     "e": 14.82,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "ăsta",
+     "s": 14.82,
+     "e": 14.96,
+     "p": 0.982,
+     "unsure": false
+    },
+    {
+     "w": "de",
+     "s": 14.96,
+     "e": 15.04,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "vedere",
+     "s": 15.04,
+     "e": 15.26,
+     "p": 1.0,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 15.26,
+   "e": 17.24,
+   "text": "Adică unul fugi într-o parte, unul într-o parte, unul într-o parte",
+   "avg_logprob": -0.031,
+   "no_speech_prob": 0.37,
+   "words": [
+    {
+     "w": "Adică",
+     "s": 15.26,
+     "e": 15.56,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "unul",
+     "s": 15.56,
+     "e": 15.8,
+     "p": 0.986,
+     "unsure": false
+    },
+    {
+     "w": "fugi",
+     "s": 15.8,
+     "e": 16.02,
+     "p": 0.943,
+     "unsure": false
+    },
+    {
+     "w": "într",
+     "s": 16.02,
+     "e": 16.18,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "-o",
+     "s": 16.18,
+     "e": 16.26,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "parte,",
+     "s": 16.26,
+     "e": 16.4,
+     "p": 0.993,
+     "unsure": false
+    },
+    {
+     "w": "unul",
+     "s": 16.5,
+     "e": 16.6,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "într",
+     "s": 16.6,
+     "e": 16.72,
+     "p": 0.979,
+     "unsure": false
+    },
+    {
+     "w": "-o",
+     "s": 16.72,
+     "e": 16.76,
+     "p": 0.992,
+     "unsure": false
+    },
+    {
+     "w": "parte,",
+     "s": 16.76,
+     "e": 16.9,
+     "p": 0.997,
+     "unsure": false
+    },
+    {
+     "w": "unul",
+     "s": 16.94,
+     "e": 17.08,
+     "p": 0.679,
+     "unsure": false
+    },
+    {
+     "w": "într",
+     "s": 17.08,
+     "e": 17.08,
+     "p": 0.995,
+     "unsure": false
+    },
+    {
+     "w": "-o",
+     "s": 17.08,
+     "e": 17.16,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "parte",
+     "s": 17.16,
+     "e": 17.24,
+     "p": 0.998,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 17.24,
+   "e": 24.9,
+   "text": "Ai nevoie de cineva care să te țină acolo, care să te ghideze, să-ți deschidă o ușă, o oportunitate",
+   "avg_logprob": -0.031,
+   "no_speech_prob": 0.37,
+   "words": [
+    {
+     "w": "Ai",
+     "s": 17.24,
+     "e": 17.4,
+     "p": 0.89,
+     "unsure": false
+    },
+    {
+     "w": "nevoie",
+     "s": 17.4,
+     "e": 17.76,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "de",
+     "s": 17.76,
+     "e": 17.84,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "cineva",
+     "s": 17.84,
+     "e": 18.22,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "care",
+     "s": 18.22,
+     "e": 18.44,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 18.44,
+     "e": 18.7,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "te",
+     "s": 18.7,
+     "e": 19.64,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "țină",
+     "s": 19.64,
+     "e": 20.0,
+     "p": 0.995,
+     "unsure": false
+    },
+    {
+     "w": "acolo,",
+     "s": 20.0,
+     "e": 20.54,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "care",
+     "s": 20.64,
+     "e": 21.32,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 21.32,
+     "e": 21.5,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "te",
+     "s": 21.5,
+     "e": 21.64,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "ghideze,",
+     "s": 21.64,
+     "e": 22.12,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 22.16,
+     "e": 22.24,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "-ți",
+     "s": 22.24,
+     "e": 22.4,
+     "p": 0.981,
+     "unsure": false
+    },
+    {
+     "w": "deschidă",
+     "s": 22.4,
+     "e": 22.86,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "o",
+     "s": 22.86,
+     "e": 23.5,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "ușă,",
+     "s": 23.5,
+     "e": 23.98,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "o",
+     "s": 24.04,
+     "e": 24.16,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "oportunitate",
+     "s": 24.16,
+     "e": 24.9,
+     "p": 1.0,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 24.9,
+   "e": 30.66,
+   "text": "Să zică, hei, uite, poate nu e ok așa, poate trebuie să stăm să discutăm un pic, să ne punem la masă, să vedem",
+   "avg_logprob": -0.057,
+   "no_speech_prob": 0.513,
+   "words": [
+    {
+     "w": "Să",
+     "s": 24.9,
+     "e": 25.24,
+     "p": 0.758,
+     "unsure": false
+    },
+    {
+     "w": "zică,",
+     "s": 25.24,
+     "e": 25.5,
+     "p": 0.967,
+     "unsure": false
+    },
+    {
+     "w": "hei,",
+     "s": 25.52,
+     "e": 25.66,
+     "p": 0.793,
+     "unsure": false
+    },
+    {
+     "w": "uite,",
+     "s": 25.72,
+     "e": 25.92,
+     "p": 0.977,
+     "unsure": false
+    },
+    {
+     "w": "poate",
+     "s": 25.96,
+     "e": 26.28,
+     "p": 0.986,
+     "unsure": false
+    },
+    {
+     "w": "nu",
+     "s": 26.28,
+     "e": 26.84,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "e",
+     "s": 26.84,
+     "e": 26.98,
+     "p": 0.893,
+     "unsure": false
+    },
+    {
+     "w": "ok",
+     "s": 26.98,
+     "e": 27.14,
+     "p": 0.997,
+     "unsure": false
+    },
+    {
+     "w": "așa,",
+     "s": 27.14,
+     "e": 27.66,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "poate",
+     "s": 27.66,
+     "e": 28.08,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "trebuie",
+     "s": 28.08,
+     "e": 28.32,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 28.32,
+     "e": 28.4,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "stăm",
+     "s": 28.4,
+     "e": 28.56,
+     "p": 0.723,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 28.56,
+     "e": 28.68,
+     "p": 0.989,
+     "unsure": false
+    },
+    {
+     "w": "discutăm",
+     "s": 28.68,
+     "e": 29.12,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "un",
+     "s": 29.12,
+     "e": 29.22,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "pic,",
+     "s": 29.22,
+     "e": 29.3,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 29.34,
+     "e": 29.44,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "ne",
+     "s": 29.44,
+     "e": 29.5,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "punem",
+     "s": 29.5,
+     "e": 29.74,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "la",
+     "s": 29.74,
+     "e": 29.88,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "masă,",
+     "s": 29.88,
+     "e": 30.16,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 30.16,
+     "e": 30.2,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "vedem",
+     "s": 30.2,
+     "e": 30.66,
+     "p": 1.0,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 30.66,
+   "e": 33.3,
+   "text": "Asta este problema, hai să vedem cum o rezolvăm",
+   "avg_logprob": -0.057,
+   "no_speech_prob": 0.513,
+   "words": [
+    {
+     "w": "Asta",
+     "s": 30.66,
+     "e": 31.22,
+     "p": 0.816,
+     "unsure": false
+    },
+    {
+     "w": "este",
+     "s": 31.22,
+     "e": 31.36,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "problema,",
+     "s": 31.36,
+     "e": 31.8,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "hai",
+     "s": 31.94,
+     "e": 32.04,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 32.04,
+     "e": 32.16,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "vedem",
+     "s": 32.16,
+     "e": 32.48,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "cum",
+     "s": 32.48,
+     "e": 32.64,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "o",
+     "s": 32.64,
+     "e": 32.76,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "rezolvăm",
+     "s": 32.76,
+     "e": 33.3,
+     "p": 1.0,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 33.3,
+   "e": 49.72,
+   "text": "Mi se pare că în orice tip de comunitate și în orice context este nevoie de minim o persoană care să fie liantul și să fie acel hook pentru oamenii care se simt pierduți",
+   "avg_logprob": -0.057,
+   "no_speech_prob": 0.513,
+   "words": [
+    {
+     "w": "Mi",
+     "s": 33.3,
+     "e": 34.0,
+     "p": 0.971,
+     "unsure": false
+    },
+    {
+     "w": "se",
+     "s": 34.0,
+     "e": 34.1,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "pare",
+     "s": 34.1,
+     "e": 34.32,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "că",
+     "s": 34.32,
+     "e": 34.48,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "în",
+     "s": 34.48,
+     "e": 35.12,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "orice",
+     "s": 35.12,
+     "e": 35.6,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "tip",
+     "s": 35.6,
+     "e": 35.88,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "de",
+     "s": 35.88,
+     "e": 36.02,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "comunitate",
+     "s": 36.02,
+     "e": 36.64,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "și",
+     "s": 36.64,
+     "e": 36.94,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "în",
+     "s": 36.94,
+     "e": 37.24,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "orice",
+     "s": 37.24,
+     "e": 37.9,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "context",
+     "s": 37.9,
+     "e": 38.5,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "este",
+     "s": 38.5,
+     "e": 38.94,
+     "p": 0.994,
+     "unsure": false
+    },
+    {
+     "w": "nevoie",
+     "s": 38.94,
+     "e": 39.56,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "de",
+     "s": 39.56,
+     "e": 39.76,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "minim",
+     "s": 39.76,
+     "e": 40.9,
+     "p": 0.997,
+     "unsure": false
+    },
+    {
+     "w": "o",
+     "s": 40.9,
+     "e": 41.08,
+     "p": 0.99,
+     "unsure": false
+    },
+    {
+     "w": "persoană",
+     "s": 41.08,
+     "e": 41.72,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "care",
+     "s": 41.72,
+     "e": 42.16,
+     "p": 0.926,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 42.16,
+     "e": 42.4,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "fie",
+     "s": 42.4,
+     "e": 42.7,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "liantul",
+     "s": 42.7,
+     "e": 43.44,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "și",
+     "s": 43.44,
+     "e": 43.74,
+     "p": 0.763,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 43.74,
+     "e": 43.94,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "fie",
+     "s": 43.94,
+     "e": 44.28,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "acel",
+     "s": 44.28,
+     "e": 46.1,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "hook",
+     "s": 46.1,
+     "e": 47.0,
+     "p": 0.974,
+     "unsure": false
+    },
+    {
+     "w": "pentru",
+     "s": 47.0,
+     "e": 47.38,
+     "p": 0.995,
+     "unsure": false
+    },
+    {
+     "w": "oamenii",
+     "s": 47.38,
+     "e": 47.9,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "care",
+     "s": 47.9,
+     "e": 48.06,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "se",
+     "s": 48.06,
+     "e": 48.8,
+     "p": 0.565,
+     "unsure": true
+    },
+    {
+     "w": "simt",
+     "s": 48.8,
+     "e": 49.26,
+     "p": 0.961,
+     "unsure": false
+    },
+    {
+     "w": "pierduți",
+     "s": 49.26,
+     "e": 49.72,
+     "p": 0.999,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 49.72,
+   "e": 55.74,
+   "text": "Pentru că am fost și noi în contexte în care ne-am simțit pierduți și am avut nevoie de acel cineva care să ne răspundă la o întrebare sau să ne ghideze.",
+   "avg_logprob": -0.228,
+   "no_speech_prob": 0.641,
+   "words": [
+    {
+     "w": "Pentru",
+     "s": 49.72,
+     "e": 50.22,
+     "p": 0.741,
+     "unsure": false
+    },
+    {
+     "w": "că",
+     "s": 50.22,
+     "e": 50.28,
+     "p": 0.952,
+     "unsure": false
+    },
+    {
+     "w": "am",
+     "s": 50.28,
+     "e": 50.4,
+     "p": 0.971,
+     "unsure": false
+    },
+    {
+     "w": "fost",
+     "s": 50.4,
+     "e": 50.54,
+     "p": 0.991,
+     "unsure": false
+    },
+    {
+     "w": "și",
+     "s": 50.54,
+     "e": 50.62,
+     "p": 0.864,
+     "unsure": false
+    },
+    {
+     "w": "noi",
+     "s": 50.62,
+     "e": 50.72,
+     "p": 0.99,
+     "unsure": false
+    },
+    {
+     "w": "în",
+     "s": 50.72,
+     "e": 50.82,
+     "p": 0.897,
+     "unsure": false
+    },
+    {
+     "w": "contexte",
+     "s": 50.82,
+     "e": 51.26,
+     "p": 0.646,
+     "unsure": false
+    },
+    {
+     "w": "în",
+     "s": 51.26,
+     "e": 51.28,
+     "p": 0.987,
+     "unsure": false
+    },
+    {
+     "w": "care",
+     "s": 51.28,
+     "e": 51.38,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "ne",
+     "s": 51.38,
+     "e": 51.54,
+     "p": 0.993,
+     "unsure": false
+    },
+    {
+     "w": "-am",
+     "s": 51.54,
+     "e": 51.58,
+     "p": 0.996,
+     "unsure": false
+    },
+    {
+     "w": "simțit",
+     "s": 51.58,
+     "e": 51.84,
+     "p": 0.941,
+     "unsure": false
+    },
+    {
+     "w": "pierduți",
+     "s": 51.84,
+     "e": 52.18,
+     "p": 0.763,
+     "unsure": false
+    },
+    {
+     "w": "și",
+     "s": 52.18,
+     "e": 52.22,
+     "p": 0.907,
+     "unsure": false
+    },
+    {
+     "w": "am",
+     "s": 52.22,
+     "e": 52.3,
+     "p": 0.969,
+     "unsure": false
+    },
+    {
+     "w": "avut",
+     "s": 52.3,
+     "e": 52.54,
+     "p": 0.996,
+     "unsure": false
+    },
+    {
+     "w": "nevoie",
+     "s": 52.54,
+     "e": 52.94,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "de",
+     "s": 52.94,
+     "e": 53.04,
+     "p": 0.996,
+     "unsure": false
+    },
+    {
+     "w": "acel",
+     "s": 53.04,
+     "e": 53.28,
+     "p": 0.99,
+     "unsure": false
+    },
+    {
+     "w": "cineva",
+     "s": 53.28,
+     "e": 53.7,
+     "p": 0.996,
+     "unsure": false
+    },
+    {
+     "w": "care",
+     "s": 53.7,
+     "e": 53.9,
+     "p": 0.959,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 53.9,
+     "e": 54.04,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "ne",
+     "s": 54.04,
+     "e": 54.2,
+     "p": 0.993,
+     "unsure": false
+    },
+    {
+     "w": "răspundă",
+     "s": 54.2,
+     "e": 54.54,
+     "p": 0.98,
+     "unsure": false
+    },
+    {
+     "w": "la",
+     "s": 54.54,
+     "e": 54.62,
+     "p": 0.992,
+     "unsure": false
+    },
+    {
+     "w": "o",
+     "s": 54.62,
+     "e": 54.72,
+     "p": 0.967,
+     "unsure": false
+    },
+    {
+     "w": "întrebare",
+     "s": 54.72,
+     "e": 55.04,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "sau",
+     "s": 55.04,
+     "e": 55.18,
+     "p": 0.975,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 55.18,
+     "e": 55.24,
+     "p": 0.996,
+     "unsure": false
+    },
+    {
+     "w": "ne",
+     "s": 55.24,
+     "e": 55.38,
+     "p": 0.995,
+     "unsure": false
+    },
+    {
+     "w": "ghideze.",
+     "s": 55.38,
+     "e": 55.74,
+     "p": 0.989,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 62.0,
+   "e": 62.74,
+   "text": "Mai ai loc?",
+   "avg_logprob": -0.228,
+   "no_speech_prob": 0.641,
+   "words": [
+    {
+     "w": "Mai",
+     "s": 62.0,
+     "e": 62.4,
+     "p": 0.48,
+     "unsure": true
+    },
+    {
+     "w": "ai",
+     "s": 62.4,
+     "e": 62.56,
+     "p": 0.996,
+     "unsure": false
+    },
+    {
+     "w": "loc?",
+     "s": 62.56,
+     "e": 62.74,
+     "p": 0.994,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 63.84,
+   "e": 66.16,
+   "text": "Trebuie să-i noteze și îmi permite să-i zic o milioană.",
+   "avg_logprob": -0.228,
+   "no_speech_prob": 0.641,
+   "words": [
+    {
+     "w": "Trebuie",
+     "s": 63.84,
+     "e": 64.24,
+     "p": 0.675,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 64.24,
+     "e": 64.3,
+     "p": 0.995,
+     "unsure": false
+    },
+    {
+     "w": "-i",
+     "s": 64.3,
+     "e": 64.42,
+     "p": 0.638,
+     "unsure": false
+    },
+    {
+     "w": "noteze",
+     "s": 64.42,
+     "e": 64.7,
+     "p": 0.401,
+     "unsure": true
+    },
+    {
+     "w": "și",
+     "s": 64.7,
+     "e": 64.82,
+     "p": 0.576,
+     "unsure": true
+    },
+    {
+     "w": "îmi",
+     "s": 64.82,
+     "e": 65.04,
+     "p": 0.523,
+     "unsure": true
+    },
+    {
+     "w": "permite",
+     "s": 65.04,
+     "e": 65.2,
+     "p": 0.507,
+     "unsure": true
+    },
+    {
+     "w": "să",
+     "s": 65.2,
+     "e": 65.44,
+     "p": 0.68,
+     "unsure": false
+    },
+    {
+     "w": "-i",
+     "s": 65.44,
+     "e": 65.76,
+     "p": 0.665,
+     "unsure": false
+    },
+    {
+     "w": "zic",
+     "s": 65.76,
+     "e": 65.82,
+     "p": 0.57,
+     "unsure": true
+    },
+    {
+     "w": "o",
+     "s": 65.82,
+     "e": 65.94,
+     "p": 0.36,
+     "unsure": true
+    },
+    {
+     "w": "milioană.",
+     "s": 65.94,
+     "e": 66.16,
+     "p": 0.772,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 66.2,
+   "e": 66.6,
+   "text": "Mulțumesc!",
+   "avg_logprob": -0.228,
+   "no_speech_prob": 0.641,
+   "words": [
+    {
+     "w": "Mulțumesc!",
+     "s": 66.2,
+     "e": 66.6,
+     "p": 0.863,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 73.39,
+   "e": 81.83,
+   "text": "Tehnologia este într-o viteză foarte, foarte mare și un risc foarte mare pe care și noi trebuie să-l ținem, dar și mințile noastre îi gândesc foarte repede.",
+   "avg_logprob": -0.228,
+   "no_speech_prob": 0.641,
+   "words": [
+    {
+     "w": "Tehnologia",
+     "s": 73.39,
+     "e": 73.79,
+     "p": 0.92,
+     "unsure": false
+    },
+    {
+     "w": "este",
+     "s": 73.79,
+     "e": 74.19,
+     "p": 0.515,
+     "unsure": true
+    },
+    {
+     "w": "într",
+     "s": 74.19,
+     "e": 74.55,
+     "p": 0.976,
+     "unsure": false
+    },
+    {
+     "w": "-o",
+     "s": 74.55,
+     "e": 74.71,
+     "p": 0.996,
+     "unsure": false
+    },
+    {
+     "w": "viteză",
+     "s": 74.71,
+     "e": 75.55,
+     "p": 0.853,
+     "unsure": false
+    },
+    {
+     "w": "foarte,",
+     "s": 75.55,
+     "e": 75.97,
+     "p": 0.997,
+     "unsure": false
+    },
+    {
+     "w": "foarte",
+     "s": 75.97,
+     "e": 76.31,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "mare",
+     "s": 76.31,
+     "e": 76.65,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "și",
+     "s": 76.65,
+     "e": 76.85,
+     "p": 0.99,
+     "unsure": false
+    },
+    {
+     "w": "un",
+     "s": 76.85,
+     "e": 76.91,
+     "p": 0.44,
+     "unsure": true
+    },
+    {
+     "w": "risc",
+     "s": 76.91,
+     "e": 77.15,
+     "p": 0.762,
+     "unsure": false
+    },
+    {
+     "w": "foarte",
+     "s": 77.15,
+     "e": 77.37,
+     "p": 0.995,
+     "unsure": false
+    },
+    {
+     "w": "mare",
+     "s": 77.37,
+     "e": 77.57,
+     "p": 0.279,
+     "unsure": true
+    },
+    {
+     "w": "pe",
+     "s": 77.57,
+     "e": 77.69,
+     "p": 0.957,
+     "unsure": false
+    },
+    {
+     "w": "care",
+     "s": 77.69,
+     "e": 77.87,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "și",
+     "s": 77.87,
+     "e": 78.03,
+     "p": 0.994,
+     "unsure": false
+    },
+    {
+     "w": "noi",
+     "s": 78.03,
+     "e": 78.23,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "trebuie",
+     "s": 78.23,
+     "e": 78.51,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 78.51,
+     "e": 78.63,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "-l",
+     "s": 78.63,
+     "e": 78.75,
+     "p": 0.985,
+     "unsure": false
+    },
+    {
+     "w": "ținem,",
+     "s": 78.75,
+     "e": 79.13,
+     "p": 0.982,
+     "unsure": false
+    },
+    {
+     "w": "dar",
+     "s": 79.13,
+     "e": 79.39,
+     "p": 0.995,
+     "unsure": false
+    },
+    {
+     "w": "și",
+     "s": 79.39,
+     "e": 79.59,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "mințile",
+     "s": 79.59,
+     "e": 80.03,
+     "p": 0.96,
+     "unsure": false
+    },
+    {
+     "w": "noastre",
+     "s": 80.03,
+     "e": 80.37,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "îi",
+     "s": 80.37,
+     "e": 80.53,
+     "p": 0.664,
+     "unsure": false
+    },
+    {
+     "w": "gândesc",
+     "s": 80.53,
+     "e": 80.79,
+     "p": 0.912,
+     "unsure": false
+    },
+    {
+     "w": "foarte",
+     "s": 80.79,
+     "e": 81.33,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "repede.",
+     "s": 81.33,
+     "e": 81.83,
+     "p": 0.999,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 82.47,
+   "e": 90.69,
+   "text": "Adică, dacă sărcăm foarte mult din această sală, aveți un gând acum care nu avea domnii de voastră, care nu are domnii de voastră, ci nu avea domnii de voastră.",
+   "avg_logprob": -0.213,
+   "no_speech_prob": 0.61,
+   "words": [
+    {
+     "w": "Adică,",
+     "s": 82.47,
+     "e": 82.83,
+     "p": 0.772,
+     "unsure": false
+    },
+    {
+     "w": "dacă",
+     "s": 82.85,
+     "e": 83.05,
+     "p": 0.973,
+     "unsure": false
+    },
+    {
+     "w": "sărcăm",
+     "s": 83.05,
+     "e": 83.95,
+     "p": 0.586,
+     "unsure": true
+    },
+    {
+     "w": "foarte",
+     "s": 83.95,
+     "e": 84.29,
+     "p": 0.984,
+     "unsure": false
+    },
+    {
+     "w": "mult",
+     "s": 84.29,
+     "e": 84.61,
+     "p": 0.988,
+     "unsure": false
+    },
+    {
+     "w": "din",
+     "s": 84.61,
+     "e": 84.73,
+     "p": 0.882,
+     "unsure": false
+    },
+    {
+     "w": "această",
+     "s": 84.73,
+     "e": 85.07,
+     "p": 0.992,
+     "unsure": false
+    },
+    {
+     "w": "sală,",
+     "s": 85.07,
+     "e": 85.61,
+     "p": 0.996,
+     "unsure": false
+    },
+    {
+     "w": "aveți",
+     "s": 85.63,
+     "e": 86.69,
+     "p": 0.973,
+     "unsure": false
+    },
+    {
+     "w": "un",
+     "s": 86.69,
+     "e": 87.49,
+     "p": 0.948,
+     "unsure": false
+    },
+    {
+     "w": "gând",
+     "s": 87.49,
+     "e": 87.77,
+     "p": 0.994,
+     "unsure": false
+    },
+    {
+     "w": "acum",
+     "s": 87.77,
+     "e": 87.89,
+     "p": 0.491,
+     "unsure": true
+    },
+    {
+     "w": "care",
+     "s": 87.89,
+     "e": 88.13,
+     "p": 0.815,
+     "unsure": false
+    },
+    {
+     "w": "nu",
+     "s": 88.13,
+     "e": 88.29,
+     "p": 0.984,
+     "unsure": false
+    },
+    {
+     "w": "avea",
+     "s": 88.29,
+     "e": 88.41,
+     "p": 0.735,
+     "unsure": false
+    },
+    {
+     "w": "domnii",
+     "s": 88.41,
+     "e": 88.61,
+     "p": 0.484,
+     "unsure": true
+    },
+    {
+     "w": "de",
+     "s": 88.61,
+     "e": 88.75,
+     "p": 0.833,
+     "unsure": false
+    },
+    {
+     "w": "voastră,",
+     "s": 88.75,
+     "e": 89.07,
+     "p": 0.87,
+     "unsure": false
+    },
+    {
+     "w": "care",
+     "s": 89.07,
+     "e": 89.21,
+     "p": 0.957,
+     "unsure": false
+    },
+    {
+     "w": "nu",
+     "s": 89.21,
+     "e": 89.37,
+     "p": 0.849,
+     "unsure": false
+    },
+    {
+     "w": "are",
+     "s": 89.37,
+     "e": 89.45,
+     "p": 0.558,
+     "unsure": true
+    },
+    {
+     "w": "domnii",
+     "s": 89.45,
+     "e": 89.61,
+     "p": 0.939,
+     "unsure": false
+    },
+    {
+     "w": "de",
+     "s": 89.61,
+     "e": 89.69,
+     "p": 0.95,
+     "unsure": false
+    },
+    {
+     "w": "voastră,",
+     "s": 89.69,
+     "e": 89.87,
+     "p": 0.79,
+     "unsure": false
+    },
+    {
+     "w": "ci",
+     "s": 89.89,
+     "e": 90.07,
+     "p": 0.571,
+     "unsure": true
+    },
+    {
+     "w": "nu",
+     "s": 90.07,
+     "e": 90.17,
+     "p": 0.269,
+     "unsure": true
+    },
+    {
+     "w": "avea",
+     "s": 90.17,
+     "e": 90.49,
+     "p": 0.64,
+     "unsure": false
+    },
+    {
+     "w": "domnii",
+     "s": 90.49,
+     "e": 90.51,
+     "p": 0.935,
+     "unsure": false
+    },
+    {
+     "w": "de",
+     "s": 90.51,
+     "e": 90.69,
+     "p": 0.684,
+     "unsure": false
+    },
+    {
+     "w": "voastră.",
+     "s": 90.69,
+     "e": 90.69,
+     "p": 0.929,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 91.47,
+   "e": 94.99,
+   "text": "Sunteți iată, statilii sunt în noi aici, dar mai aveți ceva ce nu avea domnii de voastră.",
+   "avg_logprob": -0.213,
+   "no_speech_prob": 0.61,
+   "words": [
+    {
+     "w": "Sunteți",
+     "s": 91.47,
+     "e": 91.83,
+     "p": 0.987,
+     "unsure": false
+    },
+    {
+     "w": "iată,",
+     "s": 91.83,
+     "e": 92.13,
+     "p": 0.497,
+     "unsure": true
+    },
+    {
+     "w": "statilii",
+     "s": 92.19,
+     "e": 92.47,
+     "p": 0.438,
+     "unsure": true
+    },
+    {
+     "w": "sunt",
+     "s": 92.47,
+     "e": 92.57,
+     "p": 0.662,
+     "unsure": false
+    },
+    {
+     "w": "în",
+     "s": 92.57,
+     "e": 92.75,
+     "p": 0.323,
+     "unsure": true
+    },
+    {
+     "w": "noi",
+     "s": 92.75,
+     "e": 92.93,
+     "p": 0.5,
+     "unsure": true
+    },
+    {
+     "w": "aici,",
+     "s": 92.93,
+     "e": 93.17,
+     "p": 0.899,
+     "unsure": false
+    },
+    {
+     "w": "dar",
+     "s": 93.17,
+     "e": 93.33,
+     "p": 0.993,
+     "unsure": false
+    },
+    {
+     "w": "mai",
+     "s": 93.33,
+     "e": 93.47,
+     "p": 0.829,
+     "unsure": false
+    },
+    {
+     "w": "aveți",
+     "s": 93.47,
+     "e": 93.67,
+     "p": 0.991,
+     "unsure": false
+    },
+    {
+     "w": "ceva",
+     "s": 93.67,
+     "e": 93.83,
+     "p": 0.978,
+     "unsure": false
+    },
+    {
+     "w": "ce",
+     "s": 93.83,
+     "e": 93.99,
+     "p": 0.638,
+     "unsure": false
+    },
+    {
+     "w": "nu",
+     "s": 93.99,
+     "e": 94.11,
+     "p": 0.992,
+     "unsure": false
+    },
+    {
+     "w": "avea",
+     "s": 94.11,
+     "e": 94.25,
+     "p": 0.979,
+     "unsure": false
+    },
+    {
+     "w": "domnii",
+     "s": 94.25,
+     "e": 94.43,
+     "p": 0.975,
+     "unsure": false
+    },
+    {
+     "w": "de",
+     "s": 94.43,
+     "e": 94.59,
+     "p": 0.986,
+     "unsure": false
+    },
+    {
+     "w": "voastră.",
+     "s": 94.59,
+     "e": 94.99,
+     "p": 0.997,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 95.89,
+   "e": 101.93,
+   "text": "La fel, trebuie să acceptăm și tehnologia în viața noastră și da, trebuie să avem un balans foarte bine, cum a spus și Ale,",
+   "avg_logprob": -0.213,
+   "no_speech_prob": 0.61,
+   "words": [
+    {
+     "w": "La",
+     "s": 95.89,
+     "e": 96.25,
+     "p": 0.986,
+     "unsure": false
+    },
+    {
+     "w": "fel,",
+     "s": 96.25,
+     "e": 96.55,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "trebuie",
+     "s": 96.63,
+     "e": 96.81,
+     "p": 0.996,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 96.81,
+     "e": 96.83,
+     "p": 0.994,
+     "unsure": false
+    },
+    {
+     "w": "acceptăm",
+     "s": 96.83,
+     "e": 97.25,
+     "p": 0.984,
+     "unsure": false
+    },
+    {
+     "w": "și",
+     "s": 97.25,
+     "e": 97.31,
+     "p": 0.969,
+     "unsure": false
+    },
+    {
+     "w": "tehnologia",
+     "s": 97.31,
+     "e": 97.69,
+     "p": 0.988,
+     "unsure": false
+    },
+    {
+     "w": "în",
+     "s": 97.69,
+     "e": 97.89,
+     "p": 0.958,
+     "unsure": false
+    },
+    {
+     "w": "viața",
+     "s": 97.89,
+     "e": 98.11,
+     "p": 0.994,
+     "unsure": false
+    },
+    {
+     "w": "noastră",
+     "s": 98.11,
+     "e": 98.57,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "și",
+     "s": 98.57,
+     "e": 98.77,
+     "p": 0.87,
+     "unsure": false
+    },
+    {
+     "w": "da,",
+     "s": 98.77,
+     "e": 98.91,
+     "p": 0.379,
+     "unsure": true
+    },
+    {
+     "w": "trebuie",
+     "s": 99.01,
+     "e": 99.21,
+     "p": 0.99,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 99.21,
+     "e": 99.23,
+     "p": 0.995,
+     "unsure": false
+    },
+    {
+     "w": "avem",
+     "s": 99.23,
+     "e": 99.39,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "un",
+     "s": 99.39,
+     "e": 99.53,
+     "p": 0.993,
+     "unsure": false
+    },
+    {
+     "w": "balans",
+     "s": 99.53,
+     "e": 100.73,
+     "p": 0.973,
+     "unsure": false
+    },
+    {
+     "w": "foarte",
+     "s": 100.73,
+     "e": 100.91,
+     "p": 0.991,
+     "unsure": false
+    },
+    {
+     "w": "bine,",
+     "s": 100.91,
+     "e": 101.25,
+     "p": 0.997,
+     "unsure": false
+    },
+    {
+     "w": "cum",
+     "s": 101.25,
+     "e": 101.37,
+     "p": 0.988,
+     "unsure": false
+    },
+    {
+     "w": "a",
+     "s": 101.37,
+     "e": 101.45,
+     "p": 0.851,
+     "unsure": false
+    },
+    {
+     "w": "spus",
+     "s": 101.45,
+     "e": 101.65,
+     "p": 0.915,
+     "unsure": false
+    },
+    {
+     "w": "și",
+     "s": 101.65,
+     "e": 101.75,
+     "p": 0.988,
+     "unsure": false
+    },
+    {
+     "w": "Ale,",
+     "s": 101.75,
+     "e": 101.93,
+     "p": 0.599,
+     "unsure": true
+    }
+   ]
+  },
+  {
+   "s": 102.05,
+   "e": 107.15,
+   "text": "trebuie să avem grijă la valorile pe care le avem, așa cum avem grijă la ceea ce mâncăm sau la cum arătăm,",
+   "avg_logprob": -0.213,
+   "no_speech_prob": 0.61,
+   "words": [
+    {
+     "w": "trebuie",
+     "s": 102.05,
+     "e": 102.23,
+     "p": 0.968,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 102.23,
+     "e": 102.35,
+     "p": 0.994,
+     "unsure": false
+    },
+    {
+     "w": "avem",
+     "s": 102.35,
+     "e": 102.49,
+     "p": 0.919,
+     "unsure": false
+    },
+    {
+     "w": "grijă",
+     "s": 102.49,
+     "e": 102.75,
+     "p": 0.943,
+     "unsure": false
+    },
+    {
+     "w": "la",
+     "s": 102.75,
+     "e": 103.19,
+     "p": 0.817,
+     "unsure": false
+    },
+    {
+     "w": "valorile",
+     "s": 103.19,
+     "e": 103.79,
+     "p": 0.78,
+     "unsure": false
+    },
+    {
+     "w": "pe",
+     "s": 103.79,
+     "e": 103.91,
+     "p": 0.992,
+     "unsure": false
+    },
+    {
+     "w": "care",
+     "s": 103.91,
+     "e": 104.05,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "le",
+     "s": 104.05,
+     "e": 104.17,
+     "p": 0.992,
+     "unsure": false
+    },
+    {
+     "w": "avem,",
+     "s": 104.17,
+     "e": 104.45,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "așa",
+     "s": 104.45,
+     "e": 104.65,
+     "p": 0.994,
+     "unsure": false
+    },
+    {
+     "w": "cum",
+     "s": 104.65,
+     "e": 104.79,
+     "p": 0.992,
+     "unsure": false
+    },
+    {
+     "w": "avem",
+     "s": 104.79,
+     "e": 105.03,
+     "p": 0.994,
+     "unsure": false
+    },
+    {
+     "w": "grijă",
+     "s": 105.03,
+     "e": 105.25,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "la",
+     "s": 105.25,
+     "e": 105.41,
+     "p": 0.984,
+     "unsure": false
+    },
+    {
+     "w": "ceea",
+     "s": 105.41,
+     "e": 105.61,
+     "p": 0.997,
+     "unsure": false
+    },
+    {
+     "w": "ce",
+     "s": 105.61,
+     "e": 105.77,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "mâncăm",
+     "s": 105.77,
+     "e": 106.17,
+     "p": 0.79,
+     "unsure": false
+    },
+    {
+     "w": "sau",
+     "s": 106.17,
+     "e": 106.37,
+     "p": 0.67,
+     "unsure": false
+    },
+    {
+     "w": "la",
+     "s": 106.37,
+     "e": 106.47,
+     "p": 0.959,
+     "unsure": false
+    },
+    {
+     "w": "cum",
+     "s": 106.47,
+     "e": 106.61,
+     "p": 0.984,
+     "unsure": false
+    },
+    {
+     "w": "arătăm,",
+     "s": 106.61,
+     "e": 107.15,
+     "p": 0.965,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 107.15,
+   "e": 111.37,
+   "text": "Ar trebui să avem grijă și cum folosim tehnologia și în ce moduri o folosim.",
+   "avg_logprob": -0.137,
+   "no_speech_prob": 0.316,
+   "words": [
+    {
+     "w": "Ar",
+     "s": 107.15,
+     "e": 107.63,
+     "p": 0.265,
+     "unsure": true
+    },
+    {
+     "w": "trebui",
+     "s": 107.63,
+     "e": 107.81,
+     "p": 0.993,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 107.81,
+     "e": 107.91,
+     "p": 0.697,
+     "unsure": false
+    },
+    {
+     "w": "avem",
+     "s": 107.91,
+     "e": 108.07,
+     "p": 0.992,
+     "unsure": false
+    },
+    {
+     "w": "grijă",
+     "s": 108.07,
+     "e": 108.23,
+     "p": 0.995,
+     "unsure": false
+    },
+    {
+     "w": "și",
+     "s": 108.23,
+     "e": 108.37,
+     "p": 0.791,
+     "unsure": false
+    },
+    {
+     "w": "cum",
+     "s": 108.37,
+     "e": 108.53,
+     "p": 0.803,
+     "unsure": false
+    },
+    {
+     "w": "folosim",
+     "s": 108.53,
+     "e": 108.85,
+     "p": 0.997,
+     "unsure": false
+    },
+    {
+     "w": "tehnologia",
+     "s": 108.85,
+     "e": 109.31,
+     "p": 0.975,
+     "unsure": false
+    },
+    {
+     "w": "și",
+     "s": 109.31,
+     "e": 109.51,
+     "p": 0.952,
+     "unsure": false
+    },
+    {
+     "w": "în",
+     "s": 109.51,
+     "e": 109.65,
+     "p": 0.917,
+     "unsure": false
+    },
+    {
+     "w": "ce",
+     "s": 109.65,
+     "e": 109.77,
+     "p": 0.997,
+     "unsure": false
+    },
+    {
+     "w": "moduri",
+     "s": 109.77,
+     "e": 110.79,
+     "p": 0.979,
+     "unsure": false
+    },
+    {
+     "w": "o",
+     "s": 110.79,
+     "e": 110.87,
+     "p": 0.992,
+     "unsure": false
+    },
+    {
+     "w": "folosim.",
+     "s": 110.87,
+     "e": 111.37,
+     "p": 0.999,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 111.93,
+   "e": 117.33,
+   "text": "Și legat de a doua întrebare, sunt de acord că ar trebui să existe o structură de leadership, dar nu neapărat o persoană.",
+   "avg_logprob": -0.137,
+   "no_speech_prob": 0.316,
+   "words": [
+    {
+     "w": "Și",
+     "s": 111.93,
+     "e": 112.29,
+     "p": 0.874,
+     "unsure": false
+    },
+    {
+     "w": "legat",
+     "s": 112.29,
+     "e": 112.65,
+     "p": 0.835,
+     "unsure": false
+    },
+    {
+     "w": "de",
+     "s": 112.65,
+     "e": 112.71,
+     "p": 0.97,
+     "unsure": false
+    },
+    {
+     "w": "a",
+     "s": 112.71,
+     "e": 112.79,
+     "p": 0.963,
+     "unsure": false
+    },
+    {
+     "w": "doua",
+     "s": 112.79,
+     "e": 112.91,
+     "p": 0.997,
+     "unsure": false
+    },
+    {
+     "w": "întrebare,",
+     "s": 112.91,
+     "e": 113.37,
+     "p": 0.993,
+     "unsure": false
+    },
+    {
+     "w": "sunt",
+     "s": 113.43,
+     "e": 113.89,
+     "p": 0.969,
+     "unsure": false
+    },
+    {
+     "w": "de",
+     "s": 113.89,
+     "e": 114.03,
+     "p": 0.997,
+     "unsure": false
+    },
+    {
+     "w": "acord",
+     "s": 114.03,
+     "e": 114.21,
+     "p": 0.997,
+     "unsure": false
+    },
+    {
+     "w": "că",
+     "s": 114.21,
+     "e": 114.31,
+     "p": 0.991,
+     "unsure": false
+    },
+    {
+     "w": "ar",
+     "s": 114.31,
+     "e": 114.41,
+     "p": 0.993,
+     "unsure": false
+    },
+    {
+     "w": "trebui",
+     "s": 114.41,
+     "e": 114.55,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 114.55,
+     "e": 114.69,
+     "p": 0.997,
+     "unsure": false
+    },
+    {
+     "w": "existe",
+     "s": 114.69,
+     "e": 114.91,
+     "p": 0.664,
+     "unsure": false
+    },
+    {
+     "w": "o",
+     "s": 114.91,
+     "e": 115.25,
+     "p": 0.991,
+     "unsure": false
+    },
+    {
+     "w": "structură",
+     "s": 115.25,
+     "e": 115.57,
+     "p": 0.994,
+     "unsure": false
+    },
+    {
+     "w": "de",
+     "s": 115.57,
+     "e": 115.67,
+     "p": 0.99,
+     "unsure": false
+    },
+    {
+     "w": "leadership,",
+     "s": 115.67,
+     "e": 115.93,
+     "p": 0.95,
+     "unsure": false
+    },
+    {
+     "w": "dar",
+     "s": 116.09,
+     "e": 116.27,
+     "p": 0.989,
+     "unsure": false
+    },
+    {
+     "w": "nu",
+     "s": 116.27,
+     "e": 116.37,
+     "p": 0.993,
+     "unsure": false
+    },
+    {
+     "w": "neapărat",
+     "s": 116.37,
+     "e": 116.71,
+     "p": 0.99,
+     "unsure": false
+    },
+    {
+     "w": "o",
+     "s": 116.71,
+     "e": 116.81,
+     "p": 0.433,
+     "unsure": true
+    },
+    {
+     "w": "persoană.",
+     "s": 116.81,
+     "e": 117.33,
+     "p": 0.999,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 117.69,
+   "e": 121.41,
+   "text": "Trebuie să ai în minte, în primul rând, ceea ce îți dorești să devină comunitatea ta.",
+   "avg_logprob": -0.137,
+   "no_speech_prob": 0.316,
+   "words": [
+    {
+     "w": "Trebuie",
+     "s": 117.69,
+     "e": 118.05,
+     "p": 0.979,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 118.05,
+     "e": 118.13,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "ai",
+     "s": 118.13,
+     "e": 118.23,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "în",
+     "s": 118.23,
+     "e": 118.37,
+     "p": 0.997,
+     "unsure": false
+    },
+    {
+     "w": "minte,",
+     "s": 118.37,
+     "e": 118.67,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "în",
+     "s": 118.71,
+     "e": 118.83,
+     "p": 0.989,
+     "unsure": false
+    },
+    {
+     "w": "primul",
+     "s": 118.83,
+     "e": 119.09,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "rând,",
+     "s": 119.09,
+     "e": 119.29,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "ceea",
+     "s": 119.33,
+     "e": 119.59,
+     "p": 0.997,
+     "unsure": false
+    },
+    {
+     "w": "ce",
+     "s": 119.59,
+     "e": 119.71,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "îți",
+     "s": 119.71,
+     "e": 119.89,
+     "p": 0.953,
+     "unsure": false
+    },
+    {
+     "w": "dorești",
+     "s": 119.89,
+     "e": 120.23,
+     "p": 0.981,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 120.23,
+     "e": 120.41,
+     "p": 0.992,
+     "unsure": false
+    },
+    {
+     "w": "devină",
+     "s": 120.41,
+     "e": 120.75,
+     "p": 0.97,
+     "unsure": false
+    },
+    {
+     "w": "comunitatea",
+     "s": 120.75,
+     "e": 121.25,
+     "p": 0.962,
+     "unsure": false
+    },
+    {
+     "w": "ta.",
+     "s": 121.25,
+     "e": 121.41,
+     "p": 0.995,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 121.53,
+   "e": 127.61,
+   "text": "Dacă tu îți dorești ca comunitatea ta toată să existe și să vă vedeți voi din când în când la un suc, afară, la o următoare,",
+   "avg_logprob": -0.137,
+   "no_speech_prob": 0.316,
+   "words": [
+    {
+     "w": "Dacă",
+     "s": 121.53,
+     "e": 121.89,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "tu",
+     "s": 121.89,
+     "e": 122.03,
+     "p": 0.967,
+     "unsure": false
+    },
+    {
+     "w": "îți",
+     "s": 122.03,
+     "e": 122.19,
+     "p": 0.96,
+     "unsure": false
+    },
+    {
+     "w": "dorești",
+     "s": 122.19,
+     "e": 122.43,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "ca",
+     "s": 122.43,
+     "e": 122.57,
+     "p": 0.947,
+     "unsure": false
+    },
+    {
+     "w": "comunitatea",
+     "s": 122.57,
+     "e": 123.47,
+     "p": 0.996,
+     "unsure": false
+    },
+    {
+     "w": "ta",
+     "s": 123.47,
+     "e": 123.61,
+     "p": 0.987,
+     "unsure": false
+    },
+    {
+     "w": "toată",
+     "s": 123.61,
+     "e": 123.83,
+     "p": 0.797,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 123.83,
+     "e": 123.87,
+     "p": 0.355,
+     "unsure": true
+    },
+    {
+     "w": "existe",
+     "s": 123.87,
+     "e": 124.17,
+     "p": 0.887,
+     "unsure": false
+    },
+    {
+     "w": "și",
+     "s": 124.17,
+     "e": 124.49,
+     "p": 0.97,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 124.49,
+     "e": 124.57,
+     "p": 0.876,
+     "unsure": false
+    },
+    {
+     "w": "vă",
+     "s": 124.57,
+     "e": 124.71,
+     "p": 0.84,
+     "unsure": false
+    },
+    {
+     "w": "vedeți",
+     "s": 124.71,
+     "e": 124.95,
+     "p": 0.694,
+     "unsure": false
+    },
+    {
+     "w": "voi",
+     "s": 124.95,
+     "e": 125.09,
+     "p": 0.673,
+     "unsure": false
+    },
+    {
+     "w": "din",
+     "s": 125.09,
+     "e": 125.25,
+     "p": 0.926,
+     "unsure": false
+    },
+    {
+     "w": "când",
+     "s": 125.25,
+     "e": 125.45,
+     "p": 0.98,
+     "unsure": false
+    },
+    {
+     "w": "în",
+     "s": 125.45,
+     "e": 125.49,
+     "p": 0.965,
+     "unsure": false
+    },
+    {
+     "w": "când",
+     "s": 125.49,
+     "e": 125.71,
+     "p": 0.972,
+     "unsure": false
+    },
+    {
+     "w": "la",
+     "s": 125.71,
+     "e": 125.87,
+     "p": 0.813,
+     "unsure": false
+    },
+    {
+     "w": "un",
+     "s": 125.87,
+     "e": 126.27,
+     "p": 0.94,
+     "unsure": false
+    },
+    {
+     "w": "suc,",
+     "s": 126.27,
+     "e": 126.45,
+     "p": 0.711,
+     "unsure": false
+    },
+    {
+     "w": "afară,",
+     "s": 126.55,
+     "e": 126.95,
+     "p": 0.687,
+     "unsure": false
+    },
+    {
+     "w": "la",
+     "s": 126.95,
+     "e": 127.09,
+     "p": 0.845,
+     "unsure": false
+    },
+    {
+     "w": "o",
+     "s": 127.09,
+     "e": 127.27,
+     "p": 0.929,
+     "unsure": false
+    },
+    {
+     "w": "următoare,",
+     "s": 127.27,
+     "e": 127.61,
+     "p": 0.546,
+     "unsure": true
+    }
+   ]
+  },
+  {
+   "s": 127.69,
+   "e": 129.29,
+   "text": "este ok să nu ai o structură.",
+   "avg_logprob": -0.137,
+   "no_speech_prob": 0.316,
+   "words": [
+    {
+     "w": "este",
+     "s": 127.69,
+     "e": 128.23,
+     "p": 0.98,
+     "unsure": false
+    },
+    {
+     "w": "ok",
+     "s": 128.23,
+     "e": 128.45,
+     "p": 0.977,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 128.45,
+     "e": 128.61,
+     "p": 0.995,
+     "unsure": false
+    },
+    {
+     "w": "nu",
+     "s": 128.61,
+     "e": 128.73,
+     "p": 0.824,
+     "unsure": false
+    },
+    {
+     "w": "ai",
+     "s": 128.73,
+     "e": 128.79,
+     "p": 0.841,
+     "unsure": false
+    },
+    {
+     "w": "o",
+     "s": 128.79,
+     "e": 128.85,
+     "p": 0.209,
+     "unsure": true
+    },
+    {
+     "w": "structură.",
+     "s": 128.85,
+     "e": 129.29,
+     "p": 0.996,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 129.37,
+   "e": 135.41,
+   "text": "Dar dacă voi vreți să ieșiți din zona aia de confort și să schimbați ceva real, trebuie să fie și o structură.",
+   "avg_logprob": -0.137,
+   "no_speech_prob": 0.316,
+   "words": [
+    {
+     "w": "Dar",
+     "s": 129.37,
+     "e": 129.57,
+     "p": 0.985,
+     "unsure": false
+    },
+    {
+     "w": "dacă",
+     "s": 129.57,
+     "e": 129.81,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "voi",
+     "s": 129.81,
+     "e": 130.03,
+     "p": 0.995,
+     "unsure": false
+    },
+    {
+     "w": "vreți",
+     "s": 130.03,
+     "e": 130.45,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 130.45,
+     "e": 130.61,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "ieșiți",
+     "s": 130.61,
+     "e": 130.87,
+     "p": 0.96,
+     "unsure": false
+    },
+    {
+     "w": "din",
+     "s": 130.87,
+     "e": 130.97,
+     "p": 0.994,
+     "unsure": false
+    },
+    {
+     "w": "zona",
+     "s": 130.97,
+     "e": 131.19,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "aia",
+     "s": 131.19,
+     "e": 131.37,
+     "p": 0.99,
+     "unsure": false
+    },
+    {
+     "w": "de",
+     "s": 131.37,
+     "e": 131.47,
+     "p": 0.996,
+     "unsure": false
+    },
+    {
+     "w": "confort",
+     "s": 131.47,
+     "e": 131.71,
+     "p": 0.955,
+     "unsure": false
+    },
+    {
+     "w": "și",
+     "s": 131.71,
+     "e": 132.13,
+     "p": 0.993,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 132.13,
+     "e": 132.23,
+     "p": 0.996,
+     "unsure": false
+    },
+    {
+     "w": "schimbați",
+     "s": 132.23,
+     "e": 132.77,
+     "p": 0.824,
+     "unsure": false
+    },
+    {
+     "w": "ceva",
+     "s": 132.77,
+     "e": 133.19,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "real,",
+     "s": 133.19,
+     "e": 133.63,
+     "p": 0.985,
+     "unsure": false
+    },
+    {
+     "w": "trebuie",
+     "s": 133.91,
+     "e": 134.53,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 134.53,
+     "e": 134.59,
+     "p": 0.997,
+     "unsure": false
+    },
+    {
+     "w": "fie",
+     "s": 134.59,
+     "e": 134.75,
+     "p": 0.959,
+     "unsure": false
+    },
+    {
+     "w": "și",
+     "s": 134.75,
+     "e": 134.81,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "o",
+     "s": 134.81,
+     "e": 134.93,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "structură.",
+     "s": 134.93,
+     "e": 135.41,
+     "p": 1.0,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 135.41,
+   "e": 150.53,
+   "text": "Și de multe ori acel lider nu este numit. De multe ori există un lider care se naște din comunitate și strâng de acei oameni la un loc și de multe ori există mai mulți lideri, există un nucleu care fac ca acea comunitate să mai supraviețuiască.",
+   "avg_logprob": -0.142,
+   "no_speech_prob": 0.182,
+   "words": [
+    {
+     "w": "Și",
+     "s": 135.41,
+     "e": 136.15,
+     "p": 0.297,
+     "unsure": true
+    },
+    {
+     "w": "de",
+     "s": 136.15,
+     "e": 136.31,
+     "p": 0.884,
+     "unsure": false
+    },
+    {
+     "w": "multe",
+     "s": 136.31,
+     "e": 136.65,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "ori",
+     "s": 136.65,
+     "e": 136.83,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "acel",
+     "s": 136.83,
+     "e": 137.11,
+     "p": 0.901,
+     "unsure": false
+    },
+    {
+     "w": "lider",
+     "s": 137.11,
+     "e": 137.51,
+     "p": 0.977,
+     "unsure": false
+    },
+    {
+     "w": "nu",
+     "s": 137.51,
+     "e": 138.07,
+     "p": 0.97,
+     "unsure": false
+    },
+    {
+     "w": "este",
+     "s": 138.07,
+     "e": 138.33,
+     "p": 0.996,
+     "unsure": false
+    },
+    {
+     "w": "numit.",
+     "s": 138.33,
+     "e": 138.73,
+     "p": 0.984,
+     "unsure": false
+    },
+    {
+     "w": "De",
+     "s": 139.39,
+     "e": 139.91,
+     "p": 0.895,
+     "unsure": false
+    },
+    {
+     "w": "multe",
+     "s": 139.91,
+     "e": 140.23,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "ori",
+     "s": 140.23,
+     "e": 140.45,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "există",
+     "s": 140.45,
+     "e": 140.95,
+     "p": 0.994,
+     "unsure": false
+    },
+    {
+     "w": "un",
+     "s": 140.95,
+     "e": 141.07,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "lider",
+     "s": 141.07,
+     "e": 141.35,
+     "p": 0.988,
+     "unsure": false
+    },
+    {
+     "w": "care",
+     "s": 141.35,
+     "e": 141.65,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "se",
+     "s": 141.65,
+     "e": 141.81,
+     "p": 0.964,
+     "unsure": false
+    },
+    {
+     "w": "naște",
+     "s": 141.81,
+     "e": 142.07,
+     "p": 0.982,
+     "unsure": false
+    },
+    {
+     "w": "din",
+     "s": 142.07,
+     "e": 142.21,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "comunitate",
+     "s": 142.21,
+     "e": 142.77,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "și",
+     "s": 142.77,
+     "e": 143.33,
+     "p": 0.958,
+     "unsure": false
+    },
+    {
+     "w": "strâng",
+     "s": 143.33,
+     "e": 143.71,
+     "p": 0.926,
+     "unsure": false
+    },
+    {
+     "w": "de",
+     "s": 143.71,
+     "e": 143.85,
+     "p": 0.817,
+     "unsure": false
+    },
+    {
+     "w": "acei",
+     "s": 143.85,
+     "e": 144.03,
+     "p": 0.993,
+     "unsure": false
+    },
+    {
+     "w": "oameni",
+     "s": 144.03,
+     "e": 144.17,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "la",
+     "s": 144.17,
+     "e": 144.37,
+     "p": 0.994,
+     "unsure": false
+    },
+    {
+     "w": "un",
+     "s": 144.37,
+     "e": 144.45,
+     "p": 0.972,
+     "unsure": false
+    },
+    {
+     "w": "loc",
+     "s": 144.45,
+     "e": 144.59,
+     "p": 0.995,
+     "unsure": false
+    },
+    {
+     "w": "și",
+     "s": 144.59,
+     "e": 144.73,
+     "p": 0.688,
+     "unsure": false
+    },
+    {
+     "w": "de",
+     "s": 144.73,
+     "e": 144.85,
+     "p": 0.985,
+     "unsure": false
+    },
+    {
+     "w": "multe",
+     "s": 144.85,
+     "e": 145.11,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "ori",
+     "s": 145.11,
+     "e": 145.21,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "există",
+     "s": 145.21,
+     "e": 145.51,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "mai",
+     "s": 145.51,
+     "e": 145.61,
+     "p": 0.944,
+     "unsure": false
+    },
+    {
+     "w": "mulți",
+     "s": 145.61,
+     "e": 145.91,
+     "p": 0.939,
+     "unsure": false
+    },
+    {
+     "w": "lideri,",
+     "s": 145.91,
+     "e": 146.13,
+     "p": 0.98,
+     "unsure": false
+    },
+    {
+     "w": "există",
+     "s": 146.21,
+     "e": 146.45,
+     "p": 0.992,
+     "unsure": false
+    },
+    {
+     "w": "un",
+     "s": 146.45,
+     "e": 146.57,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "nucleu",
+     "s": 146.57,
+     "e": 147.07,
+     "p": 0.994,
+     "unsure": false
+    },
+    {
+     "w": "care",
+     "s": 147.07,
+     "e": 147.21,
+     "p": 0.874,
+     "unsure": false
+    },
+    {
+     "w": "fac",
+     "s": 147.21,
+     "e": 147.57,
+     "p": 0.966,
+     "unsure": false
+    },
+    {
+     "w": "ca",
+     "s": 147.57,
+     "e": 147.83,
+     "p": 0.424,
+     "unsure": true
+    },
+    {
+     "w": "acea",
+     "s": 147.83,
+     "e": 148.33,
+     "p": 0.994,
+     "unsure": false
+    },
+    {
+     "w": "comunitate",
+     "s": 148.33,
+     "e": 148.73,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 148.73,
+     "e": 148.99,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "mai",
+     "s": 148.99,
+     "e": 149.53,
+     "p": 0.989,
+     "unsure": false
+    },
+    {
+     "w": "supraviețuiască.",
+     "s": 149.53,
+     "e": 150.53,
+     "p": 0.925,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 156.77,
+   "e": 159.57,
+   "text": "Deci eu zic că după summit-ul ăsta Mircea scrie o carte",
+   "avg_logprob": -0.218,
+   "no_speech_prob": 0.603,
+   "words": [
+    {
+     "w": "Deci",
+     "s": 156.77,
+     "e": 157.17,
+     "p": 0.516,
+     "unsure": true
+    },
+    {
+     "w": "eu",
+     "s": 157.17,
+     "e": 157.31,
+     "p": 0.689,
+     "unsure": false
+    },
+    {
+     "w": "zic",
+     "s": 157.31,
+     "e": 157.57,
+     "p": 0.98,
+     "unsure": false
+    },
+    {
+     "w": "că",
+     "s": 157.57,
+     "e": 157.69,
+     "p": 0.848,
+     "unsure": false
+    },
+    {
+     "w": "după",
+     "s": 157.69,
+     "e": 157.97,
+     "p": 0.928,
+     "unsure": false
+    },
+    {
+     "w": "summit",
+     "s": 157.97,
+     "e": 158.31,
+     "p": 0.927,
+     "unsure": false
+    },
+    {
+     "w": "-ul",
+     "s": 158.31,
+     "e": 158.47,
+     "p": 0.849,
+     "unsure": false
+    },
+    {
+     "w": "ăsta",
+     "s": 158.47,
+     "e": 158.63,
+     "p": 0.99,
+     "unsure": false
+    },
+    {
+     "w": "Mircea",
+     "s": 158.63,
+     "e": 158.95,
+     "p": 0.814,
+     "unsure": false
+    },
+    {
+     "w": "scrie",
+     "s": 158.95,
+     "e": 159.27,
+     "p": 0.776,
+     "unsure": false
+    },
+    {
+     "w": "o",
+     "s": 159.27,
+     "e": 159.35,
+     "p": 0.99,
+     "unsure": false
+    },
+    {
+     "w": "carte",
+     "s": 159.35,
+     "e": 159.57,
+     "p": 0.988,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 160.59,
+   "e": 161.57,
+   "text": "Cel puțin una",
+   "avg_logprob": -0.218,
+   "no_speech_prob": 0.603,
+   "words": [
+    {
+     "w": "Cel",
+     "s": 160.59,
+     "e": 160.99,
+     "p": 0.188,
+     "unsure": true
+    },
+    {
+     "w": "puțin",
+     "s": 160.99,
+     "e": 161.39,
+     "p": 0.971,
+     "unsure": false
+    },
+    {
+     "w": "una",
+     "s": 161.39,
+     "e": 161.57,
+     "p": 0.891,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 165.67,
+   "e": 167.57,
+   "text": "Voi chiar vreți să terminăm cu 15 minute mai devreme?",
+   "avg_logprob": -0.218,
+   "no_speech_prob": 0.603,
+   "words": [
+    {
+     "w": "Voi",
+     "s": 165.67,
+     "e": 166.07,
+     "p": 0.861,
+     "unsure": false
+    },
+    {
+     "w": "chiar",
+     "s": 166.07,
+     "e": 166.19,
+     "p": 0.953,
+     "unsure": false
+    },
+    {
+     "w": "vreți",
+     "s": 166.19,
+     "e": 166.37,
+     "p": 0.929,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 166.37,
+     "e": 166.45,
+     "p": 0.997,
+     "unsure": false
+    },
+    {
+     "w": "terminăm",
+     "s": 166.45,
+     "e": 166.71,
+     "p": 0.968,
+     "unsure": false
+    },
+    {
+     "w": "cu",
+     "s": 166.71,
+     "e": 166.79,
+     "p": 0.993,
+     "unsure": false
+    },
+    {
+     "w": "15",
+     "s": 166.79,
+     "e": 166.97,
+     "p": 0.706,
+     "unsure": false
+    },
+    {
+     "w": "minute",
+     "s": 166.97,
+     "e": 167.17,
+     "p": 0.937,
+     "unsure": false
+    },
+    {
+     "w": "mai",
+     "s": 167.17,
+     "e": 167.33,
+     "p": 0.973,
+     "unsure": false
+    },
+    {
+     "w": "devreme?",
+     "s": 167.33,
+     "e": 167.57,
+     "p": 0.999,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 167.77,
+   "e": 170.97,
+   "text": "Cu 15 minute mai devreme vreți să terminăm?",
+   "avg_logprob": -0.218,
+   "no_speech_prob": 0.603,
+   "words": [
+    {
+     "w": "Cu",
+     "s": 167.77,
+     "e": 168.07,
+     "p": 0.713,
+     "unsure": false
+    },
+    {
+     "w": "15",
+     "s": 168.07,
+     "e": 169.71,
+     "p": 0.991,
+     "unsure": false
+    },
+    {
+     "w": "minute",
+     "s": 169.71,
+     "e": 169.95,
+     "p": 0.987,
+     "unsure": false
+    },
+    {
+     "w": "mai",
+     "s": 169.95,
+     "e": 170.21,
+     "p": 0.976,
+     "unsure": false
+    },
+    {
+     "w": "devreme",
+     "s": 170.21,
+     "e": 170.37,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "vreți",
+     "s": 170.37,
+     "e": 170.51,
+     "p": 0.771,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 170.51,
+     "e": 170.59,
+     "p": 0.991,
+     "unsure": false
+    },
+    {
+     "w": "terminăm?",
+     "s": 170.59,
+     "e": 170.97,
+     "p": 0.989,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 171.07,
+   "e": 171.25,
+   "text": "Da",
+   "avg_logprob": -0.218,
+   "no_speech_prob": 0.603,
+   "words": [
+    {
+     "w": "Da",
+     "s": 171.07,
+     "e": 171.25,
+     "p": 0.442,
+     "unsure": true
+    }
+   ]
+  },
+  {
+   "s": 171.25,
+   "e": 174.29,
+   "text": "Hai să facem, înainte să lăsăm la întrebare un recensământ",
+   "avg_logprob": -0.218,
+   "no_speech_prob": 0.603,
+   "words": [
+    {
+     "w": "Hai",
+     "s": 171.25,
+     "e": 171.73,
+     "p": 0.707,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 171.73,
+     "e": 171.83,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "facem,",
+     "s": 171.83,
+     "e": 172.15,
+     "p": 0.959,
+     "unsure": false
+    },
+    {
+     "w": "înainte",
+     "s": 172.27,
+     "e": 172.71,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 172.71,
+     "e": 172.79,
+     "p": 0.972,
+     "unsure": false
+    },
+    {
+     "w": "lăsăm",
+     "s": 172.79,
+     "e": 172.95,
+     "p": 0.918,
+     "unsure": false
+    },
+    {
+     "w": "la",
+     "s": 172.95,
+     "e": 173.07,
+     "p": 0.978,
+     "unsure": false
+    },
+    {
+     "w": "întrebare",
+     "s": 173.07,
+     "e": 173.33,
+     "p": 0.989,
+     "unsure": false
+    },
+    {
+     "w": "un",
+     "s": 173.33,
+     "e": 173.45,
+     "p": 0.487,
+     "unsure": true
+    },
+    {
+     "w": "recensământ",
+     "s": 173.45,
+     "e": 174.29,
+     "p": 0.988,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 174.29,
+   "e": 176.03,
+   "text": "Dacă e majoritatea să terminăm, terminăm",
+   "avg_logprob": -0.218,
+   "no_speech_prob": 0.603,
+   "words": [
+    {
+     "w": "Dacă",
+     "s": 174.29,
+     "e": 174.47,
+     "p": 0.813,
+     "unsure": false
+    },
+    {
+     "w": "e",
+     "s": 174.47,
+     "e": 174.57,
+     "p": 0.932,
+     "unsure": false
+    },
+    {
+     "w": "majoritatea",
+     "s": 174.57,
+     "e": 175.13,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 175.13,
+     "e": 175.17,
+     "p": 0.867,
+     "unsure": false
+    },
+    {
+     "w": "terminăm,",
+     "s": 175.17,
+     "e": 175.65,
+     "p": 0.921,
+     "unsure": false
+    },
+    {
+     "w": "terminăm",
+     "s": 175.65,
+     "e": 176.03,
+     "p": 0.999,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 176.03,
+   "e": 176.85,
+   "text": "Cine vrea să terminăm?",
+   "avg_logprob": -0.218,
+   "no_speech_prob": 0.603,
+   "words": [
+    {
+     "w": "Cine",
+     "s": 176.03,
+     "e": 176.25,
+     "p": 0.992,
+     "unsure": false
+    },
+    {
+     "w": "vrea",
+     "s": 176.25,
+     "e": 176.49,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 176.49,
+     "e": 176.59,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "terminăm?",
+     "s": 176.59,
+     "e": 176.85,
+     "p": 0.841,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 178.74,
+   "e": 180.04,
+   "text": "Cine vrea să terminăm mai repede?",
+   "avg_logprob": -0.218,
+   "no_speech_prob": 0.603,
+   "words": [
+    {
+     "w": "Cine",
+     "s": 178.74,
+     "e": 179.14,
+     "p": 0.995,
+     "unsure": false
+    },
+    {
+     "w": "vrea",
+     "s": 179.14,
+     "e": 179.32,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 179.32,
+     "e": 179.4,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "terminăm",
+     "s": 179.4,
+     "e": 179.64,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "mai",
+     "s": 179.64,
+     "e": 179.72,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "repede?",
+     "s": 179.72,
+     "e": 180.04,
+     "p": 1.0,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 183.78,
+   "e": 184.96,
+   "text": "Nu e o majoritate",
+   "avg_logprob": -0.167,
+   "no_speech_prob": 0.542,
+   "words": [
+    {
+     "w": "Nu",
+     "s": 183.78,
+     "e": 184.22,
+     "p": 0.559,
+     "unsure": true
+    },
+    {
+     "w": "e",
+     "s": 184.22,
+     "e": 184.48,
+     "p": 0.338,
+     "unsure": true
+    },
+    {
+     "w": "o",
+     "s": 184.48,
+     "e": 184.48,
+     "p": 0.774,
+     "unsure": false
+    },
+    {
+     "w": "majoritate",
+     "s": 184.48,
+     "e": 184.96,
+     "p": 1.0,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 186.12,
+   "e": 187.46,
+   "text": "Tocmai au trecut 30 de secunde",
+   "avg_logprob": -0.167,
+   "no_speech_prob": 0.542,
+   "words": [
+    {
+     "w": "Tocmai",
+     "s": 186.12,
+     "e": 186.56,
+     "p": 0.759,
+     "unsure": false
+    },
+    {
+     "w": "au",
+     "s": 186.56,
+     "e": 186.64,
+     "p": 0.995,
+     "unsure": false
+    },
+    {
+     "w": "trecut",
+     "s": 186.64,
+     "e": 186.84,
+     "p": 0.987,
+     "unsure": false
+    },
+    {
+     "w": "30",
+     "s": 186.84,
+     "e": 187.06,
+     "p": 0.965,
+     "unsure": false
+    },
+    {
+     "w": "de",
+     "s": 187.06,
+     "e": 187.16,
+     "p": 0.661,
+     "unsure": false
+    },
+    {
+     "w": "secunde",
+     "s": 187.16,
+     "e": 187.46,
+     "p": 0.993,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 187.46,
+   "e": 191.24,
+   "text": "Am zis și după aceea răspund la întrebare",
+   "avg_logprob": -0.167,
+   "no_speech_prob": 0.542,
+   "words": [
+    {
+     "w": "Am",
+     "s": 187.46,
+     "e": 187.96,
+     "p": 0.163,
+     "unsure": true
+    },
+    {
+     "w": "zis",
+     "s": 187.96,
+     "e": 189.96,
+     "p": 0.98,
+     "unsure": false
+    },
+    {
+     "w": "și",
+     "s": 189.96,
+     "e": 190.06,
+     "p": 0.929,
+     "unsure": false
+    },
+    {
+     "w": "după",
+     "s": 190.06,
+     "e": 190.28,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "aceea",
+     "s": 190.28,
+     "e": 190.56,
+     "p": 0.996,
+     "unsure": false
+    },
+    {
+     "w": "răspund",
+     "s": 190.56,
+     "e": 190.82,
+     "p": 0.841,
+     "unsure": false
+    },
+    {
+     "w": "la",
+     "s": 190.82,
+     "e": 190.9,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "întrebare",
+     "s": 190.9,
+     "e": 191.24,
+     "p": 0.89,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 191.24,
+   "e": 191.72,
+   "text": "Așa am zis",
+   "avg_logprob": -0.167,
+   "no_speech_prob": 0.542,
+   "words": [
+    {
+     "w": "Așa",
+     "s": 191.24,
+     "e": 191.5,
+     "p": 0.801,
+     "unsure": false
+    },
+    {
+     "w": "am",
+     "s": 191.5,
+     "e": 191.5,
+     "p": 0.599,
+     "unsure": true
+    },
+    {
+     "w": "zis",
+     "s": 191.5,
+     "e": 191.72,
+     "p": 0.998,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 193.2,
+   "e": 195.46,
+   "text": "Bun, o să termin mai repede ca să nu fiu eu",
+   "avg_logprob": -0.167,
+   "no_speech_prob": 0.542,
+   "words": [
+    {
+     "w": "Bun,",
+     "s": 193.2,
+     "e": 193.64,
+     "p": 0.536,
+     "unsure": true
+    },
+    {
+     "w": "o",
+     "s": 193.84,
+     "e": 194.06,
+     "p": 0.994,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 194.06,
+     "e": 194.14,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "termin",
+     "s": 194.14,
+     "e": 194.3,
+     "p": 0.828,
+     "unsure": false
+    },
+    {
+     "w": "mai",
+     "s": 194.3,
+     "e": 194.44,
+     "p": 0.866,
+     "unsure": false
+    },
+    {
+     "w": "repede",
+     "s": 194.44,
+     "e": 194.66,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "ca",
+     "s": 194.66,
+     "e": 194.84,
+     "p": 0.654,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 194.84,
+     "e": 194.98,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "nu",
+     "s": 194.98,
+     "e": 195.12,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "fiu",
+     "s": 195.12,
+     "e": 195.28,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "eu",
+     "s": 195.28,
+     "e": 195.46,
+     "p": 0.992,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 195.46,
+   "e": 197.52,
+   "text": "De data asta împotriva curentului",
+   "avg_logprob": -0.167,
+   "no_speech_prob": 0.542,
+   "words": [
+    {
+     "w": "De",
+     "s": 195.46,
+     "e": 196.14,
+     "p": 0.288,
+     "unsure": true
+    },
+    {
+     "w": "data",
+     "s": 196.14,
+     "e": 196.38,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "asta",
+     "s": 196.38,
+     "e": 196.62,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "împotriva",
+     "s": 196.62,
+     "e": 197.06,
+     "p": 0.969,
+     "unsure": false
+    },
+    {
+     "w": "curentului",
+     "s": 197.06,
+     "e": 197.52,
+     "p": 0.975,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 198.86,
+   "e": 202.86,
+   "text": "Din punctul meu de vedere, tehnologia ar trebui să aibă cât mai puțin de afacere cu comunitatea",
+   "avg_logprob": -0.167,
+   "no_speech_prob": 0.542,
+   "words": [
+    {
+     "w": "Din",
+     "s": 198.86,
+     "e": 199.3,
+     "p": 0.997,
+     "unsure": false
+    },
+    {
+     "w": "punctul",
+     "s": 199.3,
+     "e": 199.74,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "meu",
+     "s": 199.74,
+     "e": 199.82,
+     "p": 0.997,
+     "unsure": false
+    },
+    {
+     "w": "de",
+     "s": 199.82,
+     "e": 199.92,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "vedere,",
+     "s": 199.92,
+     "e": 200.14,
+     "p": 0.997,
+     "unsure": false
+    },
+    {
+     "w": "tehnologia",
+     "s": 200.2,
+     "e": 200.54,
+     "p": 0.995,
+     "unsure": false
+    },
+    {
+     "w": "ar",
+     "s": 200.54,
+     "e": 200.76,
+     "p": 0.992,
+     "unsure": false
+    },
+    {
+     "w": "trebui",
+     "s": 200.76,
+     "e": 200.9,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 200.9,
+     "e": 201.02,
+     "p": 0.984,
+     "unsure": false
+    },
+    {
+     "w": "aibă",
+     "s": 201.02,
+     "e": 201.22,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "cât",
+     "s": 201.22,
+     "e": 201.48,
+     "p": 0.954,
+     "unsure": false
+    },
+    {
+     "w": "mai",
+     "s": 201.48,
+     "e": 201.56,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "puțin",
+     "s": 201.56,
+     "e": 201.82,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "de",
+     "s": 201.82,
+     "e": 201.92,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "afacere",
+     "s": 201.92,
+     "e": 202.22,
+     "p": 0.685,
+     "unsure": false
+    },
+    {
+     "w": "cu",
+     "s": 202.22,
+     "e": 202.32,
+     "p": 0.616,
+     "unsure": false
+    },
+    {
+     "w": "comunitatea",
+     "s": 202.32,
+     "e": 202.86,
+     "p": 0.977,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 203.54,
+   "e": 207.0,
+   "text": "Și nu mă refer la instrumentele la care avem acces",
+   "avg_logprob": -0.167,
+   "no_speech_prob": 0.542,
+   "words": [
+    {
+     "w": "Și",
+     "s": 203.54,
+     "e": 203.98,
+     "p": 0.974,
+     "unsure": false
+    },
+    {
+     "w": "nu",
+     "s": 203.98,
+     "e": 204.14,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "mă",
+     "s": 204.14,
+     "e": 204.22,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "refer",
+     "s": 204.22,
+     "e": 204.36,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "la",
+     "s": 204.36,
+     "e": 204.6,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "instrumentele",
+     "s": 204.6,
+     "e": 206.32,
+     "p": 0.992,
+     "unsure": false
+    },
+    {
+     "w": "la",
+     "s": 206.32,
+     "e": 206.4,
+     "p": 0.997,
+     "unsure": false
+    },
+    {
+     "w": "care",
+     "s": 206.4,
+     "e": 206.54,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "avem",
+     "s": 206.54,
+     "e": 206.76,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "acces",
+     "s": 206.76,
+     "e": 207.0,
+     "p": 0.998,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 207.0,
+   "e": 211.48,
+   "text": "Cu care putem să construim procese, proceduri, sisteme",
+   "avg_logprob": -0.167,
+   "no_speech_prob": 0.542,
+   "words": [
+    {
+     "w": "Cu",
+     "s": 207.0,
+     "e": 207.24,
+     "p": 0.431,
+     "unsure": true
+    },
+    {
+     "w": "care",
+     "s": 207.24,
+     "e": 207.42,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "putem",
+     "s": 207.42,
+     "e": 207.8,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 207.8,
+     "e": 207.9,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "construim",
+     "s": 207.9,
+     "e": 208.32,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "procese,",
+     "s": 208.32,
+     "e": 209.0,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "proceduri,",
+     "s": 209.0,
+     "e": 210.1,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "sisteme",
+     "s": 210.16,
+     "e": 211.48,
+     "p": 1.0,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 212.3,
+   "e": 215.5,
+   "text": "producție, firme, fabrici și așa mai departe.",
+   "avg_logprob": -0.124,
+   "no_speech_prob": 0.334,
+   "words": [
+    {
+     "w": "producție,",
+     "s": 212.3,
+     "e": 212.78,
+     "p": 0.742,
+     "unsure": false
+    },
+    {
+     "w": "firme,",
+     "s": 212.78,
+     "e": 213.26,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "fabrici",
+     "s": 213.34,
+     "e": 214.92,
+     "p": 0.954,
+     "unsure": false
+    },
+    {
+     "w": "și",
+     "s": 214.92,
+     "e": 215.0,
+     "p": 0.812,
+     "unsure": false
+    },
+    {
+     "w": "așa",
+     "s": 215.0,
+     "e": 215.08,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "mai",
+     "s": 215.08,
+     "e": 215.18,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "departe.",
+     "s": 215.18,
+     "e": 215.5,
+     "p": 1.0,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 215.52,
+   "e": 216.12,
+   "text": "Nu la asta mă refer.",
+   "avg_logprob": -0.124,
+   "no_speech_prob": 0.334,
+   "words": [
+    {
+     "w": "Nu",
+     "s": 215.52,
+     "e": 215.6,
+     "p": 0.968,
+     "unsure": false
+    },
+    {
+     "w": "la",
+     "s": 215.6,
+     "e": 215.64,
+     "p": 0.98,
+     "unsure": false
+    },
+    {
+     "w": "asta",
+     "s": 215.64,
+     "e": 215.78,
+     "p": 0.997,
+     "unsure": false
+    },
+    {
+     "w": "mă",
+     "s": 215.78,
+     "e": 215.94,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "refer.",
+     "s": 215.94,
+     "e": 216.12,
+     "p": 1.0,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 216.36,
+   "e": 220.66,
+   "text": "Mă refer la noțiunea primară de comunitate.",
+   "avg_logprob": -0.124,
+   "no_speech_prob": 0.334,
+   "words": [
+    {
+     "w": "Mă",
+     "s": 216.36,
+     "e": 216.84,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "refer",
+     "s": 216.84,
+     "e": 217.0,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "la",
+     "s": 217.0,
+     "e": 217.22,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "noțiunea",
+     "s": 217.22,
+     "e": 218.76,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "primară",
+     "s": 218.76,
+     "e": 220.1,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "de",
+     "s": 220.1,
+     "e": 220.18,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "comunitate.",
+     "s": 220.18,
+     "e": 220.66,
+     "p": 0.999,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 221.8,
+   "e": 224.6,
+   "text": "Aduceți-vă aminte de pandemie când comunitățile noastre",
+   "avg_logprob": -0.124,
+   "no_speech_prob": 0.334,
+   "words": [
+    {
+     "w": "Aduceți",
+     "s": 221.8,
+     "e": 222.28,
+     "p": 0.997,
+     "unsure": false
+    },
+    {
+     "w": "-vă",
+     "s": 222.28,
+     "e": 222.34,
+     "p": 0.972,
+     "unsure": false
+    },
+    {
+     "w": "aminte",
+     "s": 222.34,
+     "e": 222.58,
+     "p": 0.989,
+     "unsure": false
+    },
+    {
+     "w": "de",
+     "s": 222.58,
+     "e": 222.68,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "pandemie",
+     "s": 222.68,
+     "e": 223.18,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "când",
+     "s": 223.18,
+     "e": 223.62,
+     "p": 0.976,
+     "unsure": false
+    },
+    {
+     "w": "comunitățile",
+     "s": 223.62,
+     "e": 224.22,
+     "p": 0.995,
+     "unsure": false
+    },
+    {
+     "w": "noastre",
+     "s": 224.22,
+     "e": 224.6,
+     "p": 1.0,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 224.6,
+   "e": 226.64,
+   "text": "au fost trimise în fața laptopului.",
+   "avg_logprob": -0.124,
+   "no_speech_prob": 0.334,
+   "words": [
+    {
+     "w": "au",
+     "s": 224.6,
+     "e": 225.16,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "fost",
+     "s": 225.16,
+     "e": 225.4,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "trimise",
+     "s": 225.4,
+     "e": 225.68,
+     "p": 0.995,
+     "unsure": false
+    },
+    {
+     "w": "în",
+     "s": 225.68,
+     "e": 225.84,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "fața",
+     "s": 225.84,
+     "e": 226.06,
+     "p": 0.99,
+     "unsure": false
+    },
+    {
+     "w": "laptopului.",
+     "s": 226.06,
+     "e": 226.64,
+     "p": 0.897,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 227.06,
+   "e": 230.46,
+   "text": "Mi se pare una dintre cele mai mari tragedii ale generației voastre.",
+   "avg_logprob": -0.124,
+   "no_speech_prob": 0.334,
+   "words": [
+    {
+     "w": "Mi",
+     "s": 227.06,
+     "e": 227.54,
+     "p": 0.929,
+     "unsure": false
+    },
+    {
+     "w": "se",
+     "s": 227.54,
+     "e": 227.66,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "pare",
+     "s": 227.66,
+     "e": 227.84,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "una",
+     "s": 227.84,
+     "e": 228.16,
+     "p": 0.997,
+     "unsure": false
+    },
+    {
+     "w": "dintre",
+     "s": 228.16,
+     "e": 228.36,
+     "p": 0.997,
+     "unsure": false
+    },
+    {
+     "w": "cele",
+     "s": 228.36,
+     "e": 228.48,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "mai",
+     "s": 228.48,
+     "e": 228.62,
+     "p": 0.723,
+     "unsure": false
+    },
+    {
+     "w": "mari",
+     "s": 228.62,
+     "e": 229.18,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "tragedii",
+     "s": 229.18,
+     "e": 229.66,
+     "p": 0.99,
+     "unsure": false
+    },
+    {
+     "w": "ale",
+     "s": 229.66,
+     "e": 229.78,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "generației",
+     "s": 229.78,
+     "e": 230.24,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "voastre.",
+     "s": 230.24,
+     "e": 230.46,
+     "p": 0.997,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 231.12,
+   "e": 233.88,
+   "text": "Pentru că noi suntem prin definiție ființe sociale.",
+   "avg_logprob": -0.124,
+   "no_speech_prob": 0.334,
+   "words": [
+    {
+     "w": "Pentru",
+     "s": 231.12,
+     "e": 231.6,
+     "p": 0.924,
+     "unsure": false
+    },
+    {
+     "w": "că",
+     "s": 231.6,
+     "e": 231.68,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "noi",
+     "s": 231.68,
+     "e": 231.8,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "suntem",
+     "s": 231.8,
+     "e": 232.1,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "prin",
+     "s": 232.1,
+     "e": 232.2,
+     "p": 0.738,
+     "unsure": false
+    },
+    {
+     "w": "definiție",
+     "s": 232.2,
+     "e": 232.64,
+     "p": 0.997,
+     "unsure": false
+    },
+    {
+     "w": "ființe",
+     "s": 232.64,
+     "e": 233.52,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "sociale.",
+     "s": 233.52,
+     "e": 233.88,
+     "p": 0.999,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 234.18,
+   "e": 239.16,
+   "text": "Noi avem nevoie să simțim căldura, răceala, supărarea, nervii, dracii",
+   "avg_logprob": -0.124,
+   "no_speech_prob": 0.334,
+   "words": [
+    {
+     "w": "Noi",
+     "s": 234.18,
+     "e": 234.66,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "avem",
+     "s": 234.66,
+     "e": 234.98,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "nevoie",
+     "s": 234.98,
+     "e": 235.34,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 235.34,
+     "e": 235.44,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "simțim",
+     "s": 235.44,
+     "e": 236.08,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "căldura,",
+     "s": 236.08,
+     "e": 237.02,
+     "p": 0.996,
+     "unsure": false
+    },
+    {
+     "w": "răceala,",
+     "s": 237.04,
+     "e": 237.54,
+     "p": 0.997,
+     "unsure": false
+    },
+    {
+     "w": "supărarea,",
+     "s": 237.58,
+     "e": 238.2,
+     "p": 0.997,
+     "unsure": false
+    },
+    {
+     "w": "nervii,",
+     "s": 238.22,
+     "e": 238.7,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "dracii",
+     "s": 238.72,
+     "e": 239.16,
+     "p": 0.989,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 239.16,
+   "e": 241.3,
+   "text": "unii altora, în funcție de lucrurile",
+   "avg_logprob": -0.157,
+   "no_speech_prob": 0.321,
+   "words": [
+    {
+     "w": "unii",
+     "s": 239.16,
+     "e": 239.8,
+     "p": 0.6,
+     "unsure": true
+    },
+    {
+     "w": "altora,",
+     "s": 239.8,
+     "e": 240.2,
+     "p": 0.929,
+     "unsure": false
+    },
+    {
+     "w": "în",
+     "s": 240.24,
+     "e": 240.42,
+     "p": 0.99,
+     "unsure": false
+    },
+    {
+     "w": "funcție",
+     "s": 240.42,
+     "e": 240.78,
+     "p": 0.993,
+     "unsure": false
+    },
+    {
+     "w": "de",
+     "s": 240.78,
+     "e": 240.9,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "lucrurile",
+     "s": 240.9,
+     "e": 241.3,
+     "p": 0.998,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 241.3,
+   "e": 243.52,
+   "text": "care ne leagă sau ne desfără. Avem nevoie",
+   "avg_logprob": -0.157,
+   "no_speech_prob": 0.321,
+   "words": [
+    {
+     "w": "care",
+     "s": 241.3,
+     "e": 241.48,
+     "p": 0.996,
+     "unsure": false
+    },
+    {
+     "w": "ne",
+     "s": 241.48,
+     "e": 241.64,
+     "p": 0.988,
+     "unsure": false
+    },
+    {
+     "w": "leagă",
+     "s": 241.64,
+     "e": 241.88,
+     "p": 0.995,
+     "unsure": false
+    },
+    {
+     "w": "sau",
+     "s": 241.88,
+     "e": 242.02,
+     "p": 0.978,
+     "unsure": false
+    },
+    {
+     "w": "ne",
+     "s": 242.02,
+     "e": 242.1,
+     "p": 0.99,
+     "unsure": false
+    },
+    {
+     "w": "desfără.",
+     "s": 242.1,
+     "e": 242.46,
+     "p": 0.78,
+     "unsure": false
+    },
+    {
+     "w": "Avem",
+     "s": 242.74,
+     "e": 243.18,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "nevoie",
+     "s": 243.18,
+     "e": 243.52,
+     "p": 1.0,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 243.52,
+   "e": 244.34,
+   "text": "de asta, visceral.",
+   "avg_logprob": -0.157,
+   "no_speech_prob": 0.321,
+   "words": [
+    {
+     "w": "de",
+     "s": 243.52,
+     "e": 243.64,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "asta,",
+     "s": 243.64,
+     "e": 243.76,
+     "p": 0.997,
+     "unsure": false
+    },
+    {
+     "w": "visceral.",
+     "s": 243.9,
+     "e": 244.34,
+     "p": 0.989,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 246.28,
+   "e": 247.46,
+   "text": "Tehnologia, din punctul meu de vedere,",
+   "avg_logprob": -0.157,
+   "no_speech_prob": 0.321,
+   "words": [
+    {
+     "w": "Tehnologia,",
+     "s": 246.28,
+     "e": 246.72,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "din",
+     "s": 246.72,
+     "e": 246.88,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "punctul",
+     "s": 246.88,
+     "e": 247.12,
+     "p": 0.889,
+     "unsure": false
+    },
+    {
+     "w": "meu",
+     "s": 247.12,
+     "e": 247.18,
+     "p": 0.855,
+     "unsure": false
+    },
+    {
+     "w": "de",
+     "s": 247.18,
+     "e": 247.26,
+     "p": 0.996,
+     "unsure": false
+    },
+    {
+     "w": "vedere,",
+     "s": 247.26,
+     "e": 247.46,
+     "p": 0.999,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 248.26,
+   "e": 249.44,
+   "text": "alterează zona asta",
+   "avg_logprob": -0.157,
+   "no_speech_prob": 0.321,
+   "words": [
+    {
+     "w": "alterează",
+     "s": 248.26,
+     "e": 248.7,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "zona",
+     "s": 248.7,
+     "e": 249.14,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "asta",
+     "s": 249.14,
+     "e": 249.44,
+     "p": 0.997,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 249.44,
+   "e": 251.4,
+   "text": "de contact autentic",
+   "avg_logprob": -0.157,
+   "no_speech_prob": 0.321,
+   "words": [
+    {
+     "w": "de",
+     "s": 249.44,
+     "e": 249.66,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "contact",
+     "s": 249.66,
+     "e": 250.66,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "autentic",
+     "s": 250.66,
+     "e": 251.4,
+     "p": 0.995,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 251.4,
+   "e": 252.78,
+   "text": "dintre noi. Și",
+   "avg_logprob": -0.157,
+   "no_speech_prob": 0.321,
+   "words": [
+    {
+     "w": "dintre",
+     "s": 251.4,
+     "e": 251.66,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "noi.",
+     "s": 251.66,
+     "e": 251.82,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "Și",
+     "s": 252.34,
+     "e": 252.78,
+     "p": 0.796,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 253.72,
+   "e": 255.24,
+   "text": "încă o dată zic, sunt de acord cu",
+   "avg_logprob": -0.157,
+   "no_speech_prob": 0.321,
+   "words": [
+    {
+     "w": "încă",
+     "s": 253.72,
+     "e": 254.16,
+     "p": 0.812,
+     "unsure": false
+    },
+    {
+     "w": "o",
+     "s": 254.16,
+     "e": 254.2,
+     "p": 0.99,
+     "unsure": false
+    },
+    {
+     "w": "dată",
+     "s": 254.2,
+     "e": 254.36,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "zic,",
+     "s": 254.36,
+     "e": 254.6,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "sunt",
+     "s": 254.6,
+     "e": 254.7,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "de",
+     "s": 254.7,
+     "e": 254.82,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "acord",
+     "s": 254.82,
+     "e": 255.02,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "cu",
+     "s": 255.02,
+     "e": 255.24,
+     "p": 1.0,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 255.24,
+   "e": 257.3,
+   "text": "colegile mele că trebuie să o folosim",
+   "avg_logprob": -0.157,
+   "no_speech_prob": 0.321,
+   "words": [
+    {
+     "w": "colegile",
+     "s": 255.24,
+     "e": 256.0,
+     "p": 0.913,
+     "unsure": false
+    },
+    {
+     "w": "mele",
+     "s": 256.0,
+     "e": 256.22,
+     "p": 0.99,
+     "unsure": false
+    },
+    {
+     "w": "că",
+     "s": 256.22,
+     "e": 256.36,
+     "p": 0.98,
+     "unsure": false
+    },
+    {
+     "w": "trebuie",
+     "s": 256.36,
+     "e": 256.68,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 256.68,
+     "e": 256.82,
+     "p": 0.997,
+     "unsure": false
+    },
+    {
+     "w": "o",
+     "s": 256.82,
+     "e": 256.92,
+     "p": 0.991,
+     "unsure": false
+    },
+    {
+     "w": "folosim",
+     "s": 256.92,
+     "e": 257.3,
+     "p": 1.0,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 257.3,
+   "e": 259.18,
+   "text": "acolo unde ea își poate",
+   "avg_logprob": -0.157,
+   "no_speech_prob": 0.321,
+   "words": [
+    {
+     "w": "acolo",
+     "s": 257.3,
+     "e": 257.98,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "unde",
+     "s": 257.98,
+     "e": 258.18,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "ea",
+     "s": 258.18,
+     "e": 258.48,
+     "p": 0.997,
+     "unsure": false
+    },
+    {
+     "w": "își",
+     "s": 258.48,
+     "e": 258.92,
+     "p": 0.979,
+     "unsure": false
+    },
+    {
+     "w": "poate",
+     "s": 258.92,
+     "e": 259.18,
+     "p": 1.0,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 259.18,
+   "e": 261.0,
+   "text": "aduce cea mai bună contribuție.",
+   "avg_logprob": -0.157,
+   "no_speech_prob": 0.321,
+   "words": [
+    {
+     "w": "aduce",
+     "s": 259.18,
+     "e": 259.94,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "cea",
+     "s": 259.94,
+     "e": 260.14,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "mai",
+     "s": 260.14,
+     "e": 260.24,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "bună",
+     "s": 260.24,
+     "e": 260.42,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "contribuție.",
+     "s": 260.42,
+     "e": 261.0,
+     "p": 1.0,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 261.12,
+   "e": 263.16,
+   "text": "Dar în ce ne privește comunitatea,",
+   "avg_logprob": -0.157,
+   "no_speech_prob": 0.321,
+   "words": [
+    {
+     "w": "Dar",
+     "s": 261.12,
+     "e": 261.56,
+     "p": 0.997,
+     "unsure": false
+    },
+    {
+     "w": "în",
+     "s": 261.56,
+     "e": 261.7,
+     "p": 0.992,
+     "unsure": false
+    },
+    {
+     "w": "ce",
+     "s": 261.7,
+     "e": 261.84,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "ne",
+     "s": 261.84,
+     "e": 261.94,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "privește",
+     "s": 261.94,
+     "e": 262.34,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "comunitatea,",
+     "s": 262.34,
+     "e": 263.16,
+     "p": 1.0,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 264.26,
+   "e": 265.92,
+   "text": "zona asta emoțională,",
+   "avg_logprob": -0.157,
+   "no_speech_prob": 0.321,
+   "words": [
+    {
+     "w": "zona",
+     "s": 264.26,
+     "e": 264.7,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "asta",
+     "s": 264.7,
+     "e": 264.88,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "emoțională,",
+     "s": 264.88,
+     "e": 265.92,
+     "p": 0.998,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 266.48,
+   "e": 267.56,
+   "text": "ea eu nu o să o poată",
+   "avg_logprob": -0.157,
+   "no_speech_prob": 0.321,
+   "words": [
+    {
+     "w": "ea",
+     "s": 266.48,
+     "e": 266.92,
+     "p": 0.846,
+     "unsure": false
+    },
+    {
+     "w": "eu",
+     "s": 266.92,
+     "e": 267.04,
+     "p": 0.521,
+     "unsure": true
+    },
+    {
+     "w": "nu",
+     "s": 267.04,
+     "e": 267.12,
+     "p": 0.974,
+     "unsure": false
+    },
+    {
+     "w": "o",
+     "s": 267.12,
+     "e": 267.24,
+     "p": 0.843,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 267.24,
+     "e": 267.24,
+     "p": 0.621,
+     "unsure": false
+    },
+    {
+     "w": "o",
+     "s": 267.24,
+     "e": 267.36,
+     "p": 0.95,
+     "unsure": false
+    },
+    {
+     "w": "poată",
+     "s": 267.36,
+     "e": 267.56,
+     "p": 0.999,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 267.56,
+   "e": 268.46,
+   "text": "înlocui niciodată.",
+   "avg_logprob": -0.157,
+   "no_speech_prob": 0.321,
+   "words": [
+    {
+     "w": "înlocui",
+     "s": 267.56,
+     "e": 267.88,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "niciodată.",
+     "s": 267.88,
+     "e": 268.46,
+     "p": 1.0,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 269.16,
+   "e": 270.64,
+   "text": "Chiar nu cred că o să o poată înlocui.",
+   "avg_logprob": -0.126,
+   "no_speech_prob": 0.066,
+   "words": [
+    {
+     "w": "Chiar",
+     "s": 269.16,
+     "e": 269.48,
+     "p": 0.869,
+     "unsure": false
+    },
+    {
+     "w": "nu",
+     "s": 269.48,
+     "e": 269.58,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "cred",
+     "s": 269.58,
+     "e": 269.8,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "că",
+     "s": 269.8,
+     "e": 269.9,
+     "p": 0.997,
+     "unsure": false
+    },
+    {
+     "w": "o",
+     "s": 269.9,
+     "e": 269.98,
+     "p": 0.96,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 269.98,
+     "e": 269.98,
+     "p": 0.927,
+     "unsure": false
+    },
+    {
+     "w": "o",
+     "s": 269.98,
+     "e": 270.1,
+     "p": 0.958,
+     "unsure": false
+    },
+    {
+     "w": "poată",
+     "s": 270.1,
+     "e": 270.26,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "înlocui.",
+     "s": 270.26,
+     "e": 270.64,
+     "p": 0.997,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 270.84,
+   "e": 272.18,
+   "text": "Și aia este definitorie.",
+   "avg_logprob": -0.126,
+   "no_speech_prob": 0.066,
+   "words": [
+    {
+     "w": "Și",
+     "s": 270.84,
+     "e": 271.24,
+     "p": 0.987,
+     "unsure": false
+    },
+    {
+     "w": "aia",
+     "s": 271.24,
+     "e": 271.32,
+     "p": 0.965,
+     "unsure": false
+    },
+    {
+     "w": "este",
+     "s": 271.32,
+     "e": 271.5,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "definitorie.",
+     "s": 271.5,
+     "e": 272.18,
+     "p": 0.949,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 272.24,
+   "e": 276.54,
+   "text": "Pentru că o comunitate pe mine m-a învățat să recunosc că am greșit.",
+   "avg_logprob": -0.126,
+   "no_speech_prob": 0.066,
+   "words": [
+    {
+     "w": "Pentru",
+     "s": 272.24,
+     "e": 272.44,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "că",
+     "s": 272.44,
+     "e": 272.54,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "o",
+     "s": 272.54,
+     "e": 272.68,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "comunitate",
+     "s": 272.68,
+     "e": 273.08,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "pe",
+     "s": 273.08,
+     "e": 273.28,
+     "p": 0.97,
+     "unsure": false
+    },
+    {
+     "w": "mine",
+     "s": 273.28,
+     "e": 273.46,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "m",
+     "s": 273.46,
+     "e": 273.6,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "-a",
+     "s": 273.6,
+     "e": 273.68,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "învățat",
+     "s": 273.68,
+     "e": 274.04,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 274.04,
+     "e": 275.14,
+     "p": 0.991,
+     "unsure": false
+    },
+    {
+     "w": "recunosc",
+     "s": 275.14,
+     "e": 275.94,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "că",
+     "s": 275.94,
+     "e": 276.04,
+     "p": 0.997,
+     "unsure": false
+    },
+    {
+     "w": "am",
+     "s": 276.04,
+     "e": 276.08,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "greșit.",
+     "s": 276.08,
+     "e": 276.54,
+     "p": 1.0,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 278.66,
+   "e": 281.32,
+   "text": "Să îmi cer iertare de la cei față de care am greșit.",
+   "avg_logprob": -0.126,
+   "no_speech_prob": 0.066,
+   "words": [
+    {
+     "w": "Să",
+     "s": 278.66,
+     "e": 279.06,
+     "p": 0.825,
+     "unsure": false
+    },
+    {
+     "w": "îmi",
+     "s": 279.06,
+     "e": 279.46,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "cer",
+     "s": 279.46,
+     "e": 279.64,
+     "p": 0.973,
+     "unsure": false
+    },
+    {
+     "w": "iertare",
+     "s": 279.64,
+     "e": 279.98,
+     "p": 0.996,
+     "unsure": false
+    },
+    {
+     "w": "de",
+     "s": 279.98,
+     "e": 280.14,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "la",
+     "s": 280.14,
+     "e": 280.22,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "cei",
+     "s": 280.22,
+     "e": 280.38,
+     "p": 0.996,
+     "unsure": false
+    },
+    {
+     "w": "față",
+     "s": 280.38,
+     "e": 280.66,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "de",
+     "s": 280.66,
+     "e": 280.72,
+     "p": 0.913,
+     "unsure": false
+    },
+    {
+     "w": "care",
+     "s": 280.72,
+     "e": 280.88,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "am",
+     "s": 280.88,
+     "e": 281.02,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "greșit.",
+     "s": 281.02,
+     "e": 281.32,
+     "p": 1.0,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 281.68,
+   "e": 284.62,
+   "text": "Și să nu mi se pară că am făcut ceva care mă afectează.",
+   "avg_logprob": -0.126,
+   "no_speech_prob": 0.066,
+   "words": [
+    {
+     "w": "Și",
+     "s": 281.68,
+     "e": 282.08,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 282.08,
+     "e": 282.22,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "nu",
+     "s": 282.22,
+     "e": 282.4,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "mi",
+     "s": 282.4,
+     "e": 282.52,
+     "p": 0.996,
+     "unsure": false
+    },
+    {
+     "w": "se",
+     "s": 282.52,
+     "e": 282.62,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "pară",
+     "s": 282.62,
+     "e": 282.98,
+     "p": 0.984,
+     "unsure": false
+    },
+    {
+     "w": "că",
+     "s": 282.98,
+     "e": 283.04,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "am",
+     "s": 283.04,
+     "e": 283.16,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "făcut",
+     "s": 283.16,
+     "e": 283.4,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "ceva",
+     "s": 283.4,
+     "e": 283.66,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "care",
+     "s": 283.66,
+     "e": 283.9,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "mă",
+     "s": 283.9,
+     "e": 284.06,
+     "p": 0.996,
+     "unsure": false
+    },
+    {
+     "w": "afectează.",
+     "s": 284.06,
+     "e": 284.62,
+     "p": 1.0,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 285.2,
+   "e": 287.22,
+   "text": "Că am ieșit cel mai prost dintr-o schemă.",
+   "avg_logprob": -0.126,
+   "no_speech_prob": 0.066,
+   "words": [
+    {
+     "w": "Că",
+     "s": 285.2,
+     "e": 285.6,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "am",
+     "s": 285.6,
+     "e": 285.88,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "ieșit",
+     "s": 285.88,
+     "e": 286.12,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "cel",
+     "s": 286.12,
+     "e": 286.26,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "mai",
+     "s": 286.26,
+     "e": 286.36,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "prost",
+     "s": 286.36,
+     "e": 286.6,
+     "p": 0.893,
+     "unsure": false
+    },
+    {
+     "w": "dintr",
+     "s": 286.6,
+     "e": 286.82,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "-o",
+     "s": 286.82,
+     "e": 286.94,
+     "p": 0.988,
+     "unsure": false
+    },
+    {
+     "w": "schemă.",
+     "s": 286.94,
+     "e": 287.22,
+     "p": 0.932,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 287.5,
+   "e": 292.1,
+   "text": "Ori tipul ăsta de a ne construi unii pe alții personalitățile.",
+   "avg_logprob": -0.126,
+   "no_speech_prob": 0.066,
+   "words": [
+    {
+     "w": "Ori",
+     "s": 287.5,
+     "e": 287.9,
+     "p": 0.948,
+     "unsure": false
+    },
+    {
+     "w": "tipul",
+     "s": 287.9,
+     "e": 288.24,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "ăsta",
+     "s": 288.24,
+     "e": 288.46,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "de",
+     "s": 288.46,
+     "e": 288.6,
+     "p": 0.953,
+     "unsure": false
+    },
+    {
+     "w": "a",
+     "s": 288.6,
+     "e": 289.74,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "ne",
+     "s": 289.74,
+     "e": 289.88,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "construi",
+     "s": 289.88,
+     "e": 290.44,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "unii",
+     "s": 290.44,
+     "e": 290.74,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "pe",
+     "s": 290.74,
+     "e": 290.82,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "alții",
+     "s": 290.82,
+     "e": 291.16,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "personalitățile.",
+     "s": 291.16,
+     "e": 292.1,
+     "p": 1.0,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 292.26,
+   "e": 296.9,
+   "text": "La noi în sociologie există principiul ăsta cunoașterii de sine prin celălalt.",
+   "avg_logprob": -0.126,
+   "no_speech_prob": 0.066,
+   "words": [
+    {
+     "w": "La",
+     "s": 292.26,
+     "e": 292.6,
+     "p": 0.991,
+     "unsure": false
+    },
+    {
+     "w": "noi",
+     "s": 292.6,
+     "e": 292.74,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "în",
+     "s": 292.74,
+     "e": 292.8,
+     "p": 0.772,
+     "unsure": false
+    },
+    {
+     "w": "sociologie",
+     "s": 292.8,
+     "e": 293.26,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "există",
+     "s": 293.26,
+     "e": 294.48,
+     "p": 0.987,
+     "unsure": false
+    },
+    {
+     "w": "principiul",
+     "s": 294.48,
+     "e": 294.94,
+     "p": 0.841,
+     "unsure": false
+    },
+    {
+     "w": "ăsta",
+     "s": 294.94,
+     "e": 295.08,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "cunoașterii",
+     "s": 295.08,
+     "e": 295.76,
+     "p": 0.958,
+     "unsure": false
+    },
+    {
+     "w": "de",
+     "s": 295.76,
+     "e": 295.9,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "sine",
+     "s": 295.9,
+     "e": 296.14,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "prin",
+     "s": 296.14,
+     "e": 296.38,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "celălalt.",
+     "s": 296.38,
+     "e": 296.9,
+     "p": 0.998,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 298.4,
+   "e": 304.46,
+   "text": "Adică dacă eu interacționez cu voi în fiecare zi o să-mi scot și cele mai urâte părți din mine despre care nu știam că există",
+   "avg_logprob": -0.096,
+   "no_speech_prob": 0.579,
+   "words": [
+    {
+     "w": "Adică",
+     "s": 298.4,
+     "e": 298.76,
+     "p": 0.884,
+     "unsure": false
+    },
+    {
+     "w": "dacă",
+     "s": 298.76,
+     "e": 299.12,
+     "p": 0.727,
+     "unsure": false
+    },
+    {
+     "w": "eu",
+     "s": 299.12,
+     "e": 299.26,
+     "p": 0.984,
+     "unsure": false
+    },
+    {
+     "w": "interacționez",
+     "s": 299.26,
+     "e": 299.72,
+     "p": 0.992,
+     "unsure": false
+    },
+    {
+     "w": "cu",
+     "s": 299.72,
+     "e": 299.82,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "voi",
+     "s": 299.82,
+     "e": 300.06,
+     "p": 0.995,
+     "unsure": false
+    },
+    {
+     "w": "în",
+     "s": 300.06,
+     "e": 300.18,
+     "p": 0.992,
+     "unsure": false
+    },
+    {
+     "w": "fiecare",
+     "s": 300.18,
+     "e": 300.48,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "zi",
+     "s": 300.48,
+     "e": 300.88,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "o",
+     "s": 300.88,
+     "e": 301.02,
+     "p": 0.305,
+     "unsure": true
+    },
+    {
+     "w": "să",
+     "s": 301.02,
+     "e": 301.16,
+     "p": 0.997,
+     "unsure": false
+    },
+    {
+     "w": "-mi",
+     "s": 301.16,
+     "e": 301.26,
+     "p": 0.937,
+     "unsure": false
+    },
+    {
+     "w": "scot",
+     "s": 301.26,
+     "e": 301.52,
+     "p": 0.995,
+     "unsure": false
+    },
+    {
+     "w": "și",
+     "s": 301.52,
+     "e": 301.6,
+     "p": 0.992,
+     "unsure": false
+    },
+    {
+     "w": "cele",
+     "s": 301.6,
+     "e": 301.82,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "mai",
+     "s": 301.82,
+     "e": 302.02,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "urâte",
+     "s": 302.02,
+     "e": 302.44,
+     "p": 0.989,
+     "unsure": false
+    },
+    {
+     "w": "părți",
+     "s": 302.44,
+     "e": 302.74,
+     "p": 0.997,
+     "unsure": false
+    },
+    {
+     "w": "din",
+     "s": 302.74,
+     "e": 302.9,
+     "p": 0.989,
+     "unsure": false
+    },
+    {
+     "w": "mine",
+     "s": 302.9,
+     "e": 303.08,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "despre",
+     "s": 303.08,
+     "e": 303.3,
+     "p": 0.968,
+     "unsure": false
+    },
+    {
+     "w": "care",
+     "s": 303.3,
+     "e": 303.46,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "nu",
+     "s": 303.46,
+     "e": 303.62,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "știam",
+     "s": 303.62,
+     "e": 303.8,
+     "p": 0.996,
+     "unsure": false
+    },
+    {
+     "w": "că",
+     "s": 303.8,
+     "e": 303.96,
+     "p": 0.995,
+     "unsure": false
+    },
+    {
+     "w": "există",
+     "s": 303.96,
+     "e": 304.46,
+     "p": 0.998,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 305.2,
+   "e": 308.94,
+   "text": "Și în același timp o să văd aprecierea voastră asupra unor lucruri pe care le fac",
+   "avg_logprob": -0.096,
+   "no_speech_prob": 0.579,
+   "words": [
+    {
+     "w": "Și",
+     "s": 305.2,
+     "e": 305.56,
+     "p": 0.026,
+     "unsure": true
+    },
+    {
+     "w": "în",
+     "s": 305.56,
+     "e": 305.92,
+     "p": 0.981,
+     "unsure": false
+    },
+    {
+     "w": "același",
+     "s": 305.92,
+     "e": 306.3,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "timp",
+     "s": 306.3,
+     "e": 306.4,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "o",
+     "s": 306.4,
+     "e": 306.5,
+     "p": 0.997,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 306.5,
+     "e": 306.6,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "văd",
+     "s": 306.6,
+     "e": 306.86,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "aprecierea",
+     "s": 306.86,
+     "e": 307.46,
+     "p": 0.991,
+     "unsure": false
+    },
+    {
+     "w": "voastră",
+     "s": 307.46,
+     "e": 307.78,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "asupra",
+     "s": 307.78,
+     "e": 308.1,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "unor",
+     "s": 308.1,
+     "e": 308.28,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "lucruri",
+     "s": 308.28,
+     "e": 308.46,
+     "p": 0.997,
+     "unsure": false
+    },
+    {
+     "w": "pe",
+     "s": 308.46,
+     "e": 308.56,
+     "p": 0.981,
+     "unsure": false
+    },
+    {
+     "w": "care",
+     "s": 308.56,
+     "e": 308.66,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "le",
+     "s": 308.66,
+     "e": 308.78,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "fac",
+     "s": 308.78,
+     "e": 308.94,
+     "p": 1.0,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 308.94,
+   "e": 312.34,
+   "text": "Și în felul ăsta o să-mi dau seama băi eu pot și asta, eu știu să fac și asta",
+   "avg_logprob": -0.096,
+   "no_speech_prob": 0.579,
+   "words": [
+    {
+     "w": "Și",
+     "s": 308.94,
+     "e": 309.38,
+     "p": 0.768,
+     "unsure": false
+    },
+    {
+     "w": "în",
+     "s": 309.38,
+     "e": 309.52,
+     "p": 0.988,
+     "unsure": false
+    },
+    {
+     "w": "felul",
+     "s": 309.52,
+     "e": 309.66,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "ăsta",
+     "s": 309.66,
+     "e": 309.78,
+     "p": 0.991,
+     "unsure": false
+    },
+    {
+     "w": "o",
+     "s": 309.78,
+     "e": 309.9,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 309.9,
+     "e": 310.04,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "-mi",
+     "s": 310.04,
+     "e": 310.14,
+     "p": 0.987,
+     "unsure": false
+    },
+    {
+     "w": "dau",
+     "s": 310.14,
+     "e": 310.24,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "seama",
+     "s": 310.24,
+     "e": 310.5,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "băi",
+     "s": 310.5,
+     "e": 310.7,
+     "p": 0.644,
+     "unsure": false
+    },
+    {
+     "w": "eu",
+     "s": 310.7,
+     "e": 310.82,
+     "p": 0.929,
+     "unsure": false
+    },
+    {
+     "w": "pot",
+     "s": 310.82,
+     "e": 311.02,
+     "p": 0.973,
+     "unsure": false
+    },
+    {
+     "w": "și",
+     "s": 311.02,
+     "e": 311.14,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "asta,",
+     "s": 311.14,
+     "e": 311.3,
+     "p": 0.994,
+     "unsure": false
+    },
+    {
+     "w": "eu",
+     "s": 311.46,
+     "e": 311.54,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "știu",
+     "s": 311.54,
+     "e": 311.76,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 311.76,
+     "e": 311.84,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "fac",
+     "s": 311.84,
+     "e": 312.0,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "și",
+     "s": 312.0,
+     "e": 312.08,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "asta",
+     "s": 312.08,
+     "e": 312.34,
+     "p": 1.0,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 312.34,
+   "e": 314.9,
+   "text": "Asta n-ar trebui să fac că supără pe toată lumea",
+   "avg_logprob": -0.096,
+   "no_speech_prob": 0.579,
+   "words": [
+    {
+     "w": "Asta",
+     "s": 312.34,
+     "e": 313.0,
+     "p": 0.838,
+     "unsure": false
+    },
+    {
+     "w": "n",
+     "s": 313.0,
+     "e": 313.14,
+     "p": 0.942,
+     "unsure": false
+    },
+    {
+     "w": "-ar",
+     "s": 313.14,
+     "e": 313.18,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "trebui",
+     "s": 313.18,
+     "e": 313.36,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 313.36,
+     "e": 313.48,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "fac",
+     "s": 313.48,
+     "e": 313.66,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "că",
+     "s": 313.66,
+     "e": 313.76,
+     "p": 0.444,
+     "unsure": true
+    },
+    {
+     "w": "supără",
+     "s": 313.76,
+     "e": 314.1,
+     "p": 0.882,
+     "unsure": false
+    },
+    {
+     "w": "pe",
+     "s": 314.1,
+     "e": 314.2,
+     "p": 0.928,
+     "unsure": false
+    },
+    {
+     "w": "toată",
+     "s": 314.2,
+     "e": 314.48,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "lumea",
+     "s": 314.48,
+     "e": 314.9,
+     "p": 1.0,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 315.32,
+   "e": 317.02,
+   "text": "E o oglindă în care mă uit",
+   "avg_logprob": -0.096,
+   "no_speech_prob": 0.579,
+   "words": [
+    {
+     "w": "E",
+     "s": 315.32,
+     "e": 315.68,
+     "p": 0.518,
+     "unsure": true
+    },
+    {
+     "w": "o",
+     "s": 315.68,
+     "e": 316.04,
+     "p": 0.984,
+     "unsure": false
+    },
+    {
+     "w": "oglindă",
+     "s": 316.04,
+     "e": 316.4,
+     "p": 0.958,
+     "unsure": false
+    },
+    {
+     "w": "în",
+     "s": 316.4,
+     "e": 316.48,
+     "p": 0.927,
+     "unsure": false
+    },
+    {
+     "w": "care",
+     "s": 316.48,
+     "e": 316.64,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "mă",
+     "s": 316.64,
+     "e": 316.86,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "uit",
+     "s": 316.86,
+     "e": 317.02,
+     "p": 1.0,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 317.02,
+   "e": 321.8,
+   "text": "Ori tehnologia nu poate să mă ajute în zona asta",
+   "avg_logprob": -0.096,
+   "no_speech_prob": 0.579,
+   "words": [
+    {
+     "w": "Ori",
+     "s": 317.02,
+     "e": 317.56,
+     "p": 0.866,
+     "unsure": false
+    },
+    {
+     "w": "tehnologia",
+     "s": 317.56,
+     "e": 317.92,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "nu",
+     "s": 317.92,
+     "e": 318.14,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "poate",
+     "s": 318.14,
+     "e": 318.42,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 318.42,
+     "e": 318.64,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "mă",
+     "s": 318.64,
+     "e": 319.94,
+     "p": 0.876,
+     "unsure": false
+    },
+    {
+     "w": "ajute",
+     "s": 319.94,
+     "e": 320.18,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "în",
+     "s": 320.18,
+     "e": 321.08,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "zona",
+     "s": 321.08,
+     "e": 321.52,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "asta",
+     "s": 321.52,
+     "e": 321.8,
+     "p": 1.0,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 321.8,
+   "e": 330.7,
+   "text": "Și un lucru, un sfat și închei, Andreea, știu că ai avea multe lucruri de spus la adresa respectării timpului de către mine",
+   "avg_logprob": -0.087,
+   "no_speech_prob": 0.27,
+   "words": [
+    {
+     "w": "Și",
+     "s": 321.8,
+     "e": 322.44,
+     "p": 0.358,
+     "unsure": true
+    },
+    {
+     "w": "un",
+     "s": 322.44,
+     "e": 323.86,
+     "p": 0.911,
+     "unsure": false
+    },
+    {
+     "w": "lucru,",
+     "s": 323.86,
+     "e": 324.4,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "un",
+     "s": 324.42,
+     "e": 324.5,
+     "p": 0.988,
+     "unsure": false
+    },
+    {
+     "w": "sfat",
+     "s": 324.5,
+     "e": 324.78,
+     "p": 0.911,
+     "unsure": false
+    },
+    {
+     "w": "și",
+     "s": 324.78,
+     "e": 324.94,
+     "p": 0.81,
+     "unsure": false
+    },
+    {
+     "w": "închei,",
+     "s": 324.94,
+     "e": 325.44,
+     "p": 0.81,
+     "unsure": false
+    },
+    {
+     "w": "Andreea,",
+     "s": 325.44,
+     "e": 325.82,
+     "p": 0.981,
+     "unsure": false
+    },
+    {
+     "w": "știu",
+     "s": 325.82,
+     "e": 326.0,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "că",
+     "s": 326.0,
+     "e": 326.14,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "ai",
+     "s": 326.14,
+     "e": 327.62,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "avea",
+     "s": 327.62,
+     "e": 327.82,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "multe",
+     "s": 327.82,
+     "e": 328.04,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "lucruri",
+     "s": 328.04,
+     "e": 328.28,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "de",
+     "s": 328.28,
+     "e": 328.38,
+     "p": 0.994,
+     "unsure": false
+    },
+    {
+     "w": "spus",
+     "s": 328.38,
+     "e": 328.6,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "la",
+     "s": 328.6,
+     "e": 328.72,
+     "p": 0.99,
+     "unsure": false
+    },
+    {
+     "w": "adresa",
+     "s": 328.72,
+     "e": 329.08,
+     "p": 0.996,
+     "unsure": false
+    },
+    {
+     "w": "respectării",
+     "s": 329.08,
+     "e": 329.64,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "timpului",
+     "s": 329.64,
+     "e": 330.22,
+     "p": 0.997,
+     "unsure": false
+    },
+    {
+     "w": "de",
+     "s": 330.22,
+     "e": 330.3,
+     "p": 0.995,
+     "unsure": false
+    },
+    {
+     "w": "către",
+     "s": 330.3,
+     "e": 330.52,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "mine",
+     "s": 330.52,
+     "e": 330.7,
+     "p": 1.0,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 332.28,
+   "e": 334.06,
+   "text": "Apropo de coordonarea comunităților",
+   "avg_logprob": -0.087,
+   "no_speech_prob": 0.27,
+   "words": [
+    {
+     "w": "Apropo",
+     "s": 332.28,
+     "e": 332.72,
+     "p": 0.676,
+     "unsure": false
+    },
+    {
+     "w": "de",
+     "s": 332.72,
+     "e": 332.8,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "coordonarea",
+     "s": 332.8,
+     "e": 333.28,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "comunităților",
+     "s": 333.28,
+     "e": 334.06,
+     "p": 1.0,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 334.78,
+   "e": 339.16,
+   "text": "Noi avem nevoie, din nou, cred că natural, să ne raportăm la niște modele",
+   "avg_logprob": -0.087,
+   "no_speech_prob": 0.27,
+   "words": [
+    {
+     "w": "Noi",
+     "s": 334.78,
+     "e": 335.22,
+     "p": 0.835,
+     "unsure": false
+    },
+    {
+     "w": "avem",
+     "s": 335.22,
+     "e": 335.54,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "nevoie,",
+     "s": 335.54,
+     "e": 335.92,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "din",
+     "s": 335.94,
+     "e": 336.14,
+     "p": 0.995,
+     "unsure": false
+    },
+    {
+     "w": "nou,",
+     "s": 336.14,
+     "e": 336.34,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "cred",
+     "s": 336.36,
+     "e": 336.52,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "că",
+     "s": 336.52,
+     "e": 336.64,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "natural,",
+     "s": 336.64,
+     "e": 336.98,
+     "p": 0.994,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 337.26,
+     "e": 337.82,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "ne",
+     "s": 337.82,
+     "e": 337.94,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "raportăm",
+     "s": 337.94,
+     "e": 338.36,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "la",
+     "s": 338.36,
+     "e": 338.44,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "niște",
+     "s": 338.44,
+     "e": 338.66,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "modele",
+     "s": 338.66,
+     "e": 339.16,
+     "p": 0.999,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 339.16,
+   "e": 343.38,
+   "text": "Și eu sunt absolut conștient că și generația mea, sau generația mea să zic, a cam avut",
+   "avg_logprob": -0.087,
+   "no_speech_prob": 0.27,
+   "words": [
+    {
+     "w": "Și",
+     "s": 339.16,
+     "e": 339.46,
+     "p": 0.92,
+     "unsure": false
+    },
+    {
+     "w": "eu",
+     "s": 339.46,
+     "e": 339.62,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "sunt",
+     "s": 339.62,
+     "e": 339.74,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "absolut",
+     "s": 339.74,
+     "e": 340.04,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "conștient",
+     "s": 340.04,
+     "e": 340.5,
+     "p": 0.995,
+     "unsure": false
+    },
+    {
+     "w": "că",
+     "s": 340.5,
+     "e": 340.64,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "și",
+     "s": 340.64,
+     "e": 340.78,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "generația",
+     "s": 340.78,
+     "e": 341.26,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "mea,",
+     "s": 341.26,
+     "e": 341.46,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "sau",
+     "s": 341.5,
+     "e": 341.62,
+     "p": 0.954,
+     "unsure": false
+    },
+    {
+     "w": "generația",
+     "s": 341.62,
+     "e": 342.08,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "mea",
+     "s": 342.08,
+     "e": 342.22,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 342.22,
+     "e": 342.34,
+     "p": 0.699,
+     "unsure": false
+    },
+    {
+     "w": "zic,",
+     "s": 342.34,
+     "e": 342.52,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "a",
+     "s": 342.52,
+     "e": 342.78,
+     "p": 0.744,
+     "unsure": false
+    },
+    {
+     "w": "cam",
+     "s": 342.78,
+     "e": 342.98,
+     "p": 0.985,
+     "unsure": false
+    },
+    {
+     "w": "avut",
+     "s": 342.98,
+     "e": 343.38,
+     "p": 1.0,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 343.38,
+   "e": 349.36,
+   "text": "Dar generația voastră eu nu cred că are suficiente modele la vârful societății noastre la care să raportez",
+   "avg_logprob": -0.087,
+   "no_speech_prob": 0.27,
+   "words": [
+    {
+     "w": "Dar",
+     "s": 343.38,
+     "e": 344.24,
+     "p": 0.992,
+     "unsure": false
+    },
+    {
+     "w": "generația",
+     "s": 344.24,
+     "e": 344.6,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "voastră",
+     "s": 344.6,
+     "e": 344.82,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "eu",
+     "s": 344.82,
+     "e": 344.92,
+     "p": 0.581,
+     "unsure": true
+    },
+    {
+     "w": "nu",
+     "s": 344.92,
+     "e": 345.0,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "cred",
+     "s": 345.0,
+     "e": 345.2,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "că",
+     "s": 345.2,
+     "e": 345.3,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "are",
+     "s": 345.3,
+     "e": 345.5,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "suficiente",
+     "s": 345.5,
+     "e": 346.38,
+     "p": 0.995,
+     "unsure": false
+    },
+    {
+     "w": "modele",
+     "s": 346.38,
+     "e": 347.04,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "la",
+     "s": 347.04,
+     "e": 347.18,
+     "p": 0.97,
+     "unsure": false
+    },
+    {
+     "w": "vârful",
+     "s": 347.18,
+     "e": 347.66,
+     "p": 0.994,
+     "unsure": false
+    },
+    {
+     "w": "societății",
+     "s": 347.66,
+     "e": 348.16,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "noastre",
+     "s": 348.16,
+     "e": 348.44,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "la",
+     "s": 348.44,
+     "e": 348.56,
+     "p": 0.985,
+     "unsure": false
+    },
+    {
+     "w": "care",
+     "s": 348.56,
+     "e": 348.7,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 348.7,
+     "e": 348.84,
+     "p": 0.964,
+     "unsure": false
+    },
+    {
+     "w": "raportez",
+     "s": 348.84,
+     "e": 349.36,
+     "p": 0.663,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 349.76,
+   "e": 353.72,
+   "text": "Pentru că scara valorilor în spectru politic sau social s-a inversat.",
+   "avg_logprob": -0.118,
+   "no_speech_prob": 0.262,
+   "words": [
+    {
+     "w": "Pentru",
+     "s": 349.76,
+     "e": 350.16,
+     "p": 0.505,
+     "unsure": true
+    },
+    {
+     "w": "că",
+     "s": 350.16,
+     "e": 350.28,
+     "p": 0.901,
+     "unsure": false
+    },
+    {
+     "w": "scara",
+     "s": 350.28,
+     "e": 350.7,
+     "p": 0.98,
+     "unsure": false
+    },
+    {
+     "w": "valorilor",
+     "s": 350.7,
+     "e": 351.28,
+     "p": 0.997,
+     "unsure": false
+    },
+    {
+     "w": "în",
+     "s": 351.28,
+     "e": 351.66,
+     "p": 0.956,
+     "unsure": false
+    },
+    {
+     "w": "spectru",
+     "s": 351.66,
+     "e": 351.98,
+     "p": 0.912,
+     "unsure": false
+    },
+    {
+     "w": "politic",
+     "s": 351.98,
+     "e": 352.32,
+     "p": 0.982,
+     "unsure": false
+    },
+    {
+     "w": "sau",
+     "s": 352.32,
+     "e": 352.62,
+     "p": 0.992,
+     "unsure": false
+    },
+    {
+     "w": "social",
+     "s": 352.62,
+     "e": 352.9,
+     "p": 0.997,
+     "unsure": false
+    },
+    {
+     "w": "s",
+     "s": 352.9,
+     "e": 353.22,
+     "p": 0.974,
+     "unsure": false
+    },
+    {
+     "w": "-a",
+     "s": 353.22,
+     "e": 353.24,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "inversat.",
+     "s": 353.24,
+     "e": 353.72,
+     "p": 0.998,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 354.46,
+   "e": 359.86,
+   "text": "Pentru mine, modelul suprem care mi-a ghidat pașii în a trece prutul la un moment dat a fost Grigore Vieru,",
+   "avg_logprob": -0.118,
+   "no_speech_prob": 0.262,
+   "words": [
+    {
+     "w": "Pentru",
+     "s": 354.46,
+     "e": 354.86,
+     "p": 0.993,
+     "unsure": false
+    },
+    {
+     "w": "mine,",
+     "s": 354.86,
+     "e": 355.06,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "modelul",
+     "s": 355.06,
+     "e": 355.5,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "suprem",
+     "s": 355.5,
+     "e": 355.76,
+     "p": 0.988,
+     "unsure": false
+    },
+    {
+     "w": "care",
+     "s": 355.76,
+     "e": 356.08,
+     "p": 0.972,
+     "unsure": false
+    },
+    {
+     "w": "mi",
+     "s": 356.08,
+     "e": 356.3,
+     "p": 0.986,
+     "unsure": false
+    },
+    {
+     "w": "-a",
+     "s": 356.3,
+     "e": 356.38,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "ghidat",
+     "s": 356.38,
+     "e": 356.7,
+     "p": 0.994,
+     "unsure": false
+    },
+    {
+     "w": "pașii",
+     "s": 356.7,
+     "e": 357.12,
+     "p": 0.985,
+     "unsure": false
+    },
+    {
+     "w": "în",
+     "s": 357.12,
+     "e": 357.3,
+     "p": 0.975,
+     "unsure": false
+    },
+    {
+     "w": "a",
+     "s": 357.3,
+     "e": 357.88,
+     "p": 0.985,
+     "unsure": false
+    },
+    {
+     "w": "trece",
+     "s": 357.88,
+     "e": 358.2,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "prutul",
+     "s": 358.2,
+     "e": 358.56,
+     "p": 0.852,
+     "unsure": false
+    },
+    {
+     "w": "la",
+     "s": 358.56,
+     "e": 358.66,
+     "p": 0.854,
+     "unsure": false
+    },
+    {
+     "w": "un",
+     "s": 358.66,
+     "e": 358.68,
+     "p": 0.983,
+     "unsure": false
+    },
+    {
+     "w": "moment",
+     "s": 358.68,
+     "e": 358.82,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "dat",
+     "s": 358.82,
+     "e": 358.96,
+     "p": 0.996,
+     "unsure": false
+    },
+    {
+     "w": "a",
+     "s": 358.96,
+     "e": 359.04,
+     "p": 0.783,
+     "unsure": false
+    },
+    {
+     "w": "fost",
+     "s": 359.04,
+     "e": 359.18,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "Grigore",
+     "s": 359.18,
+     "e": 359.46,
+     "p": 0.941,
+     "unsure": false
+    },
+    {
+     "w": "Vieru,",
+     "s": 359.46,
+     "e": 359.86,
+     "p": 0.913,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 359.88,
+   "e": 363.68,
+   "text": "pe care l-am prins în viață și am avut ocazia să stau de vorbă de foarte multe ori cu el.",
+   "avg_logprob": -0.118,
+   "no_speech_prob": 0.262,
+   "words": [
+    {
+     "w": "pe",
+     "s": 359.88,
+     "e": 360.22,
+     "p": 0.994,
+     "unsure": false
+    },
+    {
+     "w": "care",
+     "s": 360.22,
+     "e": 360.36,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "l",
+     "s": 360.36,
+     "e": 360.5,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "-am",
+     "s": 360.5,
+     "e": 360.56,
+     "p": 0.986,
+     "unsure": false
+    },
+    {
+     "w": "prins",
+     "s": 360.56,
+     "e": 360.76,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "în",
+     "s": 360.76,
+     "e": 360.88,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "viață",
+     "s": 360.88,
+     "e": 361.26,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "și",
+     "s": 361.26,
+     "e": 361.66,
+     "p": 0.52,
+     "unsure": true
+    },
+    {
+     "w": "am",
+     "s": 361.66,
+     "e": 361.76,
+     "p": 0.986,
+     "unsure": false
+    },
+    {
+     "w": "avut",
+     "s": 361.76,
+     "e": 361.9,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "ocazia",
+     "s": 361.9,
+     "e": 362.28,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 362.28,
+     "e": 362.38,
+     "p": 0.997,
+     "unsure": false
+    },
+    {
+     "w": "stau",
+     "s": 362.38,
+     "e": 362.6,
+     "p": 0.996,
+     "unsure": false
+    },
+    {
+     "w": "de",
+     "s": 362.6,
+     "e": 362.7,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "vorbă",
+     "s": 362.7,
+     "e": 362.9,
+     "p": 0.974,
+     "unsure": false
+    },
+    {
+     "w": "de",
+     "s": 362.9,
+     "e": 362.96,
+     "p": 0.943,
+     "unsure": false
+    },
+    {
+     "w": "foarte",
+     "s": 362.96,
+     "e": 363.14,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "multe",
+     "s": 363.14,
+     "e": 363.44,
+     "p": 0.995,
+     "unsure": false
+    },
+    {
+     "w": "ori",
+     "s": 363.44,
+     "e": 363.48,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "cu",
+     "s": 363.48,
+     "e": 363.56,
+     "p": 0.992,
+     "unsure": false
+    },
+    {
+     "w": "el.",
+     "s": 363.56,
+     "e": 363.68,
+     "p": 0.993,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 364.5,
+   "e": 370.58,
+   "text": "Eu nu știu dacă voi aveți un tip de ăsta de model, că în mediul încă o dată public nu cred că puteți să găsiți.",
+   "avg_logprob": -0.118,
+   "no_speech_prob": 0.262,
+   "words": [
+    {
+     "w": "Eu",
+     "s": 364.5,
+     "e": 364.9,
+     "p": 0.978,
+     "unsure": false
+    },
+    {
+     "w": "nu",
+     "s": 364.9,
+     "e": 365.02,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "știu",
+     "s": 365.02,
+     "e": 365.14,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "dacă",
+     "s": 365.14,
+     "e": 365.28,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "voi",
+     "s": 365.28,
+     "e": 365.46,
+     "p": 0.964,
+     "unsure": false
+    },
+    {
+     "w": "aveți",
+     "s": 365.46,
+     "e": 365.7,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "un",
+     "s": 365.7,
+     "e": 365.86,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "tip",
+     "s": 365.86,
+     "e": 366.1,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "de",
+     "s": 366.1,
+     "e": 366.26,
+     "p": 0.947,
+     "unsure": false
+    },
+    {
+     "w": "ăsta",
+     "s": 366.26,
+     "e": 366.42,
+     "p": 0.863,
+     "unsure": false
+    },
+    {
+     "w": "de",
+     "s": 366.42,
+     "e": 366.56,
+     "p": 0.988,
+     "unsure": false
+    },
+    {
+     "w": "model,",
+     "s": 366.56,
+     "e": 366.86,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "că",
+     "s": 366.98,
+     "e": 367.9,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "în",
+     "s": 367.9,
+     "e": 368.22,
+     "p": 0.991,
+     "unsure": false
+    },
+    {
+     "w": "mediul",
+     "s": 368.22,
+     "e": 368.76,
+     "p": 0.989,
+     "unsure": false
+    },
+    {
+     "w": "încă",
+     "s": 368.76,
+     "e": 368.88,
+     "p": 0.743,
+     "unsure": false
+    },
+    {
+     "w": "o",
+     "s": 368.88,
+     "e": 368.96,
+     "p": 0.917,
+     "unsure": false
+    },
+    {
+     "w": "dată",
+     "s": 368.96,
+     "e": 369.06,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "public",
+     "s": 369.06,
+     "e": 369.32,
+     "p": 0.996,
+     "unsure": false
+    },
+    {
+     "w": "nu",
+     "s": 369.32,
+     "e": 369.52,
+     "p": 0.996,
+     "unsure": false
+    },
+    {
+     "w": "cred",
+     "s": 369.52,
+     "e": 369.68,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "că",
+     "s": 369.68,
+     "e": 369.84,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "puteți",
+     "s": 369.84,
+     "e": 370.14,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 370.14,
+     "e": 370.24,
+     "p": 0.995,
+     "unsure": false
+    },
+    {
+     "w": "găsiți.",
+     "s": 370.24,
+     "e": 370.58,
+     "p": 0.996,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 371.08,
+   "e": 377.14,
+   "text": "Eu cred că modul în care o comunitate este guvernată la nivel abstract, de principiu sau cu proceduri,",
+   "avg_logprob": -0.118,
+   "no_speech_prob": 0.262,
+   "words": [
+    {
+     "w": "Eu",
+     "s": 371.08,
+     "e": 371.48,
+     "p": 0.997,
+     "unsure": false
+    },
+    {
+     "w": "cred",
+     "s": 371.48,
+     "e": 371.68,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "că",
+     "s": 371.68,
+     "e": 371.8,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "modul",
+     "s": 371.8,
+     "e": 372.18,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "în",
+     "s": 372.18,
+     "e": 372.24,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "care",
+     "s": 372.24,
+     "e": 372.38,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "o",
+     "s": 372.38,
+     "e": 372.62,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "comunitate",
+     "s": 372.62,
+     "e": 373.06,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "este",
+     "s": 373.06,
+     "e": 373.3,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "guvernată",
+     "s": 373.3,
+     "e": 374.0,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "la",
+     "s": 374.0,
+     "e": 374.22,
+     "p": 0.984,
+     "unsure": false
+    },
+    {
+     "w": "nivel",
+     "s": 374.22,
+     "e": 374.42,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "abstract,",
+     "s": 374.42,
+     "e": 374.76,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "de",
+     "s": 374.88,
+     "e": 375.02,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "principiu",
+     "s": 375.02,
+     "e": 375.54,
+     "p": 0.987,
+     "unsure": false
+    },
+    {
+     "w": "sau",
+     "s": 375.54,
+     "e": 375.7,
+     "p": 0.98,
+     "unsure": false
+    },
+    {
+     "w": "cu",
+     "s": 375.7,
+     "e": 376.16,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "proceduri,",
+     "s": 376.16,
+     "e": 377.14,
+     "p": 0.999,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 377.14,
+   "e": 379.24,
+   "text": "ține și de modul în care noi găsim",
+   "avg_logprob": -0.142,
+   "no_speech_prob": 0.109,
+   "words": [
+    {
+     "w": "ține",
+     "s": 377.14,
+     "e": 377.66,
+     "p": 0.893,
+     "unsure": false
+    },
+    {
+     "w": "și",
+     "s": 377.66,
+     "e": 377.72,
+     "p": 0.997,
+     "unsure": false
+    },
+    {
+     "w": "de",
+     "s": 377.72,
+     "e": 377.86,
+     "p": 0.997,
+     "unsure": false
+    },
+    {
+     "w": "modul",
+     "s": 377.86,
+     "e": 378.12,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "în",
+     "s": 378.12,
+     "e": 378.2,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "care",
+     "s": 378.2,
+     "e": 378.3,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "noi",
+     "s": 378.3,
+     "e": 378.84,
+     "p": 0.993,
+     "unsure": false
+    },
+    {
+     "w": "găsim",
+     "s": 378.84,
+     "e": 379.24,
+     "p": 1.0,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 379.24,
+   "e": 381.1,
+   "text": "și ne raportăm la niște modele",
+   "avg_logprob": -0.142,
+   "no_speech_prob": 0.109,
+   "words": [
+    {
+     "w": "și",
+     "s": 379.24,
+     "e": 379.42,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "ne",
+     "s": 379.42,
+     "e": 379.52,
+     "p": 0.997,
+     "unsure": false
+    },
+    {
+     "w": "raportăm",
+     "s": 379.52,
+     "e": 380.04,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "la",
+     "s": 380.04,
+     "e": 380.38,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "niște",
+     "s": 380.38,
+     "e": 380.64,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "modele",
+     "s": 380.64,
+     "e": 381.1,
+     "p": 0.999,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 381.1,
+   "e": 383.06,
+   "text": "care ne inspiră și după care",
+   "avg_logprob": -0.142,
+   "no_speech_prob": 0.109,
+   "words": [
+    {
+     "w": "care",
+     "s": 381.1,
+     "e": 381.26,
+     "p": 0.996,
+     "unsure": false
+    },
+    {
+     "w": "ne",
+     "s": 381.26,
+     "e": 381.9,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "inspiră",
+     "s": 381.9,
+     "e": 382.48,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "și",
+     "s": 382.48,
+     "e": 382.58,
+     "p": 0.997,
+     "unsure": false
+    },
+    {
+     "w": "după",
+     "s": 382.58,
+     "e": 382.82,
+     "p": 0.996,
+     "unsure": false
+    },
+    {
+     "w": "care",
+     "s": 382.82,
+     "e": 383.06,
+     "p": 0.999,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 383.06,
+   "e": 385.22,
+   "text": "încercăm să ne construim și noi valurile.",
+   "avg_logprob": -0.142,
+   "no_speech_prob": 0.109,
+   "words": [
+    {
+     "w": "încercăm",
+     "s": 383.06,
+     "e": 383.48,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 383.48,
+     "e": 383.66,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "ne",
+     "s": 383.66,
+     "e": 384.18,
+     "p": 0.967,
+     "unsure": false
+    },
+    {
+     "w": "construim",
+     "s": 384.18,
+     "e": 384.58,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "și",
+     "s": 384.58,
+     "e": 384.66,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "noi",
+     "s": 384.66,
+     "e": 384.8,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "valurile.",
+     "s": 384.8,
+     "e": 385.22,
+     "p": 0.738,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 391.23,
+   "e": 392.01,
+   "text": "În pauză!",
+   "avg_logprob": -0.142,
+   "no_speech_prob": 0.109,
+   "words": [
+    {
+     "w": "În",
+     "s": 391.23,
+     "e": 391.75,
+     "p": 0.931,
+     "unsure": false
+    },
+    {
+     "w": "pauză!",
+     "s": 391.75,
+     "e": 392.01,
+     "p": 0.985,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 418.78,
+   "e": 425.42,
+   "text": "Vreți să schimbi și ce ați vrut să fie schimbat pentru voi în momentul în care ați început să fiți conștiente de lucrurile care se întâmplă în jurul vostru",
+   "avg_logprob": -0.244,
+   "no_speech_prob": 0.396,
+   "words": [
+    {
+     "w": "Vreți",
+     "s": 418.78,
+     "e": 418.8,
+     "p": 0.314,
+     "unsure": true
+    },
+    {
+     "w": "să",
+     "s": 418.8,
+     "e": 418.94,
+     "p": 0.917,
+     "unsure": false
+    },
+    {
+     "w": "schimbi",
+     "s": 418.94,
+     "e": 419.26,
+     "p": 0.949,
+     "unsure": false
+    },
+    {
+     "w": "și",
+     "s": 419.26,
+     "e": 419.38,
+     "p": 0.582,
+     "unsure": true
+    },
+    {
+     "w": "ce",
+     "s": 419.38,
+     "e": 419.52,
+     "p": 0.433,
+     "unsure": true
+    },
+    {
+     "w": "ați",
+     "s": 419.52,
+     "e": 419.64,
+     "p": 0.794,
+     "unsure": false
+    },
+    {
+     "w": "vrut",
+     "s": 419.64,
+     "e": 419.94,
+     "p": 0.785,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 419.94,
+     "e": 420.04,
+     "p": 0.982,
+     "unsure": false
+    },
+    {
+     "w": "fie",
+     "s": 420.04,
+     "e": 420.26,
+     "p": 0.996,
+     "unsure": false
+    },
+    {
+     "w": "schimbat",
+     "s": 420.26,
+     "e": 420.6,
+     "p": 0.989,
+     "unsure": false
+    },
+    {
+     "w": "pentru",
+     "s": 420.6,
+     "e": 420.8,
+     "p": 0.444,
+     "unsure": true
+    },
+    {
+     "w": "voi",
+     "s": 420.8,
+     "e": 421.14,
+     "p": 0.996,
+     "unsure": false
+    },
+    {
+     "w": "în",
+     "s": 421.14,
+     "e": 421.26,
+     "p": 0.575,
+     "unsure": true
+    },
+    {
+     "w": "momentul",
+     "s": 421.26,
+     "e": 421.56,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "în",
+     "s": 421.56,
+     "e": 421.66,
+     "p": 0.98,
+     "unsure": false
+    },
+    {
+     "w": "care",
+     "s": 421.66,
+     "e": 421.72,
+     "p": 0.996,
+     "unsure": false
+    },
+    {
+     "w": "ați",
+     "s": 421.72,
+     "e": 422.26,
+     "p": 0.994,
+     "unsure": false
+    },
+    {
+     "w": "început",
+     "s": 422.26,
+     "e": 422.58,
+     "p": 0.996,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 422.58,
+     "e": 422.68,
+     "p": 0.985,
+     "unsure": false
+    },
+    {
+     "w": "fiți",
+     "s": 422.68,
+     "e": 423.06,
+     "p": 0.969,
+     "unsure": false
+    },
+    {
+     "w": "conștiente",
+     "s": 423.06,
+     "e": 423.66,
+     "p": 0.853,
+     "unsure": false
+    },
+    {
+     "w": "de",
+     "s": 423.66,
+     "e": 423.86,
+     "p": 0.591,
+     "unsure": true
+    },
+    {
+     "w": "lucrurile",
+     "s": 423.86,
+     "e": 424.1,
+     "p": 0.886,
+     "unsure": false
+    },
+    {
+     "w": "care",
+     "s": 424.1,
+     "e": 424.26,
+     "p": 0.92,
+     "unsure": false
+    },
+    {
+     "w": "se",
+     "s": 424.26,
+     "e": 424.42,
+     "p": 0.302,
+     "unsure": true
+    },
+    {
+     "w": "întâmplă",
+     "s": 424.42,
+     "e": 424.76,
+     "p": 0.984,
+     "unsure": false
+    },
+    {
+     "w": "în",
+     "s": 424.76,
+     "e": 424.8,
+     "p": 0.984,
+     "unsure": false
+    },
+    {
+     "w": "jurul",
+     "s": 424.8,
+     "e": 425.06,
+     "p": 0.997,
+     "unsure": false
+    },
+    {
+     "w": "vostru",
+     "s": 425.06,
+     "e": 425.42,
+     "p": 0.985,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 425.42,
+   "e": 431.56,
+   "text": "și în momentul în care ați deschis că și eu vreau să fac parte din schimbarea asta, să ajut studenții, să ajut tinerii, să ajut elevii,",
+   "avg_logprob": -0.244,
+   "no_speech_prob": 0.396,
+   "words": [
+    {
+     "w": "și",
+     "s": 425.42,
+     "e": 425.72,
+     "p": 0.719,
+     "unsure": false
+    },
+    {
+     "w": "în",
+     "s": 425.72,
+     "e": 425.84,
+     "p": 0.937,
+     "unsure": false
+    },
+    {
+     "w": "momentul",
+     "s": 425.84,
+     "e": 426.16,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "în",
+     "s": 426.16,
+     "e": 426.22,
+     "p": 0.996,
+     "unsure": false
+    },
+    {
+     "w": "care",
+     "s": 426.22,
+     "e": 426.32,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "ați",
+     "s": 426.32,
+     "e": 426.44,
+     "p": 0.995,
+     "unsure": false
+    },
+    {
+     "w": "deschis",
+     "s": 426.44,
+     "e": 426.84,
+     "p": 0.701,
+     "unsure": false
+    },
+    {
+     "w": "că",
+     "s": 426.84,
+     "e": 426.9,
+     "p": 0.989,
+     "unsure": false
+    },
+    {
+     "w": "și",
+     "s": 426.9,
+     "e": 427.08,
+     "p": 0.976,
+     "unsure": false
+    },
+    {
+     "w": "eu",
+     "s": 427.08,
+     "e": 427.24,
+     "p": 0.994,
+     "unsure": false
+    },
+    {
+     "w": "vreau",
+     "s": 427.24,
+     "e": 427.4,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 427.4,
+     "e": 427.48,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "fac",
+     "s": 427.48,
+     "e": 427.68,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "parte",
+     "s": 427.68,
+     "e": 427.92,
+     "p": 0.921,
+     "unsure": false
+    },
+    {
+     "w": "din",
+     "s": 427.92,
+     "e": 428.16,
+     "p": 0.991,
+     "unsure": false
+    },
+    {
+     "w": "schimbarea",
+     "s": 428.16,
+     "e": 429.0,
+     "p": 0.986,
+     "unsure": false
+    },
+    {
+     "w": "asta,",
+     "s": 429.0,
+     "e": 429.26,
+     "p": 0.979,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 429.3,
+     "e": 429.44,
+     "p": 0.735,
+     "unsure": false
+    },
+    {
+     "w": "ajut",
+     "s": 429.44,
+     "e": 429.62,
+     "p": 0.808,
+     "unsure": false
+    },
+    {
+     "w": "studenții,",
+     "s": 429.62,
+     "e": 430.06,
+     "p": 0.807,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 430.18,
+     "e": 430.22,
+     "p": 0.995,
+     "unsure": false
+    },
+    {
+     "w": "ajut",
+     "s": 430.22,
+     "e": 430.4,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "tinerii,",
+     "s": 430.4,
+     "e": 430.78,
+     "p": 0.796,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 430.84,
+     "e": 430.86,
+     "p": 0.993,
+     "unsure": false
+    },
+    {
+     "w": "ajut",
+     "s": 430.86,
+     "e": 431.04,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "elevii,",
+     "s": 431.04,
+     "e": 431.56,
+     "p": 0.981,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 431.56,
+   "e": 433.1,
+   "text": "vreau să facem această schimbare.",
+   "avg_logprob": -0.244,
+   "no_speech_prob": 0.396,
+   "words": [
+    {
+     "w": "vreau",
+     "s": 431.56,
+     "e": 431.96,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 431.96,
+     "e": 432.04,
+     "p": 0.996,
+     "unsure": false
+    },
+    {
+     "w": "facem",
+     "s": 432.04,
+     "e": 432.38,
+     "p": 0.384,
+     "unsure": true
+    },
+    {
+     "w": "această",
+     "s": 432.38,
+     "e": 432.58,
+     "p": 0.892,
+     "unsure": false
+    },
+    {
+     "w": "schimbare.",
+     "s": 432.58,
+     "e": 433.1,
+     "p": 0.998,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 433.18,
+   "e": 437.72,
+   "text": "Pentru că e important să avem oameni care îi doresc să facă asta, e important să facem acest lucru, să ne dăm reparte",
+   "avg_logprob": -0.244,
+   "no_speech_prob": 0.396,
+   "words": [
+    {
+     "w": "Pentru",
+     "s": 433.18,
+     "e": 433.52,
+     "p": 0.982,
+     "unsure": false
+    },
+    {
+     "w": "că",
+     "s": 433.52,
+     "e": 433.62,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "e",
+     "s": 433.62,
+     "e": 433.68,
+     "p": 0.954,
+     "unsure": false
+    },
+    {
+     "w": "important",
+     "s": 433.68,
+     "e": 433.94,
+     "p": 0.998,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 433.94,
+     "e": 434.18,
+     "p": 0.935,
+     "unsure": false
+    },
+    {
+     "w": "avem",
+     "s": 434.18,
+     "e": 434.4,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "oameni",
+     "s": 434.4,
+     "e": 434.62,
+     "p": 0.985,
+     "unsure": false
+    },
+    {
+     "w": "care",
+     "s": 434.62,
+     "e": 434.74,
+     "p": 0.996,
+     "unsure": false
+    },
+    {
+     "w": "îi",
+     "s": 434.74,
+     "e": 434.88,
+     "p": 0.425,
+     "unsure": true
+    },
+    {
+     "w": "doresc",
+     "s": 434.88,
+     "e": 435.12,
+     "p": 0.991,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 435.12,
+     "e": 435.14,
+     "p": 0.994,
+     "unsure": false
+    },
+    {
+     "w": "facă",
+     "s": 435.14,
+     "e": 435.44,
+     "p": 0.988,
+     "unsure": false
+    },
+    {
+     "w": "asta,",
+     "s": 435.44,
+     "e": 435.58,
+     "p": 0.86,
+     "unsure": false
+    },
+    {
+     "w": "e",
+     "s": 435.6,
+     "e": 435.68,
+     "p": 0.99,
+     "unsure": false
+    },
+    {
+     "w": "important",
+     "s": 435.68,
+     "e": 435.94,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 435.94,
+     "e": 436.2,
+     "p": 0.991,
+     "unsure": false
+    },
+    {
+     "w": "facem",
+     "s": 436.2,
+     "e": 436.48,
+     "p": 0.993,
+     "unsure": false
+    },
+    {
+     "w": "acest",
+     "s": 436.48,
+     "e": 436.86,
+     "p": 0.212,
+     "unsure": true
+    },
+    {
+     "w": "lucru,",
+     "s": 436.86,
+     "e": 436.88,
+     "p": 0.892,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 436.88,
+     "e": 436.92,
+     "p": 0.933,
+     "unsure": false
+    },
+    {
+     "w": "ne",
+     "s": 436.92,
+     "e": 437.06,
+     "p": 0.461,
+     "unsure": true
+    },
+    {
+     "w": "dăm",
+     "s": 437.06,
+     "e": 437.26,
+     "p": 0.746,
+     "unsure": false
+    },
+    {
+     "w": "reparte",
+     "s": 437.26,
+     "e": 437.72,
+     "p": 0.269,
+     "unsure": true
+    }
+   ]
+  },
+  {
+   "s": 437.72,
+   "e": 442.98,
+   "text": "și cred că toți care suntem aici vrem să facem un lucru bun și lucruri bune la tot timpul să lucrăm doar împreună.",
+   "avg_logprob": -0.244,
+   "no_speech_prob": 0.396,
+   "words": [
+    {
+     "w": "și",
+     "s": 437.72,
+     "e": 438.14,
+     "p": 0.923,
+     "unsure": false
+    },
+    {
+     "w": "cred",
+     "s": 438.14,
+     "e": 438.32,
+     "p": 0.98,
+     "unsure": false
+    },
+    {
+     "w": "că",
+     "s": 438.32,
+     "e": 438.46,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "toți",
+     "s": 438.46,
+     "e": 438.66,
+     "p": 0.983,
+     "unsure": false
+    },
+    {
+     "w": "care",
+     "s": 438.66,
+     "e": 438.82,
+     "p": 0.942,
+     "unsure": false
+    },
+    {
+     "w": "suntem",
+     "s": 438.82,
+     "e": 439.14,
+     "p": 0.996,
+     "unsure": false
+    },
+    {
+     "w": "aici",
+     "s": 439.14,
+     "e": 439.34,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "vrem",
+     "s": 439.34,
+     "e": 439.62,
+     "p": 0.988,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 439.62,
+     "e": 439.74,
+     "p": 1.0,
+     "unsure": false
+    },
+    {
+     "w": "facem",
+     "s": 439.74,
+     "e": 440.06,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "un",
+     "s": 440.06,
+     "e": 440.16,
+     "p": 0.985,
+     "unsure": false
+    },
+    {
+     "w": "lucru",
+     "s": 440.16,
+     "e": 440.44,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "bun",
+     "s": 440.44,
+     "e": 440.68,
+     "p": 0.999,
+     "unsure": false
+    },
+    {
+     "w": "și",
+     "s": 440.68,
+     "e": 441.1,
+     "p": 0.989,
+     "unsure": false
+    },
+    {
+     "w": "lucruri",
+     "s": 441.1,
+     "e": 441.42,
+     "p": 0.747,
+     "unsure": false
+    },
+    {
+     "w": "bune",
+     "s": 441.42,
+     "e": 441.64,
+     "p": 0.996,
+     "unsure": false
+    },
+    {
+     "w": "la",
+     "s": 441.64,
+     "e": 441.74,
+     "p": 0.519,
+     "unsure": true
+    },
+    {
+     "w": "tot",
+     "s": 441.74,
+     "e": 441.88,
+     "p": 0.142,
+     "unsure": true
+    },
+    {
+     "w": "timpul",
+     "s": 441.88,
+     "e": 442.06,
+     "p": 0.792,
+     "unsure": false
+    },
+    {
+     "w": "să",
+     "s": 442.06,
+     "e": 442.18,
+     "p": 0.442,
+     "unsure": true
+    },
+    {
+     "w": "lucrăm",
+     "s": 442.18,
+     "e": 442.4,
+     "p": 0.596,
+     "unsure": true
+    },
+    {
+     "w": "doar",
+     "s": 442.4,
+     "e": 442.6,
+     "p": 0.969,
+     "unsure": false
+    },
+    {
+     "w": "împreună.",
+     "s": 442.6,
+     "e": 442.98,
+     "p": 0.997,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "s": 443.62,
+   "e": 444.82,
+   "text": "Mulțumim ca toți ați făcut de noi!",
+   "avg_logprob": -0.244,
+   "no_speech_prob": 0.396,
+   "words": [
+    {
+     "w": "Mulțumim",
+     "s": 443.62,
+     "e": 444.0,
+     "p": 0.988,
+     "unsure": false
+    },
+    {
+     "w": "ca",
+     "s": 444.0,
+     "e": 444.1,
+     "p": 0.456,
+     "unsure": true
+    },
+    {
+     "w": "toți",
+     "s": 444.1,
+     "e": 444.36,
+     "p": 0.675,
+     "unsure": false
+    },
+    {
+     "w": "ați",
+     "s": 444.36,
+     "e": 444.52,
+     "p": 0.563,
+     "unsure": true
+    },
+    {
+     "w": "făcut",
+     "s": 444.52,
+     "e": 444.62,
+     "p": 0.653,
+     "unsure": false
+    },
+    {
+     "w": "de",
+     "s": 444.62,
+     "e": 444.68,
+     "p": 0.811,
+     "unsure": false
+    },
+    {
+     "w": "noi!",
+     "s": 444.68,
+     "e": 444.82,
+     "p": 0.989,
+     "unsure": false
+    }
+   ]
+  }
+ ]
+}
