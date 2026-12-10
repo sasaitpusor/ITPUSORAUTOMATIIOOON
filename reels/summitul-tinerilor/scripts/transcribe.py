@@ -40,11 +40,15 @@ def main() -> None:
     ap.add_argument("--model", default="large-v3")
     ap.add_argument("--threads", type=int, default=4)
     ap.add_argument("--batch", type=int, default=0, help="batch_size pentru BatchedInferencePipeline (0 = fără)")
-    ap.add_argument("--prompt", default="Summitul Tinerilor, voluntariat, Alba Iulia. Bună, mulțumim, știți, să ne gândim.")
+    ap.add_argument("--prompt", default=None, help="initial_prompt (implicit niciunul: în pauze Whisper îl poate repeta)")
+    ap.add_argument("--start", type=float, default=0.0, help="secunda de început; timpii rămân în timpul sursei")
+    ap.add_argument("--end", type=float, default=None)
     args = ap.parse_args()
 
     t0 = time.time()
     audio = decode(args.src)
+    a, b = int(args.start * SR), (int(args.end * SR) if args.end else len(audio))
+    audio, off = audio[a:b], args.start
     print(f"decodat {len(audio)/SR:.1f}s în {time.time()-t0:.0f}s", file=sys.stderr)
 
     model = WhisperModel(args.model, device="cpu", compute_type="int8", cpu_threads=args.threads)
@@ -55,17 +59,17 @@ def main() -> None:
     else:
         segments, info = model.transcribe(audio, **kw)
 
-    out = {"source": args.src, "duration": len(audio) / SR, "language": info.language, "segments": []}
+    out = {"source": args.src, "start": off, "duration": len(audio) / SR, "language": info.language, "segments": []}
     lines = []
     for seg in segments:
-        words = [{"w": w.word.strip(), "s": round(float(w.start), 3), "e": round(float(w.end), 3),
+        words = [{"w": w.word.strip(), "s": round(float(w.start) + off, 3), "e": round(float(w.end) + off, 3),
                   "p": round(float(w.probability), 3), "unsure": bool(w.probability < UNSURE_P)}
                  for w in (seg.words or [])]
-        out["segments"].append({"s": round(float(seg.start), 3), "e": round(float(seg.end), 3), "text": seg.text.strip(),
+        out["segments"].append({"s": round(float(seg.start) + off, 3), "e": round(float(seg.end) + off, 3), "text": seg.text.strip(),
                                 "avg_logprob": round(float(seg.avg_logprob), 3),
                                 "no_speech_prob": round(float(seg.no_speech_prob), 3), "words": words})
         txt = " ".join(f"[[{w['w']}]]" if w["unsure"] else w["w"] for w in words)
-        line = f"{fmt(seg.start)}–{fmt(seg.end)}  {txt}"
+        line = f"{fmt(seg.start + off)}–{fmt(seg.end + off)}  {txt}"
         lines.append(line)
         print(line, file=sys.stderr, flush=True)
         with open(args.out + ".partial.jsonl", "a", encoding="utf-8") as f:
