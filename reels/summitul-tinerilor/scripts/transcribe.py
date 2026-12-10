@@ -15,7 +15,7 @@ import sys
 import time
 
 import numpy as np
-from faster_whisper import WhisperModel
+from faster_whisper import BatchedInferencePipeline, WhisperModel
 
 SR = 16000
 UNSURE_P = 0.6
@@ -39,6 +39,7 @@ def main() -> None:
     ap.add_argument("out")
     ap.add_argument("--model", default="large-v3")
     ap.add_argument("--threads", type=int, default=4)
+    ap.add_argument("--batch", type=int, default=0, help="batch_size pentru BatchedInferencePipeline (0 = fără)")
     ap.add_argument("--prompt", default="Summitul Tinerilor, voluntariat, Alba Iulia. Bună, mulțumim, știți, să ne gândim.")
     args = ap.parse_args()
 
@@ -47,10 +48,12 @@ def main() -> None:
     print(f"decodat {len(audio)/SR:.1f}s în {time.time()-t0:.0f}s", file=sys.stderr)
 
     model = WhisperModel(args.model, device="cpu", compute_type="int8", cpu_threads=args.threads)
-    segments, info = model.transcribe(
-        audio, language="ro", beam_size=5, word_timestamps=True, vad_filter=True,
-        initial_prompt=args.prompt, condition_on_previous_text=False,
-    )
+    kw = dict(language="ro", beam_size=5, word_timestamps=True, vad_filter=True,
+              initial_prompt=args.prompt, condition_on_previous_text=False)
+    if args.batch:
+        segments, info = BatchedInferencePipeline(model=model).transcribe(audio, batch_size=args.batch, **kw)
+    else:
+        segments, info = model.transcribe(audio, **kw)
 
     out = {"source": args.src, "duration": len(audio) / SR, "language": info.language, "segments": []}
     lines = []
