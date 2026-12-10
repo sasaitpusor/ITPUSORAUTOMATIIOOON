@@ -58,15 +58,18 @@ def main() -> None:
     out = {"source": args.src, "duration": len(audio) / SR, "language": info.language, "segments": []}
     lines = []
     for seg in segments:
-        words = [{"w": w.word.strip(), "s": round(w.start, 3), "e": round(w.end, 3),
-                  "p": round(w.probability, 3), "unsure": w.probability < UNSURE_P} for w in (seg.words or [])]
-        out["segments"].append({"s": round(seg.start, 3), "e": round(seg.end, 3), "text": seg.text.strip(),
-                                "avg_logprob": round(seg.avg_logprob, 3),
-                                "no_speech_prob": round(seg.no_speech_prob, 3), "words": words})
+        words = [{"w": w.word.strip(), "s": round(float(w.start), 3), "e": round(float(w.end), 3),
+                  "p": round(float(w.probability), 3), "unsure": bool(w.probability < UNSURE_P)}
+                 for w in (seg.words or [])]
+        out["segments"].append({"s": round(float(seg.start), 3), "e": round(float(seg.end), 3), "text": seg.text.strip(),
+                                "avg_logprob": round(float(seg.avg_logprob), 3),
+                                "no_speech_prob": round(float(seg.no_speech_prob), 3), "words": words})
         txt = " ".join(f"[[{w['w']}]]" if w["unsure"] else w["w"] for w in words)
         line = f"{fmt(seg.start)}–{fmt(seg.end)}  {txt}"
         lines.append(line)
         print(line, file=sys.stderr, flush=True)
+        with open(args.out + ".partial.jsonl", "a", encoding="utf-8") as f:
+            f.write(json.dumps(out["segments"][-1], ensure_ascii=False) + "\n")
 
     with open(args.out, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
