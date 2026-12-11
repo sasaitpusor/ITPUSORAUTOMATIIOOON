@@ -89,6 +89,11 @@
  ],
  "fixes": [
   {
+   "near": 0.02,
+   "from": "primele",
+   "to": "Primele"
+  },
+  {
    "near": 7.0,
    "from": "liceni.",
    "to": "liceeni."

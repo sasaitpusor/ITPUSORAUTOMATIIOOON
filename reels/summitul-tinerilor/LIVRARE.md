@@ -1,0 +1,33 @@
+# Livrare — reels Summitul Tinerilor 11
+
+Toate: 1080×1920, 30 fps, H.264 (CRF 17) + AAC 320k, loudness −14 LUFS integrat (±0,2), true peak ≤ −2 dBTP.
+Video-urile nu sunt în repo (doar scripturile, specificațiile și codul Remotion).
+
+| # | Fișier | Durată | Vorbitor · sursă (tăieturi) | Hook | CTA | Verificare automată |
+|---|--------|--------|-----------------------------|------|-----|---------------------|
+| 1 | R1_tragedia_generatiei_v2.mp4 | 45,9 s | Mircea · clip 2: 3:41.9–4:30.6 (4 tăieturi) | „Una dintre cele mai mari tragedii ale generației voastre” | Când ai simțit ultima dată o comunitate offline? | 0 probleme |
+| 2 | R2_am_vrut_sa_renunt_v2.mp4 | 38,6 s | Mircea · clip 1: 8:35.2–10:12.4 (3 tăieturi) | „Am vrut să renunț vreo trei ori” | Trimite-l cuiva care se gândește să renunțe. | 0 probleme |
+| 3 | R3_primul_voluntariat_protest_v2.mp4 | 38,5 s | Mircea · clip 1: 10:22.6–11:01.2 (4 tăieturi) | Primul meu voluntariat: un protest | Ce ai schimba tu în orașul tău? | 1 acceptată: o subtitrare apare cu 0,32 s înaintea vocii (limita e 0,30 s) |
+| 4 | R4_cresti_cand_doare.mp4 | 42,4 s | Mircea · clip 1: 25:39.3–26:31.2 (3 tăieturi) | Crești doar când începe să doară | Salvează-l pentru ziua în care te doare. | 0 probleme |
+| 5 | R5_refuzam_orice_oportunitate_v2.mp4 | 41,8 s | Ale · clip 1: 6:01.9–7:01.0 (2 tăieturi) | Acum câțiva ani refuzam orice oportunitate | Tu cum ai ajuns în prima ta comunitate? | 2 false: „fețe” detectate pe mânecă și braț |
+| 6 | R6_toate_comunitatile.mp4 | 44,2 s | Ale · clip 1: 14:23.8–15:31.3 (6 tăieturi) | Trebuie să fiu în toate comunitățile? | În câte comunități ești tu? Scrie numărul. | 2 acceptate: „față” falsă pe mâini; „Mi-am…” apare la tăietură, cu 0,33 s înaintea vocii |
+| 7 | R7_liantul.mp4 | 40,0 s | Ale · clip 2: 0:15.2–0:55.8 (4 tăieturi) | Orice comunitate are nevoie de un liant | Etichetează liantul comunității tale. | 0 probleme |
+
+Scheme ilustrative (nu sunt date reale), marcate pe ecran „schemă ilustrativă”: R1 (contact autentic), R2 (harta și drumul), R3 (cronologia liceu → azi), R4 (zona de confort), R5 (cursorul introvertă ↔ deschisă), R6 (bulele), R7 (punctele și liantul).
+
+## Corecturi de transcriere afișate în subtitrări
+- R3: „protesturilor” → „protestelor”, „liceni” → „liceeni”, „primării” → „primăriei”.
+- R5: „opus” → „opusă”.
+- R6: „Crucea Roșu” → „Crucea Roșie”; „din o comunitate” → „din, nu știu, o comunitate” (verificat pe audio).
+- R7: „fugi” → „fuge”; am scos un „unul” pe care Whisper l-a adăugat, dar ea nu îl spune; am adăugat „nu știu” (se aude, Whisper îl omisese).
+- Fragmente neclare scoase din montaj: R6 „De ce mă … epuizată?”, R7 „acel” prelungit și pauza dinainte de „hook”.
+
+## Checklist brand și legal
+- [ ] **Acordul persoanelor filmate**: Mircea (R1–R4) și Ale (R5–R7) apar în prim-plan. În cadru apar și alți participanți (în fundal, uneori cu fața vizibilă). Trebuie confirmat că toți au fost de acord să fie filmați și publicați; dacă vreunul e minor, e nevoie de acordul părinților.
+- [ ] **Nume**: pe ecran folosesc doar prenumele „Mircea” și „Ale”. Badge-urile din cadru le arată și numele de familie. De confirmat cum se scriu corect și dacă vor să apară așa.
+- [x] **Muzică și efecte sonore**: compuse și sintetizate de la zero în scriptul `audio.py`. Nu folosesc sample-uri sau piese ale altcuiva, deci nu e nevoie de licență.
+- [x] **Imagini și logo-uri**: nu am folosit fotografii, logo-uri sau iconițe ale altcuiva. Toate pictogramele sunt desenate în cod. Logo-ul summitului nu e redesenat; apare doar handle-ul @summitul.tinerilor în CTA.
+- [x] **Citate**: textele dintre ghilimele sunt exact ce spune vorbitorul (R1, R2; R6 „mult mai mult de a fi cool”; R7 „hai să vedem cum o rezolvăm”). Hook-urile fără ghilimele sunt titluri care redau ideea.
+- [x] **Cifre**: „2–3 luni”, „5 ha de vie” (R2) și „2 activități pe zi” (R4) sunt spuse de vorbitor. Nu am adăugat alte date.
+- [ ] **Organizații menționate verbal**: Crucea Roșie (R6) apare ca text simplu, fără logo. De confirmat dacă vreți să o menționați.
+- [ ] **Denumirea „Summitul Tinerilor 11”** din eticheta cu numele: de confirmat că e corectă.

@@ -91,20 +91,19 @@ export const R7: React.FC<OverlayProps> = ({cue}) => {
               );
             })}
             {center.opacity > 0 && (
-              <circle cx={CX} cy={CY} r={78 * Math.min(center.scale, 1.07)} fill={C.violet} stroke={C.white} strokeWidth={5}
+              <circle cx={CX} cy={CY} r={92 * Math.min(center.scale, 1.07)} fill={C.violet} stroke={C.white} strokeWidth={5}
                 opacity={center.opacity} />
             )}
           </svg>
           {center.opacity > 0 && (
-            <div style={{position: 'absolute', left: CX - 90, top: CY - 30, width: 180, textAlign: 'center', opacity: center.opacity,
+            <div style={{position: 'absolute', left: CX - 90, top: CY - (hookTag.opacity > 0 ? 44 : 30), width: 180, textAlign: 'center', opacity: center.opacity,
               fontFamily: T.font.display, fontWeight: 900, fontStyle: 'italic', fontSize: 48, color: C.white,
               textTransform: 'uppercase', lineHeight: '60px'}}>liantul</div>
           )}
           {hookTag.opacity > 0 && (
-            <div style={{position: 'absolute', left: CX + 60, top: CY - 92, opacity: hookTag.opacity,
-              transform: `rotate(6deg) scale(${hookTag.scale})`, background: C.yellow, color: C.violet, borderRadius: 999,
-              padding: '6px 20px', fontFamily: T.font.body, fontWeight: 800, fontSize: 34, whiteSpace: 'nowrap',
-              border: `3px solid ${C.violet}`}}>= „hook”</div>
+            <div style={{position: 'absolute', left: CX - 70, top: CY + 14, width: 140, textAlign: 'center', opacity: hookTag.opacity,
+              transform: `scale(${hookTag.scale})`, background: C.yellow, color: C.violet, borderRadius: 999,
+              padding: '2px 0', fontFamily: T.font.body, fontWeight: 800, fontSize: 28, whiteSpace: 'nowrap'}}>= „hook”</div>
           )}
         </Panel>
       )}

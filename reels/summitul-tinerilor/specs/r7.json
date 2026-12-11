@@ -89,7 +89,96 @@
   "hook",
   "pierduți"
  ],
- "fixes": [],
+ "fixes": [
+  {
+   "near": 0.55,
+   "from": "fugi",
+   "to": "fuge"
+  },
+  {
+   "near": 2.1,
+   "from": "unul",
+   "to": ""
+  },
+  {
+   "near": 2.35,
+   "from": "parte",
+   "to": "parte."
+  },
+  {
+   "near": 8.33,
+   "from": "oportunitate",
+   "to": "oportunitate."
+  },
+  {
+   "near": 14.37,
+   "from": "vedem",
+   "to": "vedem."
+  },
+  {
+   "near": 16.93,
+   "from": "rezolvăm",
+   "to": "rezolvăm."
+  },
+  {
+   "near": 18.22,
+   "from": "se",
+   "to": "se",
+   "s": 18.33
+  },
+  {
+   "near": 18.27,
+   "from": "pare",
+   "to": "pare",
+   "s": 18.38
+  },
+  {
+   "near": 23.93,
+   "from": "minim",
+   "to": "minim",
+   "s": 24.91
+  },
+  {
+   "near": 28.71,
+   "from": "pentru",
+   "to": "pentru",
+   "s": 28.81
+  },
+  {
+   "near": 29.61,
+   "from": "care",
+   "to": "care, nu știu,"
+  },
+  {
+   "near": 29.77,
+   "from": "se",
+   "to": "se",
+   "s": 30.63
+  },
+  {
+   "near": 30.51,
+   "from": "simt",
+   "to": "simt",
+   "s": 30.79
+  },
+  {
+   "near": 30.97,
+   "from": "pierduți",
+   "to": "pierduți."
+  },
+  {
+   "near": 14.83,
+   "from": "Asta",
+   "to": "Asta",
+   "s": 15.24
+  },
+  {
+   "near": 31.43,
+   "from": "Pentru",
+   "to": "Pentru",
+   "s": 31.82
+  }
+ ],
  "glue": [],
  "cta": {
   "lines": [

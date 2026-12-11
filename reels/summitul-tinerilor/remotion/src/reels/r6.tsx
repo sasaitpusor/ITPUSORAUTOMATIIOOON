@@ -35,9 +35,9 @@ export const R6: React.FC<OverlayProps> = ({cue}) => {
   const p1 = pop(f, t0[0], named); // bulele anonime
   const p2 = pop(f, named, end); // comunitățile cu nume
   const names = [
-    {k: 'debate', text: 'debate', x: 190, y: 120, c: C.cyan},
-    {k: 'red', text: 'Crucea Roșie', x: 470, y: 220, c: C.pink},
-    {k: 'design', text: 'graphic design', x: 670, y: 110, c: C.yellow},
+    {k: 'debate', text: 'debate', x: 190, y: 100, c: C.cyan},
+    {k: 'red', text: 'Crucea Roșie', x: 450, y: 190, c: C.pink},
+    {k: 'design', text: 'graphic design', x: 680, y: 95, c: C.yellow},
   ];
   const boxes = [
     {at: give, text: 'ce poți să dai', bg: C.yellow, x: 24},
@@ -108,7 +108,7 @@ export const R6: React.FC<OverlayProps> = ({cue}) => {
           )}
         </Panel>
       )}
-      <Sticker text="„mult mai mult de a fi cool”" bg={C.white} fg={C.violet} x={B.left + 150} y={B.top + H - 100}
+      <Sticker text="„mult mai mult de a fi cool”" bg={C.white} fg={C.violet} x={B.left + 150} y={B.top + H - 84}
         rot={-2} size={40} font="body" frame={f} start={cool} end={give} />
       {p1.opacity > 0 && <Illustrative x={B.left + W - 290} y={B.top + 12} opacity={p1.opacity} />}
     </>

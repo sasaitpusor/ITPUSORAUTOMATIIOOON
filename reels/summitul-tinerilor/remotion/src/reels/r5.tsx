@@ -1,6 +1,6 @@
 import React from 'react';
 import {Easing, interpolate, useCurrentFrame} from 'remotion';
-import {CheckMark, Panel, Sticker} from '../components/kit';
+import {CheckMark, Illustrative, Panel, Sticker} from '../components/kit';
 import {T} from '../tokens';
 import type {OverlayProps} from '../types';
 import {fr, pop} from '../util';
@@ -64,6 +64,7 @@ export const R5: React.FC<OverlayProps> = ({cue}) => {
           </div>
         </Panel>
       ) : null}
+      {s.opacity > 0 && <Illustrative x={B.left + W / 2 - 135} y={B.top + H - 40} opacity={s.opacity} />}
 
       {f >= oIn && f < oOut && (
         <div style={{position: 'absolute', left: B.left, top: B.top + 8, width: W, display: 'flex', flexDirection: 'column', gap: 14}}>

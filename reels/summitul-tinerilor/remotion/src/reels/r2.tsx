@@ -46,7 +46,7 @@ const Label: React.FC<{x: number; y: number; text: string; bg: string; fg: strin
       borderRadius: 4, whiteSpace: 'nowrap'}}>{text}</div>
   );
 
-// Reel 2 — „Am vrut să renunț de trei ori”
+// Reel 2 — „Am vrut să renunț vreo trei ori”
 export const R2: React.FC<OverlayProps> = ({cue}) => {
   const f = useCurrentFrame();
 
