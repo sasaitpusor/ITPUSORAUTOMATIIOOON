@@ -169,6 +169,10 @@
   },
   "end": {
    "t": -1.8,
+   "sfx": null
+  },
+  "outro": {
+   "t": -2.5,
    "sfx": "whoosh"
   }
  }

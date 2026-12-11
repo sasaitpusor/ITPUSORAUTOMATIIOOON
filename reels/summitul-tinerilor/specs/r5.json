@@ -1,0 +1,213 @@
+{
+ "id": "r5",
+ "title": "Acum câțiva ani refuzam orice oportunitate",
+ "clip": "c1",
+ "tail_frames": 75,
+ "segments": [
+  {
+   "from": 361.9,
+   "to": 394.9,
+   "cut_in": 361.88,
+   "cut_out": 395.26,
+   "side": "left",
+   "zoom": 1.45,
+   "speaker": "Ale"
+  },
+  {
+   "from": 415.14,
+   "to": 420.98,
+   "cut_in": 415.1,
+   "cut_out": 421.05,
+   "side": "left",
+   "zoom": 1.45,
+   "speaker": "Ale"
+  }
+ ],
+ "hook": {
+  "kicker": "Ale, despre primul ONG",
+  "until": {
+   "word": "fluidă",
+   "offset": -0.2
+  },
+  "lines": [
+   {
+    "text": "Acum câțiva ani",
+    "bg": "#FFFFFF",
+    "fg": "#8016E2"
+   },
+   {
+    "text": "refuzam orice",
+    "bg": "#FCE651",
+    "fg": "#E05CD7",
+    "shift": 24
+   },
+   {
+    "text": "*oportunitate*",
+    "bg": "#8016E2",
+    "fg": "#FFFFFF",
+    "font": "fun",
+    "size": 76,
+    "shift": 8
+   }
+  ]
+ },
+ "name": {
+  "text": "Ale",
+  "who": "Ale",
+  "sub": "la Summitul Tinerilor 11",
+  "from": {
+   "word": "cunosc",
+   "offset": 0.0
+  },
+  "to": {
+   "word": "happy",
+   "offset": 0.4
+  }
+ },
+ "accents": [
+  "introvertă",
+  "oportunitate",
+  "ONG"
+ ],
+ "fixes": [
+  {
+   "near": 0.02,
+   "from": "multe",
+   "to": "Multe"
+  },
+  {
+   "near": 1.92,
+   "from": "mine",
+   "to": "mine,"
+  },
+  {
+   "near": 2.08,
+   "from": "Mă",
+   "to": "mă"
+  },
+  {
+   "near": 7.22,
+   "from": "happy",
+   "to": "happy."
+  },
+  {
+   "near": 10.04,
+   "from": "așa",
+   "to": "așa."
+  },
+  {
+   "near": 12.24,
+   "from": "opus",
+   "to": "opusă."
+  },
+  {
+   "near": 14.34,
+   "from": "închisă",
+   "to": "închisă."
+  },
+  {
+   "near": 23.0,
+   "from": "Sau",
+   "to": "sau"
+  },
+  {
+   "near": 24.5,
+   "from": "comunitate",
+   "to": "comunitate."
+  },
+  {
+   "near": 32.64,
+   "from": "șasea",
+   "to": "șasea."
+  },
+  {
+   "near": 33.4,
+   "from": "și",
+   "to": "Și"
+  },
+  {
+   "near": 38.23,
+   "from": "voluntariatul",
+   "to": "voluntariatul."
+  },
+  {
+   "near": 14.9,
+   "from": "Adică",
+   "to": "Adică",
+   "s": 15.39
+  },
+  {
+   "near": 15.7,
+   "from": "puteam",
+   "to": "puteam",
+   "s": 16.79
+  }
+ ],
+ "cta": {
+  "lines": [
+   {
+    "text": "Tu cum ai ajuns",
+    "bg": "#FFFFFF",
+    "fg": "#8016E2"
+   },
+   {
+    "text": "în *prima ta comunitate*?",
+    "bg": "#FCE651",
+    "fg": "#E05CD7",
+    "shift": 24
+   }
+  ],
+  "sub": "Scrie-ne în comentarii.",
+  "handle": "@summitul.tinerilor"
+ },
+ "cues": {
+  "sliderIn": {
+   "word": "fluidă",
+   "offset": -0.15,
+   "sfx": "whoosh"
+  },
+  "past": {
+   "word": "acum",
+   "n": 1,
+   "sfx": null
+  },
+  "refuse": {
+   "word": "refuz",
+   "sfx": "pop"
+  },
+  "any": {
+   "word": "orice",
+   "n": 1,
+   "sfx": "pop"
+  },
+  "anyType": {
+   "word": "orice",
+   "n": 2,
+   "sfx": "pop"
+  },
+  "back": {
+   "word": "schimbat",
+   "offset": -0.1,
+   "sfx": "whoosh"
+  },
+  "ong": {
+   "word": "ong",
+   "sfx": "pop"
+  },
+  "sliderOut": {
+   "seg": 1,
+   "offset": -0.05
+  },
+  "vol": {
+   "word": "voluntariatul",
+   "sfx": "pop"
+  },
+  "end": {
+   "t": -2.5
+  },
+  "outro": {
+   "t": -2.5,
+   "sfx": "whoosh"
+  }
+ }
+}

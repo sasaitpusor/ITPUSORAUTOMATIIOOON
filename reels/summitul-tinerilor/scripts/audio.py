@@ -100,7 +100,7 @@ def make_music(dur, bpm=96, seed=1):
     rng = np.random.default_rng(seed)
     beat = 60 / bpm
     bar = 4 * beat
-    n = int(dur * SR) + SR
+    n = int((dur + 2.5 * bar) * SR)  # loc pentru ultima măsură, tăiată apoi la durată
     L = np.zeros(n, np.float32)
     R = np.zeros(n, np.float32)
     t_bar = np.arange(int(bar * SR * 1.25)) / SR

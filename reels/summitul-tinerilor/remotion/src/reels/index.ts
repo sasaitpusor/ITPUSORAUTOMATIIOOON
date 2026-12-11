@@ -2,5 +2,10 @@ import type React from 'react';
 import type {OverlayProps} from '../types';
 import {R1} from './r1';
 import {R2} from './r2';
+import {R3} from './r3';
+import {R4} from './r4';
+import {R5} from './r5';
+import {R6} from './r6';
+import {R7} from './r7';
 
-export const OVERLAYS: Record<string, React.FC<OverlayProps>> = {r1: R1, r2: R2};
+export const OVERLAYS: Record<string, React.FC<OverlayProps>> = {r1: R1, r2: R2, r3: R3, r4: R4, r5: R5, r6: R6, r7: R7};

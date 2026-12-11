@@ -214,8 +214,12 @@ def align_words(ws, env, t_min):
     peak_of = lambda t0, t1: np.percentile(env.db[env.i(t0):env.i(t1)], 90)
     for k, w in enumerate(ws):
         prev = ws[k - 1] if k else None
-        if prev is None or w["s"] - prev["e"] > 0.15:
-            lo = max(t_min, prev["s"] + 0.10, prev["e"] - 0.10) if prev else max(t_min, w["s"] - 0.30)
+        if prev is None:
+            # primul cuvânt al segmentului: tăietura e pusă chiar înaintea atacului, deci îl luăm de acolo
+            w["s"] = round(max(t_min + 0.02, env.onset(t_min, lo=0.0, hi=0.6)), 3)
+            w["e"] = round(max(w["e"], w["s"] + 0.12), 3)
+        elif w["s"] - prev["e"] > 0.15:
+            lo = max(t_min, prev["s"] + 0.10, prev["e"] - 0.10)
             hi = w["s"] + min(0.8, w["e"] - w["s"] + 0.35)
             cand = [p for p in pauses(env, lo, hi, peak_of(w["s"] - 1, w["e"] + 1) - 18, 0.09) if p[1] <= hi]
             if cand:

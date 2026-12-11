@@ -11,7 +11,8 @@ type Page = {lines: Tok[][]; start: number; end: number};
 const FUNC = new Set(['de', 'în', 'cu', 'să', 'o', 'a', 'la', 'pe', 'și', 'că', 'mai', 'cea', 'cel', 'un', 'ale', 'al',
   'din', 'ce', 'nu', 'ne', 'se', 'mă', 'te', 'îi', 'le', 'care', 'pentru', 'prin', 'sau', 'dar', 'ori', 'foarte', 'cât',
   'eu', 'tu', 'noi', 'voi', 'ea', 'el', 'am', 'ai', 'au', 'e', 'este', 'sunt', 'unde', 'când', 'dacă', 'cum', 'își', 'îmi',
-  'își', 'și', 'mi', 'ți', 'vă', 'ne']);
+  'își', 'și', 'mi', 'ți', 'vă', 'ne', 'toată', 'tot', 'toți', 'toate', 'acest', 'această', 'aceste', 'acești',
+  'fiecare', 'orice', 'cele', 'niciun', 'nicio', 'prima', 'primul', 'primele', 'primii']);
 // cuvinte care nu încep un rând sau o pagină (se lipesc de cuvântul dinainte)
 const CLING = new Set(['mele', 'mea', 'meu', 'mei', 'tale', 'tău', 'tăi', 'noastre', 'noastră', 'nostru', 'voastre',
   'voastră', 'vostru']);
@@ -26,6 +27,8 @@ export const buildPages = (prep: Prep, spec: Spec): Page[] => {
     if (k < 0) throw new Error(`Corectura „${fx.from}” lângă ${fx.near}s nu a găsit cuvântul`);
     if (fx.to === '') toks = toks.filter((_, i) => i !== k);
     else toks[k] = {...toks[k], w: fx.to};
+    // „s”: începutul verificat pe anvelopă, când Whisper a lipit cuvântul de cel dinainte
+    if (fx.s !== undefined && fx.to !== '') toks[k] = {...toks[k], s: fx.s, e: Math.max(toks[k].e, fx.s + 0.04)};
   }
   const acc = new Set(spec.accents.map(norm));
   toks = toks.map((t) => ({...t, accent: acc.has(norm(t.w))}));
@@ -37,6 +40,16 @@ export const buildPages = (prep: Prep, spec: Spec): Page[] => {
   const crossesCut = (x: Tok, y: Tok) => segStarts.some((c) => x.s < c && y.s >= c);
   const forced = (x: Tok, y: Tok) => crossesCut(x, y) || y.s - x.e > 0.7;
   const n = toks.length;
+  const glue = ((spec.glue as string[] | undefined) ?? []).map((g) => g.split(' ').map(norm));
+  // „încetul cu încetul”, „pas cu pas”: nu rupem în interiorul expresiei X cu X
+  const splitsIdiom = (ts: Tok[], k: number) => { // ruptură între ts[k-1] și ts[k]
+    const w = (i: number) => (i >= 0 && i < ts.length ? norm(ts[i].w) : '');
+    if ((w(k) === 'cu' && w(k - 1) !== '' && w(k - 1) === w(k + 1)) ||
+      (w(k - 1) === 'cu' && w(k - 2) !== '' && w(k - 2) === w(k))) return true;
+    // expresii din spec care rămân pe aceeași pagină/linie (ex. „graphic design”)
+    return glue.some((g) => g.some((_, m) => m > 0 && m < g.length &&
+      g.every((x, q) => w(k - m + q) === x)));
+  };
 
   // Programare dinamică: pagini ≤ 46 caractere, rupte la punctuație/pauze, fără orfane și fără
   // cuvinte de legătură la final de pagină.
@@ -52,6 +65,7 @@ export const buildPages = (prep: Prep, spec: Spec): Page[] => {
     else c += 10;
     if (FUNC.has(norm(last.w))) c += 40;
     if (j < n && CLING.has(norm(toks[j].w))) c += 40;
+    if (j < n && splitsIdiom(toks, j)) c += 60;
     if (j < n && toks[j].s - last.e > 0.25) c -= 15;
     if (j < n && forced(last, toks[j])) c -= 20;
     if (L < 14) c += 28;
@@ -89,7 +103,7 @@ export const buildPages = (prep: Prep, spec: Spec): Page[] => {
         const b = g.slice(k);
         const endA = a[a.length - 1].w;
         const cost = Math.abs(len(a) - len(b)) - (/[,.;:?!]$/.test(endA) ? 10 : 0) +
-          (FUNC.has(norm(endA)) ? 12 : 0) + (CLING.has(norm(b[0].w)) ? 12 : 0) + (len(a) > 26 || len(b) > 26 ? 100 : 0);
+          (FUNC.has(norm(endA)) ? 12 : 0) + (CLING.has(norm(b[0].w)) ? 12 : 0) + (splitsIdiom(g, k) ? 30 : 0) + (len(a) > 26 || len(b) > 26 ? 100 : 0);
         if (cost < bestCost) {
           bestCost = cost;
           bestK = k;

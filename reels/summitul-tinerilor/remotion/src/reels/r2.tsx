@@ -57,8 +57,8 @@ export const R2: React.FC<OverlayProps> = ({cue}) => {
   const m = pop(f, mIn, mOut);
   const prog = interpolate(f, [mIn + 6, arrowAt], [0, 1], {...clamp, easing: Easing.inOut(Easing.cubic)});
   const H = 300;
-  const x0 = 150;
-  const x1 = W - 150;
+  const x0 = 200;
+  const x1 = W - 170;
   const yLine = 150;
   const path = `M ${x0} ${yLine} C ${x0 + 200} ${yLine - 90}, ${x1 - 200} ${yLine - 90}, ${x1} ${yLine}`;
   const len = 640;
@@ -91,7 +91,7 @@ export const R2: React.FC<OverlayProps> = ({cue}) => {
             <circle cx={x0} cy={yLine} r={22} fill={C.cyan} stroke={C.white} strokeWidth={5} />
             <circle cx={x1} cy={yLine} r={22} fill={C.yellow} stroke={C.white} strokeWidth={5} opacity={0.35 + 0.65 * headO} />
           </svg>
-          <Label x={x0 + 20} y={yLine + 40} text="Republica Moldova" bg={C.cyan} fg={C.violet} anchor="middle" />
+          <Label x={x0} y={yLine + 40} text="Republica Moldova" bg={C.cyan} fg={C.violet} anchor="middle" />
           <Label x={x1} y={yLine + 40} text="România" bg={C.yellow} fg={C.violet} anchor="middle" />
           <div style={{position: 'absolute', left: 0, right: 0, top: 22, textAlign: 'center', color: C.white,
             fontFamily: T.font.display, fontWeight: 900, fontStyle: 'italic', fontSize: 48, textTransform: 'uppercase'}}>
@@ -100,7 +100,7 @@ export const R2: React.FC<OverlayProps> = ({cue}) => {
           <Illustrative x={W - 316} y={H - 52} />
         </Panel>
       )}
-      <Sticker text="visul de-o viață" bg={C.pink} fg={C.white} x={B.right - 420} y={B.top + H + 8} rot={-3} size={52}
+      <Sticker text="visul de-o viață" bg={C.pink} fg={C.white} x={B.right - 400} y={B.top + H + 20} rot={-3} size={48}
         frame={f} start={fr(cue('dream'))} end={mOut} />
 
       {/* contor: de câte ori a vrut să renunțe */}
@@ -108,7 +108,7 @@ export const R2: React.FC<OverlayProps> = ({cue}) => {
         <Sticker key={i} text={`${i + 1}`} bg={[C.white, C.yellow, C.pink][i]} fg={[C.violet, C.pink, C.white][i]}
           x={B.left + 8 + i * 132} y={B.top + 8} rot={[-6, 4, -3][i]} size={96} frame={f} start={start} end={farmOut} />
       ))}
-      <Sticker text="am vrut să renunț" bg={C.violet} fg={C.white} x={B.left + 420} y={B.top + 36} rot={-2} size={48}
+      <Sticker text="în primele 2–3 luni" bg={C.violet} fg={C.white} x={B.left + 420} y={B.top + 36} rot={-2} size={48}
         frame={f} start={n[0]} end={farmOut} />
 
       {icons.map((ic, i) => {

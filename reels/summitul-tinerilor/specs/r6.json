@@ -1,0 +1,273 @@
+{
+ "id": "r6",
+ "title": "Trebuie să fiu în toate comunitățile?",
+ "clip": "c1",
+ "tail_frames": 75,
+ "segments": [
+  {
+   "from": 863.82,
+   "to": 868.6,
+   "cut_in": 863.8,
+   "cut_out": 868.68,
+   "side": "left",
+   "zoom": 1.45,
+   "speaker": "Ale"
+  },
+  {
+   "from": 872.68,
+   "to": 875.8,
+   "cut_in": 872.64,
+   "cut_out": 875.82,
+   "side": "left",
+   "zoom": 1.6,
+   "speaker": "Ale"
+  },
+  {
+   "from": 877.43,
+   "to": 884.2,
+   "cut_in": 877.41,
+   "cut_out": 884.32,
+   "side": "left",
+   "zoom": 1.45,
+   "speaker": "Ale"
+  },
+  {
+   "from": 892.76,
+   "to": 897.05,
+   "cut_in": 892.74,
+   "cut_out": 897.1,
+   "side": "left",
+   "zoom": 1.6,
+   "speaker": "Ale"
+  },
+  {
+   "from": 907.5,
+   "to": 918.2,
+   "cut_in": 907.9,
+   "cut_out": 918.3,
+   "side": "left",
+   "zoom": 1.45,
+   "speaker": "Ale"
+  },
+  {
+   "from": 918.85,
+   "to": 931.0,
+   "cut_in": 919.26,
+   "cut_out": 931.27,
+   "side": "left",
+   "zoom": 1.6,
+   "speaker": "Ale"
+  }
+ ],
+ "hook": {
+  "kicker": "Ale, despre prea multe comunități",
+  "until": {
+   "word": "lovit",
+   "offset": 0.3
+  },
+  "lines": [
+   {
+    "text": "Trebuie să fiu",
+    "bg": "#FFFFFF",
+    "fg": "#8016E2"
+   },
+   {
+    "text": "în toate",
+    "bg": "#FCE651",
+    "fg": "#E05CD7",
+    "shift": 24
+   },
+   {
+    "text": "*comunitățile*?",
+    "bg": "#8016E2",
+    "fg": "#FFFFFF",
+    "font": "fun",
+    "size": 76,
+    "shift": 8
+   }
+  ]
+ },
+ "name": {
+  "text": "Ale",
+  "who": "Ale",
+  "sub": "la Summitul Tinerilor 11",
+  "from": {
+   "word": "lovit",
+   "offset": 0.35
+  },
+  "to": {
+   "word": "realitate",
+   "offset": 0.4
+  }
+ },
+ "accents": [
+  "epuizată",
+  "overwhelming",
+  "înveți"
+ ],
+ "fixes": [
+  {
+   "near": 0.02,
+   "from": "am",
+   "to": "Am"
+  },
+  {
+   "near": 4.22,
+   "from": "realitate",
+   "to": "realitate."
+  },
+  {
+   "near": 7.49,
+   "from": "epuizată",
+   "to": "epuizată."
+  },
+  {
+   "near": 13.2,
+   "from": "navigam",
+   "to": "navigam."
+  },
+  {
+   "near": 18.67,
+   "from": "overwhelming",
+   "to": "overwhelming."
+  },
+  {
+   "near": 19.38,
+   "from": "cool",
+   "to": "cool",
+   "s": 19.46
+  },
+  {
+   "near": 20.44,
+   "from": "din",
+   "to": "din, nu știu,"
+  },
+  {
+   "near": 20.7,
+   "from": "o",
+   "to": "o",
+   "s": 21.32
+  },
+  {
+   "near": 21.04,
+   "from": "comunitate",
+   "to": "comunitate",
+   "s": 21.54
+  },
+  {
+   "near": 26.06,
+   "from": "Roșu,",
+   "to": "Roșie,"
+  },
+  {
+   "near": 29.1,
+   "from": "chestiile",
+   "to": "chestiile."
+  },
+  {
+   "near": 37.08,
+   "from": "tine",
+   "to": "tine,"
+  },
+  {
+   "near": 37.32,
+   "from": "Să-ți",
+   "to": "să-ți"
+  },
+  {
+   "near": 39.64,
+   "from": "ca",
+   "to": "ca",
+   "s": 40.5
+  },
+  {
+   "near": 40.46,
+   "from": "să",
+   "to": "să",
+   "s": 40.62
+  },
+  {
+   "near": 41.22,
+   "from": "tine",
+   "to": "tine."
+  }
+ ],
+ "cta": {
+  "lines": [
+   {
+    "text": "În câte comunități",
+    "bg": "#FFFFFF",
+    "fg": "#8016E2"
+   },
+   {
+    "text": "ești *tu*?",
+    "bg": "#FCE651",
+    "fg": "#E05CD7",
+    "shift": 24
+   }
+  ],
+  "sub": "Scrie numărul în comentarii.",
+  "handle": "@summitul.tinerilor"
+ },
+ "cues": {
+  "groups": {
+   "word": "grupulețe",
+   "sfx": "pop"
+  },
+  "acts": {
+   "word": "activități",
+   "sfx": "pop"
+  },
+  "zones": {
+   "word": "zone",
+   "sfx": "pop"
+  },
+  "over": {
+   "word": "overwhelming",
+   "sfx": "whoosh"
+  },
+  "bubOut": {
+   "word": "debate",
+   "offset": -0.1
+  },
+  "namedIn": {
+   "word": "debate"
+  },
+  "debate": {
+   "word": "debate",
+   "sfx": "pop"
+  },
+  "red": {
+   "word": "Crucea",
+   "sfx": "pop"
+  },
+  "design": {
+   "word": "graphic",
+   "sfx": "pop"
+  },
+  "give": {
+   "word": "dai",
+   "n": 2,
+   "sfx": "pop"
+  },
+  "learn": {
+   "word": "înveți",
+   "sfx": "pop"
+  },
+  "end": {
+   "t": -2.5
+  },
+  "outro": {
+   "t": -2.5,
+   "sfx": "whoosh"
+  },
+  "cool": {
+   "word": "cool",
+   "n": 2
+  }
+ },
+ "glue": [
+  "graphic design",
+  "Crucea Roșie,"
+ ]
+}

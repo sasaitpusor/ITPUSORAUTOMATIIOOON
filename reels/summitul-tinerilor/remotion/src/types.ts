@@ -16,7 +16,7 @@ export type Spec = {
   hook: {kicker?: string; lines: PlateLine[]; until: Cue};
   name: {text: string; sub: string; from: Cue; to: Cue};
   accents: string[];
-  fixes?: {near: number; from: string; to: string}[];
+  fixes?: {near: number; from: string; to: string; s?: number}[];
   cta: {lines: PlateLine[]; sub: string; handle: string};
   cues: Record<string, Cue>;
   [k: string]: unknown;

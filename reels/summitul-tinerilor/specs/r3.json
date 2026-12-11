@@ -1,0 +1,163 @@
+{
+ "id": "r3",
+ "title": "Primul meu voluntariat: un protest",
+ "clip": "c1",
+ "tail_frames": 75,
+ "segments": [
+  {
+   "from": 622.6,
+   "to": 630.6,
+   "cut_out": 630.7,
+   "side": "auto",
+   "zoom": 1.45,
+   "speaker": "Mircea"
+  },
+  {
+   "from": 632.2,
+   "to": 643.6,
+   "cut_in": 632.24,
+   "cut_out": 643.74,
+   "side": "auto",
+   "zoom": 1.45,
+   "speaker": "Mircea"
+  },
+  {
+   "from": 643.9,
+   "to": 648.1,
+   "cut_in": 644.22,
+   "cut_out": 648.06,
+   "side": "auto",
+   "zoom": 1.45,
+   "speaker": "Mircea"
+  },
+  {
+   "from": 648.6,
+   "to": 661.2,
+   "cut_in": 648.66,
+   "cut_out": 661.22,
+   "side": "auto",
+   "zoom": 1.45,
+   "speaker": "Mircea"
+  }
+ ],
+ "hook": {
+  "kicker": "Mircea, despre primul voluntariat",
+  "until": {
+   "word": "protestez",
+   "offset": -0.15
+  },
+  "lines": [
+   {
+    "text": "Primul meu",
+    "bg": "#FFFFFF",
+    "fg": "#8016E2"
+   },
+   {
+    "text": "*voluntariat*:",
+    "bg": "#FCE651",
+    "fg": "#E05CD7",
+    "shift": 24
+   },
+   {
+    "text": "un protest",
+    "bg": "#8016E2",
+    "fg": "#FFFFFF",
+    "font": "fun",
+    "size": 72,
+    "shift": 8
+   }
+  ]
+ },
+ "name": {
+  "text": "Mircea",
+  "who": "Mircea",
+  "sub": "la Summitul Tinerilor 11",
+  "from": {
+   "word": "voluntariat",
+   "offset": 0.0
+  },
+  "to": {
+   "word": "sat",
+   "n": 1,
+   "offset": 0.4
+  }
+ },
+ "accents": [
+  "protestez",
+  "coșul",
+  "există"
+ ],
+ "fixes": [
+  {
+   "near": 7.0,
+   "from": "liceni.",
+   "to": "liceeni."
+  },
+  {
+   "near": 4.5,
+   "from": "primării",
+   "to": "primăriei"
+  },
+  {
+   "near": 32.6,
+   "from": "protesturilor",
+   "to": "protestelor"
+  }
+ ],
+ "cta": {
+  "lines": [
+   {
+    "text": "Ce ai schimba tu",
+    "bg": "#FFFFFF",
+    "fg": "#8016E2"
+   },
+   {
+    "text": "în *orașul tău*?",
+    "bg": "#FCE651",
+    "fg": "#E05CD7",
+    "shift": 24
+   }
+  ],
+  "sub": "Scrie-ne în comentarii.",
+  "handle": "@summitul.tinerilor"
+ },
+ "cues": {
+  "protest": {
+   "word": "protestez",
+   "sfx": "pop"
+  },
+  "listIn": {
+   "word": "proiectul",
+   "offset": -0.1,
+   "sfx": "whoosh"
+  },
+  "bin": {
+   "word": "coșul",
+   "sfx": "pop"
+  },
+  "board": {
+   "word": "aviziere",
+   "sfx": "pop"
+  },
+  "listOut": {
+   "word": "recent",
+   "offset": -0.3
+  },
+  "timeIn": {
+   "word": "curtea",
+   "offset": -0.1,
+   "sfx": "whoosh"
+  },
+  "exists": {
+   "word": "există",
+   "sfx": "pop"
+  },
+  "end": {
+   "t": -2.5
+  },
+  "outro": {
+   "t": -2.5,
+   "sfx": "whoosh"
+  }
+ }
+}

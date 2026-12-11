@@ -1,0 +1,169 @@
+{
+ "id": "r4",
+ "title": "Crești doar când începe să doară",
+ "clip": "c1",
+ "tail_frames": 75,
+ "segments": [
+  {
+   "from": 1539.45,
+   "to": 1556.85,
+   "cut_in": 1539.3,
+   "cut_out": 1556.92,
+   "side": "auto",
+   "zoom": 1.45,
+   "speaker": "Mircea"
+  },
+  {
+   "from": 1566.2,
+   "to": 1569.0,
+   "cut_in": 1566.56,
+   "cut_out": 1569.02,
+   "side": "auto",
+   "zoom": 1.45,
+   "speaker": "Mircea"
+  },
+  {
+   "from": 1571.3,
+   "to": 1591.3,
+   "cut_out": 1591.2,
+   "side": "auto",
+   "zoom": 1.45,
+   "speaker": "Mircea"
+  }
+ ],
+ "hook": {
+  "kicker": "Mircea, despre zona de confort",
+  "until": {
+   "word": "zona",
+   "n": 2,
+   "offset": -0.15
+  },
+  "lines": [
+   {
+    "text": "Crești doar",
+    "bg": "#FFFFFF",
+    "fg": "#8016E2"
+   },
+   {
+    "text": "când începe",
+    "bg": "#FCE651",
+    "fg": "#E05CD7",
+    "shift": 24
+   },
+   {
+    "text": "să *doară*",
+    "bg": "#8016E2",
+    "fg": "#FFFFFF",
+    "font": "fun",
+    "size": 80,
+    "shift": 8
+   }
+  ]
+ },
+ "name": {
+  "text": "Mircea",
+  "who": "Mircea",
+  "sub": "la Summitul Tinerilor 11",
+  "from": {
+   "word": "asta",
+   "n": 1,
+   "offset": 0.3
+  },
+  "to": {
+   "word": "summit",
+   "offset": 0.3
+  }
+ },
+ "accents": [
+  "doare",
+  "puternici",
+  "rezistenți"
+ ],
+ "fixes": [
+  {
+   "near": 39.5,
+   "from": "confort",
+   "to": "confort."
+  }
+ ],
+ "cta": {
+  "lines": [
+   {
+    "text": "Salvează-l pentru ziua",
+    "bg": "#FFFFFF",
+    "fg": "#8016E2"
+   },
+   {
+    "text": "în care *te doare*.",
+    "bg": "#FCE651",
+    "fg": "#E05CD7",
+    "shift": 24
+   }
+  ],
+  "sub": "",
+  "handle": "@summitul.tinerilor"
+ },
+ "cues": {
+  "zoneIn": {
+   "word": "zona",
+   "n": 2,
+   "offset": -0.1,
+   "sfx": "whoosh"
+  },
+  "acts": {
+   "word": "activități",
+   "sfx": "pop"
+  },
+  "walk": {
+   "word": "plimbare",
+   "sfx": "pop"
+  },
+  "drink": {
+   "word": "băut",
+   "sfx": "pop"
+  },
+  "games": {
+   "word": "jocuri",
+   "sfx": "pop"
+  },
+  "zoneOut": {
+   "seg": 1,
+   "offset": -0.05
+  },
+  "gym": {
+   "word": "sală",
+   "sfx": "pop"
+  },
+  "growIn": {
+   "word": "doare",
+   "offset": -0.2,
+   "sfx": "whoosh"
+  },
+  "out": {
+   "word": "iese"
+  },
+  "tone": {
+   "word": "tonifieze",
+   "sfx": "pop"
+  },
+  "strong": {
+   "word": "puternici",
+   "sfx": "pop"
+  },
+  "tough": {
+   "word": "rezistenți",
+   "sfx": "pop"
+  },
+  "bed": {
+   "word": "pat",
+   "sfx": "pop"
+  },
+  "end": {
+   "t": -2.5
+  },
+  "outro": {
+   "t": -2.5,
+   "sfx": "whoosh"
+  }
+ }
+}

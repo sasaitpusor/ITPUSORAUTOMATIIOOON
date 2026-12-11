@@ -1,0 +1,155 @@
+{
+ "id": "r7",
+ "title": "Orice comunitate are nevoie de un liant",
+ "clip": "c2",
+ "tail_frames": 75,
+ "segments": [
+  {
+   "from": 15.28,
+   "to": 20.6,
+   "cut_in": 15.25,
+   "cut_out": 20.7,
+   "side": "auto",
+   "zoom": 1.15,
+   "speaker": "Ale"
+  },
+  {
+   "from": 20.62,
+   "to": 33.3,
+   "cut_in": 21.26,
+   "cut_out": 33.6,
+   "side": "auto",
+   "zoom": 1.3,
+   "speaker": "Ale"
+  },
+  {
+   "from": 33.35,
+   "to": 44.2,
+   "cut_in": 33.6,
+   "cut_out": 44.46,
+   "side": "auto",
+   "zoom": 1.15,
+   "speaker": "Ale"
+  },
+  {
+   "from": 46.2,
+   "to": 55.6,
+   "cut_in": 46.92,
+   "cut_out": 55.74,
+   "side": "auto",
+   "zoom": 1.3,
+   "speaker": "Ale"
+  }
+ ],
+ "hook": {
+  "kicker": "Ale, despre ce ține un grup împreună",
+  "until": {
+   "word": "nevoie",
+   "n": 1,
+   "offset": -0.1
+  },
+  "lines": [
+   {
+    "text": "Orice comunitate",
+    "bg": "#FFFFFF",
+    "fg": "#8016E2"
+   },
+   {
+    "text": "are nevoie",
+    "bg": "#FCE651",
+    "fg": "#E05CD7",
+    "shift": 24
+   },
+   {
+    "text": "de un *liant*",
+    "bg": "#8016E2",
+    "fg": "#FFFFFF",
+    "font": "fun",
+    "size": 76,
+    "shift": 8
+   }
+  ]
+ },
+ "name": {
+  "text": "Ale",
+  "who": "Ale",
+  "sub": "la Summitul Tinerilor 11",
+  "from": {
+   "word": "nevoie",
+   "n": 1,
+   "offset": 0.0
+  },
+  "to": {
+   "word": "acolo",
+   "offset": 0.4
+  }
+ },
+ "accents": [
+  "liantul",
+  "hook",
+  "pierduți"
+ ],
+ "fixes": [],
+ "glue": [],
+ "cta": {
+  "lines": [
+   {
+    "text": "Etichetează *liantul*",
+    "bg": "#FFFFFF",
+    "fg": "#8016E2"
+   },
+   {
+    "text": "comunității tale.",
+    "bg": "#FCE651",
+    "fg": "#E05CD7",
+    "shift": 24
+   }
+  ],
+  "sub": "",
+  "handle": "@summitul.tinerilor"
+ },
+ "cues": {
+  "scatter": {
+   "word": "nevoie",
+   "n": 1,
+   "offset": -0.1,
+   "sfx": "whoosh"
+  },
+  "someone": {
+   "word": "cineva",
+   "n": 1,
+   "sfx": "pop"
+  },
+  "scatterOut": {
+   "word": "hei"
+  },
+  "quote": {
+   "word": "hai",
+   "sfx": "pop"
+  },
+  "quoteOut": {
+   "seg": 2,
+   "offset": 0.4
+  },
+  "liant": {
+   "word": "liantul",
+   "sfx": "pop"
+  },
+  "hook": {
+   "word": "hook",
+   "sfx": "pop"
+  },
+  "liantOut": {
+   "word": "pentru",
+   "n": 2,
+   "offset": -0.1
+  },
+  "end": {
+   "t": -2.5
+  },
+  "outro": {
+   "t": -2.5,
+   "sfx": "whoosh"
+  }
+ }
+}
