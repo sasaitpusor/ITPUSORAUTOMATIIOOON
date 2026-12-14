@@ -24,8 +24,8 @@
 | `google` | obiect | `rating` (număr sau null), `recenzii` (număr sau null), `link` (text) |
 | `reclame_active` | adevărat / fals / null | din Meta Ad Library; null dacă n-ai verificat |
 | `rezumat` | text | ce face firma, 1–2 propoziții, cu cuvintele tale |
-| `semnale` | listă | fiecare `{serviciu, sursa, text}`; `sursa` e `profil`, `site`, `google`, `social` sau `ads` |
-| `nevoi` | obiect | `crm`, `funnel`, `video`, `google`, `reclame`: fiecare 0–3 |
+| `semnale` | listă | fiecare `{serviciu, sursa, text}`; `sursa` e `profil`, `site`, `google`, `social`, `ads`, `presa` sau `firma` |
+| `nevoi` | obiect | `crm`, `funnel`, `video`, `google`, `reclame`, `social`: fiecare 0–3 (membrii vechi pot să nu aibă `social`) |
 | `serviciu_principal` | text | cheia serviciului cu nivelul cel mai mare |
 | `rol` | text | `client`, `partener`, `client+partener` sau `concurent` |
 | `potential_partener` | număr | 0–3 |
@@ -35,12 +35,32 @@
 | `portofoliu` | text | ce putem arăta, sau „de construit” |
 | `mesaj_121` | text | ciorna de mesaj; gol pentru concurenți |
 | `limba` | text | `ro`, `es` sau `en` |
-| `etapa` | text | `colectat` sau `analizat` |
+| `etapa` | text | `colectat` (doar din BNI Connect), `analizat` (scanare scurtă și scor) sau `audit` (audit în detaliu, cu rapoarte) |
 | `status` | text | doar la creare: `nou`. După aceea îl schimbă echipa din panou |
 | `note` | text | doar la creare: gol. După aceea îl scrie echipa |
 | `colectat_la`, `analizat_la` | text | data, `AAAA-LL-ZZ` |
+| `scan` | obiect | rezumatul scanării automate, vezi mai jos |
+| `audit` | obiect | auditul în detaliu și cele două rapoarte, vezi `audit.md` |
+| `date_firma` | obiect | date publice despre firmă, din audit, vezi `audit.md` |
 
 La etapa `colectat` completezi ce ai din BNI Connect; restul câmpurilor lipsesc până la analiză.
+
+**`scan`** e scurt, ca baza să rămână ușoară la 1000 de membri. Scanerul îl dă gata făcut, în câmpul
+`scan_baza` al fiecărui membru din fișierul lui:
+
+```json
+{"la": "AAAA-LL-ZZ",
+ "site": {"stare": "ok|eroare_http|nescanat", "https": true, "telefon_mobil": true, "formular": true,
+          "programare": ["calendly"], "whatsapp": true, "pixel_meta": false, "ga4": false, "gtm": false,
+          "constructor": "WordPress", "an_subsol": 2021, "blog": true},
+ "pagespeed": {"performanta": 54, "seo": 92, "lcp_s": 4.1},
+ "google": {"rating": 4.8, "recenzii": 61, "potrivire": "site|nume|nesigur", "link": "https://maps.google.com/?cid=..."}}
+```
+
+`telefon_mobil` vine din `viewport`, iar `formular` e adevărat dacă pagina principală sau cea de
+contact au formular. Ce a dat eroare lipsește din obiect. Captura de ecran a site-ului nu intră în
+bază. Dacă `google.potrivire` e `site` sau `nume`, copiezi nota și recenziile și în câmpul `google`
+al membrului; la `nesigur` le lași cum erau.
 
 **Id-ul de rezervă**, când nu ai un număr din URL: `bni-` + numele și firma, cu litere mici, fără
 diacritice, cu cratime în loc de spații (de exemplu `bni-ana-pop-clinica-dentara-sorriso`).
@@ -59,6 +79,10 @@ diacritice, cu cratime în loc de spații (de exemplu `bni-ana-pop-clinica-denta
    dată; după un apel mare aștepți 2 secunde.
 6. Dacă un apel e refuzat pentru că versiunea s-a schimbat (cineva a modificat statusul din panou),
    citești documentul cu `db_get`, iei versiunea nouă și refaci `merge`-ul doar cu câmpurile analizei.
+
+**După scanarea automată**, pentru fiecare membru din fișierul scanerului: `merge` cu `scan`, cu
+semnalele noi adăugate la cele vechi (fără dubluri), cu nevoile reevaluate de tine și cu scorul
+recalculat. Scorul preliminar al scanerului (`prescor`) nu se scrie în bază: e doar pentru ordine.
 
 Textele pe care le scrii trebuie să fie text simplu, fără HTML. Linkurile din `link_bni`, `social` și
 `google.link` încep cu https://. La `site` păstrezi `http://` dacă site-ul chiar nu are https: e un semnal,

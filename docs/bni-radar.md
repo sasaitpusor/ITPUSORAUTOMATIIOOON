@@ -5,8 +5,47 @@ din BNI Connect și din prezența lor online. Are două părți:
 
 | Parte | Unde | Ce face |
 |---|---|---|
-| Skill-ul `bni-radar` | [`skills/bni-radar/`](../skills/bni-radar/) | caută în BNI Connect, verifică site-ul, Google, rețelele și reclamele, dă nivel de nevoie pe fiecare serviciu, scor și ciornă de mesaj pentru 1-2-1, și scrie totul în bază |
-| Panoul „Radar BNI” | [claude.ai/artifact/2ouNa8MRL2JYEt6ZrwR7uB](https://claude.ai/artifact/2ouNa8MRL2JYEt6ZrwR7uB), sursa în [`panouri/radar-bni/`](../panouri/radar-bni/) | arată matricea industrie × serviciu, ce portofolii să faceți întâi, tabelul filtrabil, statusul și notele fiecărui contact |
+| Skill-ul `bni-radar` | [`skills/bni-radar/`](../skills/bni-radar/) | caută în BNI Connect, scanează site-ul, Google, rețelele și reclamele, dă nivel de nevoie pe fiecare dintre cele șase servicii, scor și ciornă de mesaj pentru 1-2-1; pentru primii 50 face auditul și cele două rapoarte; scrie totul în bază |
+| Panoul „Radar BNI” | [claude.ai/artifact/2ouNa8MRL2JYEt6ZrwR7uB](https://claude.ai/artifact/2ouNa8MRL2JYEt6ZrwR7uB), sursa în [`panouri/radar-bni/`](../panouri/radar-bni/) | arată matricea industrie × serviciu, ce portofolii să faceți întâi, tabelul filtrabil, statusul și notele fiecărui contact, raportul pentru membru și fișa internă |
+
+## Pâlnia: 1000 pe scurt, 50 în detaliu
+
+| Etapă | Pentru cine | Cum | Ritm |
+|---|---|---|---|
+| 1. Colectare | toți membrii din lot | Claude in Chrome, logat în BNI Connect, cu [promptul de colectare rapidă](bni-radar-prompt-chrome-lista.md) | 50 pe conversație, 100 pe zi |
+| 2. Scanare scurtă | toți | scanerul [`skills/bni-radar/scripts/scan.mjs`](../skills/bni-radar/scripts/scan.mjs) (site, formular, programare, pixeli, viteză pe mobil, Google Maps), apoi Claude dă nevoile, scorul și ciorna | câteva minute la 100 de membri |
+| 3. Audit | primii 50 după scor | Claude in Chrome cu [promptul de audit](bni-radar-prompt-chrome-audit.md): Google Maps, rețele, Meta Ad Library, presă, aplicația voastră de date despre firme (deschisă de voi într-un tab) | 5 membri pe conversație |
+| 4. Rapoarte | primii 50 | Claude scrie, din faptele auditului, raportul pentru membru și fișa internă; în panou se printează sau se salvează ca PDF | – |
+
+Cu 100 de profiluri pe zi, 1000 de membri înseamnă cam două săptămâni de colectare. Scanarea și
+rapoartele nu depind de BNI Connect și merg în paralel.
+
+### Scanerul
+
+```bash
+node skills/bni-radar/scripts/scan.mjs content/exports/lot.json --semnez "BNI Crystal" --oras Cluj-Napoca --top 50
+```
+
+- Rulează cu Node 18 sau mai nou, fără pachete de instalat. Scrie rezultatul în `content/exports/scan-<data>.json`.
+- **Cheia Google** (`GOOGLE_API_KEY`): un proiect în Google Cloud cu PageSpeed Insights API și Places
+  API (New) activate. PageSpeed e gratuit. Places costă, la căutarea cu notă și număr de recenzii,
+  aproximativ 35 USD la 1000 de căutări, cu primele 1000 pe lună gratuite. Pentru 1000 de membri e
+  deci gratuit sau câteva zeci de dolari o dată. Verificați prețul curent pe pagina de prețuri Google
+  Maps Platform înainte de a porni.
+- În sesiunea Claude Code din cloud, site-urile membrilor se deschid doar dacă rețeaua mediului le
+  permite. Altfel scanerul le marchează „nescanat”, nu „căzut”. Cheia Google se poate salva în mediu
+  (ca secret pentru `www.googleapis.com` și `places.googleapis.com`, în antetul `X-Goog-Api-Key`).
+
+### Rapoartele
+
+- **Raport pentru membru** („Audit de prezență online”): ce merge bine, unde pierde clienți, cu
+  dovezi și data verificării, și trei pași pe care i-am face. Fără prețuri, fără promisiuni în cifre,
+  fără nume de concurenți și fără nimic intern. Se dă la 1-2-1, ca dar.
+- **Fișă internă**: scorul, pachetul propus, trei argumente, obiecțiile probabile cu răspuns, riscurile
+  (de exemplu un concurent în același capitol) și ce ceri la final.
+
+Amândouă se deschid din panou, la fiecare membru cu audit, și se salvează ca PDF din fereastra de
+printare a browserului.
 
 ## Pornire
 
@@ -24,7 +63,9 @@ Fără browser merge și manual: lipiți textul profilurilor în conversație ș
 ## Ce nu face, intenționat
 
 - Nu trimite mesaje și nu cere 1-2-1 din BNI Connect: ciornele le trimite un om.
-- Nu folosește exportul și nu deschide zeci de profiluri deodată (cel mult 25 pe rulare).
+- Nu folosește exportul și nu deschide zeci de profiluri deodată (cel mult 25 pe rulare cu analiză, 50 la colectarea simplă, 100 pe zi).
+- Nu completează formulare, nu scrie pe chat și nu urmărește conturi la audit: orice acțiune îl contactează pe om.
+- Din aplicația de date despre firme ia doar date despre firmă, nu despre asociați ca persoane.
 - Nu salvează telefoane, emailuri sau date din „My Bio”. Contactul rămâne în BNI Connect, la link.
 
 ## Etape

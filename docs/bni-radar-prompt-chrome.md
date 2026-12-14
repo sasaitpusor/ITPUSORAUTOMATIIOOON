@@ -1,8 +1,11 @@
-# Prompt pentru Claude in Chrome (fără skill instalat)
+# Prompt pentru Claude in Chrome: colectare cu analiză (fără skill instalat)
 
 Se lipește într-o conversație nouă cu Claude in Chrome, în browserul în care ești logat în BNI Connect.
 Înainte, completează cele două rânduri de sus: LOT și SEMNEZ. Câte 25 de membri pe conversație.
 Blocurile JSON pe care le dă la final se aduc în sesiunea de lucru, ca să fie încărcate în panoul Radar BNI.
+
+Pentru volum mare (pâlnia de 1000 de membri) folosește în loc `bni-radar-prompt-chrome-lista.md`, care doar
+colectează, iar pentru primii 50 `bni-radar-prompt-chrome-audit.md`.
 
 ```text
 Lucrezi pentru mine în BNI Connect, în tab-ul ăsta, unde sunt deja logat. Vreau o listă de potențiali clienți dintre membrii BNI, cu dovezi pentru fiecare.
@@ -17,6 +20,7 @@ Marketing complet, sub brandul nostru:
 - video: filmarea clipurilor pentru reclame pe Facebook, Instagram și TikTok
 - google: Google Business Profile și SEO local
 - reclame: rularea campaniilor pe Meta, TikTok și Google
+- social: social media management (calendar de postări, conținut, răspunsuri la comentarii) pe Facebook, Instagram și TikTok
 Portofoliu: ITP Ușor (aplicația noastră, la aproape 200 de stații ITP din România) și multe service-uri auto. Automatizarea pentru agenții de turism e în lucru. Nu inventa alte rezultate, cifre sau clienți.
 
 ## Reguli
@@ -33,12 +37,12 @@ Portofoliu: ITP Ușor (aplicația noastră, la aproape 200 de stații ITP din Ro
    - Google Maps, „firmă + oraș”: ratingul, numărul de recenzii, dacă răspunde la ele;
    - Facebook, Instagram, TikTok: a postat video în ultimele 3 luni?
    - Meta Ad Library: are reclame active?
-4. Dai un nivel de la 0 la 3 pe fiecare serviciu:
+4. Dai un nivel de la 0 la 3 pe fiecare dintre cele șase servicii:
    - 0: nu are nevoie sau o are deja bine rezolvată;
    - 1: domeniul se pretează, dar n-ai niciun semnal;
    - 2: un semnal concret;
    - 3: două sau mai multe semnale, sau o spune chiar el în profil.
-   Exemple: fără site → funnel 3; site vechi, fără https sau fără formular → funnel 2; fără Google Business Profile → google 3; sub 20 de recenzii, rating sub 4,3 sau recenzii fără răspuns → google 2; doar telefon, fără programare online, într-un domeniu cu programări → crm 2; afacere B2C fără video în ultimele 3 luni → video 2; reclame doar cu imagini statice sau care trimit pe Messenger → reclame 2.
+   Exemple: fără site → funnel 3; site vechi, fără https sau fără formular → funnel 2; fără Google Business Profile → google 3; sub 20 de recenzii, rating sub 4,3 sau recenzii fără răspuns → google 2; doar telefon, fără programare online, într-un domeniu cu programări → crm 2; afacere B2C fără video în ultimele 3 luni → video 2; afacere B2C locală fără conturi pe rețele sau cu ultima postare mai veche de 30 de zile → social 2; reclame doar cu imagini statice sau care trimit pe Messenger → reclame 2.
 5. Calculezi scorul (0–100) din patru părți:
    - nevoie (max 50): nivelul cel mai mare × 10, plus 5 pentru fiecare alt serviciu cu nivel 2 sau 3;
    - portofoliu: auto 20; turism 12; sănătate, frumusețe, imobiliare, construcții, educație, fitness, evenimente 8; restul 4;
@@ -48,7 +52,7 @@ Portofoliu: ITP Ușor (aplicația noastră, la aproape 200 de stații ITP din Ro
 
 ## Ce îmi dai
 După fiecare 5 membri, scrii un bloc de cod JSON cu ei, ca să nu se piardă nimic dacă se întrerupe ceva. Fiecare membru e un obiect cu exact câmpurile astea:
-{"bni_id":"bni-<număr>","nume":"","firma":"","clasificare":"","industrie":"auto|sanatate|frumusete|imobiliare|constructii|turism|horeca|educatie|fitness|evenimente|comert|b2b|servicii_profesionale|financiar|it|altele","tara":"RO","oras":"","capitol":"","link_bni":"https://...","site":"","social":{"facebook":"","instagram":"","tiktok":"","linkedin":""},"google":{"rating":null,"recenzii":null,"link":""},"reclame_active":null,"rezumat":"","semnale":[{"serviciu":"crm|funnel|video|google|reclame","sursa":"profil|site|google|social|ads","text":""}],"nevoi":{"crm":0,"funnel":0,"video":0,"google":0,"reclame":0},"serviciu_principal":"","rol":"client|partener|client+partener","potential_partener":0,"scor":0,"scor_detaliu":{"nevoie":0,"portofoliu":0,"acces":0,"marime":0},"motiv":"","portofoliu":"ITP Ușor + service-uri auto|în lucru (agenții de turism)|de construit","mesaj_121":"","limba":"ro","etapa":"analizat","analizat_la":"AAAA-LL-ZZ"}
+{"bni_id":"bni-<număr>","nume":"","firma":"","clasificare":"","industrie":"auto|sanatate|frumusete|imobiliare|constructii|turism|horeca|educatie|fitness|evenimente|comert|b2b|servicii_profesionale|financiar|it|altele","tara":"RO","oras":"","capitol":"","link_bni":"https://...","site":"","social":{"facebook":"","instagram":"","tiktok":"","linkedin":""},"google":{"rating":null,"recenzii":null,"link":""},"reclame_active":null,"rezumat":"","semnale":[{"serviciu":"crm|funnel|video|google|reclame|social","sursa":"profil|site|google|social|ads","text":""}],"nevoi":{"crm":0,"funnel":0,"video":0,"google":0,"reclame":0,"social":0},"serviciu_principal":"","rol":"client|partener|client+partener","potential_partener":0,"scor":0,"scor_detaliu":{"nevoie":0,"portofoliu":0,"acces":0,"marime":0},"motiv":"","portofoliu":"ITP Ușor + service-uri auto|în lucru (agenții de turism)|de construit","mesaj_121":"","limba":"ro","etapa":"analizat","analizat_la":"AAAA-LL-ZZ"}
 
 La final, scrie scurt:
 A) un tabel cu scorul, firma, orașul, nevoia principală și motivul într-o propoziție, ordonat după scor;

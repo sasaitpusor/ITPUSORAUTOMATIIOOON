@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Radar BNI</title>
-<meta name="claude:search" content="Panou de prospectare pentru membrii unei rețele de afaceri. O matrice industrie × serviciu arată câți membri au nevoie de CRM, site, video, Google sau reclame. Dedesubt, un tabel filtrabil cu scor, motiv, semnale și ciornă de mesaj, unde echipa schimbă statusul fiecărui contact și lasă note. Seamănă cu un CRM ușor sau cu o fișă de scouting.">
+<meta name="claude:search" content="Panou de prospectare pentru membrii unei rețele de afaceri. O matrice industrie × serviciu arată câți membri au nevoie de CRM, site, video, Google, reclame sau social media. Dedesubt, un tabel filtrabil cu scor, motiv, semnale și ciornă de mesaj, unde echipa schimbă statusul fiecărui contact și lasă note; pentru membrii auditați se deschide un raport de audit pentru client și o fișă internă, de descărcat. Seamănă cu un CRM ușor sau cu o fișă de scouting.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
@@ -30,7 +30,7 @@ h2{font-size:22px;line-height:1.2;margin:0 0 4px}
 .big{font-size:clamp(72px,11vw,136px);line-height:.9;margin:0}
 .facts{margin:10px 0 0;padding:0;list-style:none;font-size:15px}.facts li{padding:6px 0;border-top:1px solid color-mix(in srgb,currentColor 25%,transparent)}
 .sub{color:var(--mute);margin:0 0 18px;font-size:15px}
-.hm{display:grid;grid-template-columns:minmax(96px,1.3fr) repeat(5,minmax(0,1fr));gap:2px;font-size:14px}
+.hm{display:grid;grid-template-columns:minmax(96px,1.3fr) repeat(6,minmax(0,1fr));gap:2px;font-size:14px}
 .hm .h{font-size:13px;color:var(--mute);padding:0 2px 6px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hm .r{padding:10px 8px 10px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;align-self:center}
 .cell{border:0;border-radius:4px;min-height:44px;font:600 15px Inter,sans-serif;font-variant-numeric:tabular-nums;cursor:pointer;background:var(--soft);color:var(--mute)}
@@ -63,10 +63,55 @@ tr.det td{background:var(--soft);padding:20px}
 #tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;padding:8px 10px;border-radius:6px;max-width:260px;opacity:0;transition:opacity .12s;z-index:5}
 .more{margin:16px 0 0}
 footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+.aud{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+#rv{position:fixed;inset:0;z-index:10;background:var(--soft);overflow:auto;overscroll-behavior:contain}
+#rv .tb{position:sticky;top:0;z-index:1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px max(3vw,12px);background:var(--bg);border-bottom:1px solid var(--line)}
+#rv .tb .sp{flex:1}#rv .tb label{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mute)}#rv .tb input{width:min(260px,60vw)}
+#rv .tb .warn input{border-color:var(--ink);box-shadow:0 0 0 2px var(--field)}
+#rv .hint{font-size:14px;color:var(--mute);margin:0;padding:8px max(3vw,12px) 0;max-width:900px}
+#rv .page{padding:16px max(3vw,8px) 48px}@media(max-width:600px){#rv .tb{position:static}}#rv .page .rep{box-shadow:0 1px 3px rgba(0,0,0,.12),0 8px 28px rgba(0,0,0,.08)}
 @media(max-width:900px){.top{grid-template-columns:1fr}.field{border-right:0;border-bottom:1px solid var(--fline)}.dg{grid-template-columns:1fr}}
-@media(max-width:520px){.hm{grid-template-columns:minmax(78px,1.1fr) repeat(5,minmax(0,1fr));font-size:13px}.hm .h{font-size:12px}.sc{text-align:left}}
+@media(max-width:520px){.hm{grid-template-columns:minmax(72px,1fr) repeat(6,minmax(0,1fr));font-size:13px}.hm .h{font-size:12px}.sc{text-align:left}}
 @media(prefers-reduced-motion:reduce){#tip{transition:none}}
 pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+</style><style id="repcss">
+.rep{--k:#0b0b0b;--m:#545a56;--l:#dfe3e0;--a:#b8f5d0;color-scheme:light;background:#fff;color:var(--k);font:15px/1.55 Inter,system-ui,sans-serif;max-width:794px;margin:0 auto;padding:0 0 36px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rep *{box-sizing:border-box;min-width:0}
+.rep h1,.rep h2,.rep .n{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;letter-spacing:-.01em}
+.rep .rh{background:var(--a);padding:34px 44px 30px}
+.rep.in .rh{background:var(--k);color:#fff}
+.rep .br{display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;font-size:13px;font-weight:600;margin:0}
+.rep h1{font-size:40px;line-height:1.05;margin:24px 0 10px;text-wrap:balance}
+.rep .ld{font-size:17px;margin:0;max-width:62ch}
+.rep .who{font-size:14px;margin:6px 0 0}
+.rep section{padding:24px 44px 0;break-inside:avoid}
+.rep h2{font-size:19px;line-height:1.2;margin:0 0 10px;padding-top:12px;border-top:2px solid var(--k)}
+.rep p{margin:0}
+.rep .cg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.rep .c{padding:10px 0 12px;border-bottom:1px solid var(--l);break-inside:avoid}
+.rep .c div{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.rep .mt{display:inline-flex;gap:3px;align-items:center;font-size:13px;color:var(--m);white-space:nowrap}
+.rep .mt i{display:inline-block;width:14px;height:8px;border-radius:2px;background:var(--l)}.rep .mt i.f{background:var(--k)}
+.rep .mt b{font-weight:600;margin-left:6px;color:var(--k)}.rep .mt.nv b{color:var(--m);font-weight:400}
+.rep .c p{margin-top:4px;font-size:14px;color:#2b2f2c}
+.rep ul,.rep ol{margin:0;padding-left:20px}.rep li{margin:0 0 10px}.rep li:last-child{margin-bottom:0}
+.rep li p{margin-top:2px}.rep .why{color:var(--m);font-size:14px}
+.rep ol.st{list-style:none;padding:0;counter-reset:s}.rep ol.st li{counter-increment:s;display:grid;grid-template-columns:36px minmax(0,1fr);gap:0 12px}
+.rep ol.st li::before{content:counter(s);font:700 26px/1.05 "Space Grotesk",sans-serif;grid-row:span 2}
+.rep .cta{margin:28px 44px 0;padding:20px 22px;background:var(--a);break-inside:avoid}
+.rep .cta h2{border:0;padding:0}.rep .cta .sig{margin-top:12px;font-weight:600}
+.rep .scr{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-top:14px}.rep .scr .n{font-size:56px;line-height:.9}.rep .scr span{font-size:14px}
+.rep .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.rep dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:14px}.rep dt{color:var(--m)}.rep dd{margin:0}
+.rep .ob dt{color:var(--k);font-weight:600;grid-column:1/-1;margin-top:6px}.rep .ob dd{grid-column:1/-1}
+.rep .mg{white-space:pre-wrap;border:1px solid var(--l);padding:12px;font-size:14px}
+.rep .chips span{display:inline-block;border:1px solid var(--k);border-radius:4px;padding:1px 8px;margin:0 6px 6px 0;font-size:14px;font-weight:600}
+.rep a{color:var(--k);overflow-wrap:anywhere}
+.rep footer{padding:26px 44px 0;font-size:13px;color:var(--m);border:0;background:none}
+@media(max-width:600px){.rep .rh,.rep section,.rep footer{padding-left:18px;padding-right:18px}.rep .cta{margin-left:18px;margin-right:18px}.rep .cg,.rep .two{grid-template-columns:1fr}.rep h1{font-size:32px}}
+@page{size:A4;margin:12mm 0}
+@media print{body{background:#fff}.rep{max-width:none;box-shadow:none!important}}
+
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font:400 13px/1.6 Inter,sans-serif}.stack td.sc{width:auto}.stack td:empty{display:none}.stack tr.row{border-bottom:1px solid var(--line)}.stack td.full{padding:16px 12px}.stack td.full::before{display:none}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
@@ -98,6 +143,7 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
     <label>Rol<select id="f-rol"></select></label>
     <label>Status<select id="f-st"></select></label>
     <label>Oraș<select id="f-oras"></select></label>
+    <label>Etapă<select id="f-et"><option value="">oricare</option><option value="colectat">colectat</option><option value="analizat">analizat</option><option value="audit">cu audit</option></select></label>
     <label>Scor minim<select id="f-min"><option value="0">oricare</option><option value="50">50+</option><option value="65">65+</option><option value="75">75+</option></select></label>
     <button class="b g" type="button" id="reset">Resetează</button>
   </form>
@@ -107,32 +153,47 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
   </div>
   <p class="more"><button class="b g" type="button" id="more" hidden>Arată mai mulți</button></p>
 </section>
-<footer class="band">Datele vin din profilurile BNI Connect și din verificări publice (site, Google, rețele, Meta Ad Library), adunate de skill-ul bni-radar. Nu salvăm telefoane, emailuri sau date personale; contactul rămâne în BNI Connect, la linkul fiecărui membru.</footer>
+<footer class="band">Datele vin din profilurile BNI Connect și din verificări publice (site, viteză pe mobil, Google, rețele, Meta Ad Library, presă), adunate de skill-ul bni-radar. Nu salvăm telefoane, emailuri sau date personale; contactul rămâne în BNI Connect, la linkul fiecărui membru.</footer>
 <div id="tip" role="tooltip"></div>
+<div id="rv" hidden role="dialog" aria-modal="true" aria-label="Raport">
+  <div class="tb">
+    <button class="b g" type="button" id="rv-back">Înapoi la listă</button>
+    <button class="b g" type="button" id="rv-cl" aria-pressed="true">Raport pentru membru</button>
+    <button class="b g" type="button" id="rv-in" aria-pressed="false">Fișă internă</button>
+    <span class="sp"></span>
+    <label id="rv-sigl">Semnat de<input id="rv-sig" type="text" placeholder="Nume, BNI capitol"></label>
+    <button class="b g" type="button" id="rv-copy">Copiază textul</button>
+    <button class="b" type="button" id="rv-dl">Descarcă</button>
+    <span class="ok" id="rv-ok" role="status"></span>
+  </div>
+  <p class="hint" id="rv-hint">Fișierul descărcat se deschide în browser; de acolo îl salvați ca PDF din Printare (Ctrl+P sau Cmd+P).</p>
+  <div class="page" id="rv-page"></div>
+</div>
 <script>
 {
-const SV=[["crm","CRM"],["funnel","Site / funnel"],["video","Video"],["google","Google"],["reclame","Reclame"]];
+const SV=[["crm","CRM"],["funnel","Site / funnel"],["video","Video"],["google","Google"],["reclame","Reclame"],["social","Social media"]];
 const SVN=Object.fromEntries(SV);
-const SVS={crm:"CRM",funnel:"Site",video:"Video",google:"Google",reclame:"Reclame"};
-const SVT={crm:"CRM și automatizări",funnel:"site sau funnel",video:"clipuri video",google:"Google",reclame:"reclame"};
+const SVS={crm:"CRM",funnel:"Site",video:"Video",google:"Google",reclame:"Reclame",social:"Social"};
+const SVT={crm:"CRM și automatizări",funnel:"site sau funnel",video:"clipuri video",google:"Google",reclame:"reclame",social:"social media"};
 const IND={auto:"Auto",sanatate:"Sănătate",frumusete:"Frumusețe",imobiliare:"Imobiliare",constructii:"Construcții",turism:"Turism",horeca:"Horeca",educatie:"Educație",fitness:"Fitness",evenimente:"Evenimente",comert:"Comerț",b2b:"B2B",servicii_profesionale:"Servicii profesionale",financiar:"Financiar",it:"IT",marketing:"Marketing",altele:"Altele"};
 const PORT={auto:"avem dovezi: ITP Ușor și service-urile auto",turism:"în lucru: agenții de turism"};
 const ROL={client:"Client",partener:"Partener","client+partener":"Client și partener",concurent:"Concurent"};
 const STATUS=["nou","de contactat","1-2-1 cerut","1-2-1 făcut","ofertă","client","nepotrivit"];
-const SRC={profil:"profil BNI",site:"site",google:"Google",social:"rețele",ads:"Ad Library"};
+const SRC={profil:"profil BNI",site:"site",google:"Google",social:"rețele",ads:"Ad Library",presa:"presă",firma:"date firmă"};
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const num=v=>Number.isFinite(+v)?+v:0;
 const lvl=(r,k)=>Math.max(0,Math.min(3,Math.round(num(r.nevoi&&r.nevoi[k]))));
 const isClient=r=>r.rol==="client"||r.rol==="client+partener";
 const isPart=r=>r.rol==="partener"||r.rol==="client+partener";
-const done=r=>r.etapa==="analizat";
+const done=r=>r.etapa==="analizat"||r.etapa==="audit";
+const hasAud=r=>!!(r.audit&&typeof r.audit==="object"&&r.audit.canale);
 const hasNeed=r=>done(r)&&isClient(r)&&SV.some(([k])=>lvl(r,k)>=2);
 const https=u=>typeof u==="string"&&/^https:\/\/\S+$/i.test(u.trim());
 const indName=k=>IND[k]||String(k||"necunoscută");
 const today=()=>{const d=new Date(),p=n=>String(n).padStart(2,"0");return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())};
 let rows=[],open=null,limit=100,db=null,user=null,me=null,names={};
-const F={q:"",sv:"",ind:"",rol:"",st:"",oras:"",min:"0"};
+const F={q:"",sv:"",ind:"",rol:"",st:"",oras:"",et:"",min:"0"};
 try{Object.assign(F,JSON.parse(localStorage.getItem("radar-bni-filtre")||"{}"))}catch(e){}
 const keep=()=>{try{localStorage.setItem("radar-bni-filtre",JSON.stringify(F))}catch(e){}};
 
@@ -147,9 +208,9 @@ function matrix(){
 
 function renderTop(){
   const an=rows.filter(done),need=rows.filter(hasNeed),m=matrix();
-  const wait=rows.length-an.length,part=an.filter(isPart).length,met=rows.filter(r=>["1-2-1 cerut","1-2-1 făcut","ofertă","client"].includes(r.status)).length;
+  const wait=rows.length-an.length,part=an.filter(isPart).length,aud=rows.filter(hasAud).length,met=rows.filter(r=>["1-2-1 cerut","1-2-1 făcut","ofertă","client"].includes(r.status)).length;
   $("#big").textContent=need.length;
-  $("#facts").innerHTML=[`din ${an.length} membri analizați`,`${wait} colectați, încă neanalizați`,`${part} parteneri de recomandare posibili`,`${met} cu 1-2-1 cerut, făcut sau mai departe`].map(t=>`<li>${esc(t)}</li>`).join("");
+  $("#facts").innerHTML=[`din ${an.length} membri analizați`,`${wait} colectați, încă neanalizați`,`${part} parteneri de recomandare posibili`,`${aud} cu audit și rapoarte gata`,`${met} cu 1-2-1 cerut, făcut sau mai departe`].map(t=>`<li>${esc(t)}</li>`).join("");
   const cells=[];for(const [i,v] of Object.entries(m))for(const [k] of SV)if(v.c[k])cells.push({i,k,n:v.c[k],avg:Math.round(v.s[k]/v.c[k])});
   cells.sort((a,b)=>b.n-a.n||b.avg-a.avg);
   if(!rows.length){$("#title").textContent="Baza e goală deocamdată";}
@@ -174,7 +235,7 @@ function filtered(){
   const q=F.q.trim().toLowerCase(),min=num(F.min);
   return rows.filter(r=>(!q||[r.nume,r.firma,r.clasificare,r.oras,r.capitol].join(" ").toLowerCase().includes(q))
     &&(!F.sv||lvl(r,F.sv)>=2)&&(!F.ind||(r.industrie||"altele")===F.ind)&&(!F.rol||r.rol===F.rol)
-    &&(!F.st||(r.status||"nou")===F.st)&&(!F.oras||r.oras===F.oras)&&(!min||num(r.scor)>=min))
+    &&(!F.st||(r.status||"nou")===F.st)&&(!F.oras||r.oras===F.oras)&&(!F.et||(F.et==="audit"?hasAud(r):r.etapa===F.et&&!hasAud(r)))&&(!min||num(r.scor)>=min))
     .sort((a,b)=>(done(b)-done(a))||num(b.scor)-num(a.scor)||String(a.nume).localeCompare(String(b.nume),"ro"));
 }
 
@@ -194,6 +255,7 @@ function detail(r){
   const links=[link(r.link_bni,"Profil BNI Connect"),link(r.site,"Site"),link(so.facebook,"Facebook"),link(so.instagram,"Instagram"),link(so.tiktok,"TikTok"),link(so.linkedin,"LinkedIn"),link(g.link,"Google Maps")].filter(Boolean).join(" ");
   const who=r.status_de?(names[r.status_de]||"cineva"):"",when=r.status_la?` · schimbat ${who?"de "+who+" ":""}la ${r.status_la}`:"";
   return `<div class="dg"><div>
+    ${hasAud(r)?`<h3>Audit din ${esc(r.audit.la||"–")}</h3><p class="aud"><button class="b" type="button" data-rep="cl">Raport pentru membru</button><button class="b g" type="button" data-rep="in">Fișă internă</button></p>`:""}
     ${r.motiv?`<h3>De ce</h3><p style="margin:0">${esc(r.motiv)}</p>`:""}
     ${r.rezumat?`<h3>Ce face</h3><p style="margin:0">${esc(r.rezumat)}</p>`:""}
     <h3>Semnale</h3>${sig}
@@ -228,7 +290,7 @@ function renderFilters(){
   const ind=[...new Set(rows.map(r=>r.industrie||"altele"))].sort((a,b)=>indName(a).localeCompare(indName(b),"ro")).map(i=>[i,indName(i)]);
   const or=[...new Set(rows.map(r=>r.oras).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"ro")).map(o=>[o,o]);
   opts($("#f-sv"),SV,"oricare",F.sv);opts($("#f-ind"),ind,"toate",F.ind);opts($("#f-rol"),Object.entries(ROL),"oricare",F.rol);
-  opts($("#f-st"),STATUS.map(s=>[s,s]),"oricare",F.st);opts($("#f-oras"),or,"toate",F.oras);$("#f-min").value=F.min;$("#f-q").value=F.q;
+  opts($("#f-st"),STATUS.map(s=>[s,s]),"oricare",F.st);opts($("#f-oras"),or,"toate",F.oras);$("#f-min").value=F.min;$("#f-et").value=F.et||"";$("#f-q").value=F.q;
 }
 
 async function resolveNames(){
@@ -238,10 +300,10 @@ async function resolveNames(){
 
 function render(){renderTop();renderFilters();renderTable()}
 
-for(const [id,key] of [["#f-q","q"],["#f-sv","sv"],["#f-ind","ind"],["#f-rol","rol"],["#f-st","st"],["#f-oras","oras"],["#f-min","min"]])
+for(const [id,key] of [["#f-q","q"],["#f-sv","sv"],["#f-ind","ind"],["#f-rol","rol"],["#f-st","st"],["#f-oras","oras"],["#f-et","et"],["#f-min","min"]])
   $(id).addEventListener(id==="#f-q"?"input":"change",e=>{F[key]=e.target.value;limit=100;keep();renderTop();renderTable()});
 $("#bar").addEventListener("submit",e=>e.preventDefault());
-$("#reset").addEventListener("click",()=>{Object.assign(F,{q:"",sv:"",ind:"",rol:"",st:"",oras:"",min:"0"});keep();render()});
+$("#reset").addEventListener("click",()=>{Object.assign(F,{q:"",sv:"",ind:"",rol:"",st:"",oras:"",et:"",min:"0"});keep();render()});
 $("#more").addEventListener("click",()=>{limit+=100;renderTable()});
 const tip=$("#tip");
 $("#hm").addEventListener("pointermove",e=>{const c=e.target.closest(".cell");if(!c){tip.style.opacity=0;return}tip.textContent=c.dataset.t;tip.style.left=Math.min(e.clientX+14,innerWidth-270)+"px";tip.style.top=(e.clientY+16)+"px";tip.style.opacity=1});
@@ -253,6 +315,7 @@ $("#tb").addEventListener("click",async e=>{
   const det=e.target.closest("tr.det");
   if(!det){const tr=e.target.closest("tr.row");if(tr)toggle(tr);return}
   const r=rows.find(x=>x.id===det.dataset.id);if(!r)return;
+  const rb=e.target.closest("[data-rep]");if(rb){openRep(r.id,rb.dataset.rep,rb);return}
   if(e.target.closest("[data-copy]")){const out=det.querySelector("[data-copied]");try{await navigator.clipboard.writeText(r.mesaj_121||"");out.textContent="Copiat"}catch(err){const s=getSelection(),rg=document.createRange();rg.selectNodeContents(det.querySelector(".msg"));s.removeAllRanges();s.addRange(rg);out.textContent="Textul e selectat: copiați-l cu Ctrl+C"}}
   if(e.target.closest("[data-save]")){const out=det.querySelector("[data-saved]");
     if(!db){out.textContent="Nu pot salva: baza nu e disponibilă aici.";return}
@@ -263,6 +326,91 @@ $("#tb").addEventListener("click",async e=>{
 $("#tb").addEventListener("keydown",e=>{const tr=e.target.closest("tr.row");if(tr&&(e.key==="Enter"||e.key===" ")){e.preventDefault();toggle(tr)}});
 addEventListener("resize",()=>{clearTimeout(window.__rz);window.__rz=setTimeout(renderTop,150)});
 
+const BRAND="Romicat Marketing";
+const CH=["google","site","social","video","reclame","automatizare"];
+const FILL={bine:3,mediu:2,slab:1,lipsa:0};
+const L={
+  ro:{t:"Audit de prezență online",ver:"verificat la",ch:"Pe scurt, canal cu canal",bine:"Ce merge bine",prob:"Unde pierzi clienți",why:"De ce contează: ",prop:"Ce am face, în ordine",ex:"Ce am făcut deja",next:"Pasul următor",by:"Pregătit de",
+    st:{bine:"Bine",mediu:"De îmbunătățit",slab:"Slab",lipsa:"Lipsește",neverificat:"Neverificat"},
+    cn:{google:"Google",site:"Site",social:"Rețele sociale",video:"Video",reclame:"Reclame",automatizare:"Cereri și follow-up"},
+    cta:"Hai să vorbim 20 de minute la un 1-2-1 despre ce ai vrea să schimbi întâi.",
+    met:d=>`Am folosit doar informații publice: site-ul, Google Maps, paginile firmei pe rețele și Meta Ad Library, verificate la ${d}. Nu am completat formulare și nu am contactat pe nimeni.`},
+  en:{t:"Online presence audit",ver:"checked on",ch:"At a glance, channel by channel",bine:"What works well",prob:"Where you lose customers",why:"Why it matters: ",prop:"What we would do, in order",ex:"What we have already done",next:"Next step",by:"Prepared by",
+    st:{bine:"Good",mediu:"Could be better",slab:"Weak",lipsa:"Missing",neverificat:"Not checked"},
+    cn:{google:"Google",site:"Website",social:"Social media",video:"Video",reclame:"Ads",automatizare:"Enquiries and follow-up"},
+    cta:"Let’s talk for 20 minutes at a 1-2-1 about what you would change first.",
+    met:d=>`We used public information only: the website, Google Maps, the company’s social pages and the Meta Ad Library, checked on ${d}. We did not fill in any form or contact anyone.`},
+  es:{t:"Auditoría de presencia online",ver:"revisado el",ch:"En resumen, canal por canal",bine:"Lo que funciona bien",prob:"Dónde pierdes clientes",why:"Por qué importa: ",prop:"Lo que haríamos, en orden",ex:"Lo que ya hemos hecho",next:"Siguiente paso",by:"Preparado por",
+    st:{bine:"Bien",mediu:"Mejorable",slab:"Débil",lipsa:"No existe",neverificat:"Sin revisar"},
+    cn:{google:"Google",site:"Web",social:"Redes sociales",video:"Vídeo",reclame:"Anuncios",automatizare:"Solicitudes y seguimiento"},
+    cta:"Hablemos 20 minutos en un 1-2-1 sobre lo que cambiarías primero.",
+    met:d=>`Solo usamos información pública: la web, Google Maps, las páginas de la empresa en redes y la Biblioteca de anuncios de Meta, revisadas el ${d}. No rellenamos formularios ni contactamos a nadie.`}};
+const arr=v=>Array.isArray(v)?v:[];
+const fdate=(iso,lang)=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso||""));if(!m)return String(iso||"");try{return new Intl.DateTimeFormat(lang==="en"?"en-GB":lang==="es"?"es-ES":"ro-RO",{day:"numeric",month:"long",year:"numeric"}).format(new Date(+m[1],m[2]-1,+m[3]))}catch(e){return iso}};
+const lei=v=>v==null||v===""||!Number.isFinite(+v)?"–":new Intl.NumberFormat("ro-RO").format(+v)+" lei";
+const SIGK="radar-bni-semnatura";
+const sigLocal=()=>{try{return localStorage.getItem(SIGK)||""}catch(e){return ""}};
+const signer=r=>sigLocal()||String((r.audit&&r.audit.semnat)||"");
+const sigBad=v=>!v.trim()||/\[|\]/.test(v);
+function meter(st,lg){const f=FILL[st];if(f==null)return `<span class="mt nv"><b>${esc(lg.st.neverificat)}</b></span>`;return `<span class="mt">${[0,1,2].map(i=>`<i class="${i<f?"f":""}"></i>`).join("")}<b>${esc(lg.st[st])}</b></span>`}
+function channels(a,lg){const c=a.canale||{};return `<div class="cg">${CH.filter(k=>c[k]).map(k=>`<div class="c"><div><strong>${esc(lg.cn[k])}</strong>${meter(c[k].stare,lg)}</div>${c[k].nota?`<p>${esc(c[k].nota)}</p>`:""}</div>`).join("")}</div>`}
+function repClient(r){
+  const a=r.audit,lg=L[r.limba]||L.ro,d=fdate(a.la,r.limba),sig=signer(r);
+  return `<article class="rep cl" lang="${esc(L[r.limba]?r.limba:"ro")}"><div class="rh"><p class="br"><span>${esc(BRAND)}</span><span>${esc(lg.t)} · ${esc(lg.ver)} ${esc(d)}</span></p>
+    <h1>${esc(r.firma||r.nume)}</h1>${a.rezumat?`<p class="ld">${esc(a.rezumat)}</p>`:""}</div>
+    <section><h2>${esc(lg.ch)}</h2>${channels(a,lg)}</section>
+    ${arr(a.bine).length?`<section><h2>${esc(lg.bine)}</h2><ul>${arr(a.bine).map(x=>`<li><strong>${esc(x.titlu)}</strong>${x.dovada?`<p>${esc(x.dovada)}</p>`:""}</li>`).join("")}</ul></section>`:""}
+    ${arr(a.probleme).length?`<section><h2>${esc(lg.prob)}</h2><ol>${arr(a.probleme).map(x=>`<li><strong>${esc(x.titlu)}</strong>${x.dovada?`<p>${esc(x.dovada)}</p>`:""}${x.de_ce?`<p class="why">${esc(lg.why+x.de_ce)}</p>`:""}</li>`).join("")}</ol></section>`:""}
+    ${arr(a.propuneri).length?`<section><h2>${esc(lg.prop)}</h2><ol class="st">${arr(a.propuneri).map(x=>`<li><strong>${esc(x.pas)}</strong><p>${esc(x.ce_schimba||"")}</p></li>`).join("")}</ol></section>`:""}
+    ${a.exemplu?`<section><h2>${esc(lg.ex)}</h2><p>${esc(a.exemplu)}</p></section>`:""}
+    <div class="cta"><h2>${esc(lg.next)}</h2><p>${esc(a.pas_urmator||lg.cta)}</p>${sig?`<p class="sig">${esc(lg.by)}: ${esc(sig)}</p>`:""}</div>
+    <footer>${esc(lg.met(d))}</footer></article>`;
+}
+function repIntern(r){
+  const a=r.audit,i=a.intern||{},df=r.date_firma||{},sd=r.scor_detaliu||{},lg=L.ro;
+  const dl=[["Cifră de afaceri",lei(df.cifra_afaceri)+(df.an_date?` (${df.an_date})`:"")],["Profit",lei(df.profit)],["Angajați",df.angajati??"–"],["Înființată",df.an_infiintare??"–"],["CAEN",df.caen||"–"],["Firme legate",df.firme_legate??"–"],["Sursa",[df.sursa,df.la].filter(Boolean).join(", ")||"neverificat"]];
+  return `<article class="rep in"><div class="rh"><p class="br"><span>Fișă internă · nu se dă membrului</span><span>audit din ${esc(fdate(a.la,"ro"))}</span></p>
+    <h1>${esc(r.firma||r.nume)}</h1><p class="who">${esc([r.nume,r.clasificare,r.capitol,r.oras].filter(Boolean).join(" · "))}</p>
+    <div class="scr"><span class="n">${esc(num(r.scor))}</span><span>nevoie ${esc(num(sd.nevoie))}/50 · portofoliu ${esc(num(sd.portofoliu))}/20 · acces ${esc(num(sd.acces))}/15 · mărime ${esc(num(sd.marime))}/15<br>${esc(ROL[r.rol]||r.rol||"")}${r.motiv?" · "+esc(r.motiv):""}</span></div></div>
+    <section class="two"><div><h2>Ce vindem, în ordine</h2><p class="chips">${arr(i.pachet).map(k=>`<span>${esc(SVN[k]||k)}</span>`).join("")||"–"}</p>${r.portofoliu?`<p class="why">Portofoliu: ${esc(r.portofoliu)}</p>`:""}</div>
+      <div><h2>Firma</h2><dl>${dl.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl></div></section>
+    ${arr(i.argumente).length?`<section><h2>Argumente pentru întâlnire</h2><ul>${arr(i.argumente).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section>`:""}
+    ${arr(i.obiectii).length?`<section><h2>Obiecții probabile</h2><dl class="ob">${arr(i.obiectii).map(x=>`<dt>„${esc(x.obiectie)}”</dt><dd>${esc(x.raspuns)}</dd>`).join("")}</dl></section>`:""}
+    ${arr(i.riscuri).length?`<section><h2>Riscuri</h2><ul>${arr(i.riscuri).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section>`:""}
+    ${i.urmatorul_pas?`<section><h2>Ce ceri la final</h2><p>${esc(i.urmatorul_pas)}</p></section>`:""}
+    <section><h2>Canalele</h2>${channels(a,lg)}</section>
+    ${r.mesaj_121?`<section><h2>Mesaj pentru 1-2-1</h2><p class="mg">${esc(r.mesaj_121)}</p></section>`:""}
+    ${arr(a.presa).length?`<section><h2>Presă</h2><ul>${arr(a.presa).map(x=>`<li>${https(x.link)?`<a href="${esc(x.link)}">${esc(x.titlu)}</a>`:esc(x.titlu)} <span class="why">${esc([x.sursa,x.data].filter(Boolean).join(", "))}</span></li>`).join("")}</ul></section>`:""}
+    ${!arr(a.presa).length&&arr(a.verificat).includes("presa")?`<section><h2>Presă</h2><p>Niciun articol despre firmă la căutarea din ${esc(fdate(a.la,"ro"))}.</p></section>`:""}
+    ${arr(a.corectii).length?`<section><h2>Corecții față de scanarea scurtă</h2><ul>${arr(a.corectii).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section>`:""}
+    <footer>Verificat: ${esc(arr(a.verificat).join(", ")||"–")}. ${https(r.link_bni)?`Profil BNI: <a href="${esc(r.link_bni)}">${esc(r.link_bni)}</a>`:""}</footer></article>`;
+}
+let rv={id:null,kind:"cl",back:null};
+function drawRep(){
+  const r=rows.find(x=>x.id===rv.id);if(!r||!hasAud(r)){closeRep();return}
+  $("#rv-page").innerHTML=rv.kind==="in"?repIntern(r):repClient(r);
+  $("#rv-cl").setAttribute("aria-pressed",rv.kind==="cl");$("#rv-in").setAttribute("aria-pressed",rv.kind==="in");
+  $("#rv-cl").className="b"+(rv.kind==="cl"?"":" g");$("#rv-in").className="b"+(rv.kind==="in"?"":" g");
+  const sg=signer(r),inp=$("#rv-sig");if(document.activeElement!==inp)inp.value=sg;
+  $("#rv-sigl").hidden=rv.kind!=="cl";$("#rv-sigl").classList.toggle("warn",sigBad(inp.value));
+}
+function openRep(id,kind,btn){rv={id,kind,back:btn||null};$("#rv").hidden=false;document.body.style.overflow="hidden";$("#rv-ok").textContent="";drawRep();$("#rv").scrollTop=0;$("#rv-back").focus()}
+function closeRep(){if($("#rv").hidden)return;$("#rv").hidden=true;document.body.style.overflow="";const b=rv.back;rv.id=null;if(b&&b.isConnected)b.focus()}
+function repDoc(r){const t=(rv.kind==="in"?"Fișă internă ":"Audit ")+(r.firma||r.nume||"");
+  return `<!DOCTYPE html><html lang="${esc(rv.kind==="in"?"ro":(L[r.limba]?r.limba:"ro"))}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(t)}</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet"><style>body{margin:0;background:#f4f6f5}@media screen{.rep{margin:24px auto}}${$("#repcss").textContent}</style></head><body>${$("#rv-page").innerHTML}</body></html>`}
+$("#rv-back").addEventListener("click",closeRep);
+$("#rv-cl").addEventListener("click",()=>{rv.kind="cl";drawRep()});
+$("#rv-in").addEventListener("click",()=>{rv.kind="in";drawRep()});
+$("#rv").addEventListener("keydown",e=>{if(e.key==="Escape")closeRep()});
+$("#rv-sig").addEventListener("input",e=>{try{localStorage.setItem(SIGK,e.target.value)}catch(err){}drawRep()});
+$("#rv-copy").addEventListener("click",async()=>{const el=$("#rv-page .rep"),out=$("#rv-ok");if(!el)return;try{await navigator.clipboard.writeText(el.innerText);out.textContent="Textul e copiat"}catch(err){const s=getSelection(),rg=document.createRange();rg.selectNodeContents(el);s.removeAllRanges();s.addRange(rg);out.textContent="Textul e selectat: copiați-l cu Ctrl+C"}});
+$("#rv-dl").addEventListener("click",async()=>{const r=rows.find(x=>x.id===rv.id),out=$("#rv-ok");if(!r)return;
+  if(rv.kind==="cl"&&sigBad(signer(r))){out.textContent="Completați întâi cine semnează.";$("#rv-sig").focus();return}
+  const dl=await downloadsP;if(!dl){out.textContent="Descărcarea nu merge aici. Folosiți „Copiază textul”.";return}
+  const name=((rv.kind==="in"?"Fisa interna ":"Audit ")+(r.firma||r.nume||r.id)).normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^\w .-]+/g,"").replace(/\s+/g," ").trim().slice(0,80)+".html";
+  try{await dl.save({filename:name,data:repDoc(r)});out.textContent="Descărcat. Deschideți fișierul și salvați-l ca PDF din Printare."}catch(err){out.textContent=err&&err.code==="declined"?"Descărcarea a fost anulată.":"Nu s-a putut descărca. Folosiți „Copiază textul”."}});
+let downloadsP=Promise.resolve(null);
+
 function fail(t){$("#title").textContent="Baza nu se poate încărca";$("#hm").innerHTML=`<div class="empty">${esc(t)}</div>`;$("#facts").innerHTML="";$("#tb").innerHTML=""}
 
 render();
@@ -271,12 +419,14 @@ render();
   try{db=window.claude&&claude.use?await claude.use("db"):null}catch(e){db=null}
   if(!db){clearTimeout(timer);fail("Panoul își citește datele doar când e deschis pe claude.ai, cu contul vostru.");return}
   try{user=await claude.use("user");if(user)me=await user.id()}catch(e){user=null}
+  downloadsP=claude.use("downloads").catch(()=>null);
   db.collection("membri").onSnapshot(snap=>{
     clearTimeout(timer);
     rows=snap.docs.map(d=>Object.assign({},d.data(),{id:d.id}));
     if(open&&!rows.some(r=>r.id===open))open=null;
     const det=open&&document.querySelector("tr.det textarea:focus");
     if(det)renderTop();else render();
+    if(rv.id)drawRep();
     resolveNames();
   },err=>{clearTimeout(timer);fail("Nu am acces la bază. Cereți proprietarului panoului drept de vizualizare.")});
 })();

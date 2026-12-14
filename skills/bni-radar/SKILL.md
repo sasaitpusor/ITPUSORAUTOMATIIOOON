@@ -1,6 +1,6 @@
 ---
 name: bni-radar
-description: Caută membri în BNI Connect, le citește profilul și prezența online și îi salvează în baza „Radar BNI” cu nevoile de marketing pe care le au (CRM și automatizări GoHighLevel, funnel sau site, clipuri video pentru reclame, Google Business Profile și SEO local, rulare reclame), cu scor, motiv și ciornă de mesaj pentru 1-2-1. Folosește-l ori de câte ori utilizatorul vrea să caute, să analizeze sau să prioritizeze membri BNI, să găsească clienți sau parteneri de recomandare în BNI (România, Spania, țări vorbitoare de engleză), să vadă ce nevoi au membrii pe industrii ca să decidă ce portofolii să facă, sau spune „rulează radarul”, „continuă cu Clujul”, „analizează capitolul X”, „ce portofolii facem”, chiar dacă nu numește skill-ul.
+description: Caută membri în BNI Connect, le scanează prezența online și îi salvează în baza „Radar BNI” cu nevoile de marketing pe care le au (CRM și automatizări GoHighLevel, funnel sau site, clipuri video pentru reclame, Google Business Profile și SEO local, rulare reclame, social media management), cu scor, motiv și ciornă de mesaj pentru 1-2-1; pentru primii 50 face audit în detaliu (Google, site, Facebook, Instagram, TikTok, reclame, presă, date despre firmă) cu raport pentru membru și fișă internă. Folosește-l ori de câte ori utilizatorul vrea să caute, să analizeze, să scaneze sau să prioritizeze membri BNI, să găsească clienți sau parteneri de recomandare în BNI (România, Spania, țări vorbitoare de engleză), să facă un audit sau un raport pentru un membru, să importe un lot JSON din BNI Connect, să vadă ce portofolii să facă, sau spune „rulează radarul”, „continuă cu Clujul”, „fă auditul pentru primii 50”, chiar dacă nu numește skill-ul.
 ---
 
 # Radar BNI
@@ -11,7 +11,19 @@ Construiește, membru cu membru, o bază de date cu oamenii din BNI care au nevo
 
 Oferta și portofoliul: `references/oferta.md`. Cum se judecă nevoile și scorul: `references/nevoi.md`.
 Cum se navighează în BNI Connect: `references/bni-connect.md`. Cum se scrie în bază: `references/baza.md`.
-Citește-le pe toate patru la prima rulare din conversație; sunt scurte.
+Citește-le pe toate patru la prima rulare din conversație; sunt scurte. Pentru auditul primilor 50
+citește și `references/audit.md`.
+
+## Pâlnia, pe scurt
+
+| Etapă | Pentru cine | Cine o face | Ce iese |
+|---|---|---|---|
+| 1. Colectare | toți (ținta: 1000+) | Claude in Chrome în BNI Connect, 50–100 de profiluri pe zi | `etapa: "colectat"` |
+| 2. Scanare scurtă | toți | scanerul `scripts/scan.mjs` + tu | `scan`, nevoi, scor, mesaj; `etapa: "analizat"` |
+| 3. Audit | primii 50 | Claude in Chrome pe Google, rețele, Ad Library, presă și aplicația de date despre firme, apoi tu | `audit`, `date_firma`, cele două rapoarte; `etapa: "audit"` |
+
+Fluxul de mai jos acoperă toate trei. Utilizatorul poate cere doar una dintre ele („scanează lotul”,
+„fă auditul pentru primii 50”).
 
 ## Ce trebuie să existe înainte
 
@@ -29,8 +41,8 @@ Citește-le pe toate patru la prima rulare din conversație; sunt scurte.
    om. Contul e al unui membru și, uneori, al unui președinte de capitol: un mesaj greșit trimis
    automat strică o relație pe care niciun lead nu o compensează.
 2. **Ritm de om.** Un profil o dată, în același tab. Fără scripturi care extrag date din pagină, fără
-   export și fără zeci de tab-uri. Cel mult 25 de profiluri pe rulare, dacă utilizatorul nu cere
-   altceva. Accesul automat agresiv poate duce la blocarea contului. Dacă apare captcha, un avertisment
+   export și fără zeci de tab-uri. Cel mult 25 de profiluri pe rulare când faci și analiza, și cel
+   mult 50 pe rulare (100 pe zi) când doar colectezi, dacă utilizatorul nu cere altceva. Accesul automat agresiv poate duce la blocarea contului. Dacă apare captcha, un avertisment
    sau ești delogat, te oprești și îi spui utilizatorului.
 3. **Date minime.** Salvezi doar ce ajută la judecarea nevoii: firmă, clasificare, oraș, capitol,
    site, rețele sociale ale firmei, linkul profilului și un rezumat. Nu salvezi telefon, email,
@@ -58,9 +70,25 @@ Citește lista de id-uri deja existente în bază (vezi `references/baza.md`), c
 Urmează `references/bni-connect.md`. Pentru fiecare membru din lot citești profilul și salvezi imediat
 un document cu `etapa: "colectat"`. Dacă sesiunea se întrerupe, nu se pierde ce ai citit deja.
 
-### 3. Verifică prezența online (2–4 minute pe membru)
+### 3. Scanează automat, apoi verifică ce lipsește
 
-Datele din BNI Connect spun ce face omul. Nevoia se vede de obicei în afara lui:
+Dacă ai un terminal cu acces la internet, rulezi scanerul pe membrii colectați (exportul `db_list` cu
+`as_file` sau un fișier JSON cu lotul):
+
+```bash
+node scripts/scan.mjs membri.json --semnez "BNI Crystal" --oras Cluj-Napoca --top 50
+```
+
+Scanerul citește site-ul și pagina de contact (formular, programare online, WhatsApp, pixel Meta,
+Google Analytics, https, anul din subsol), măsoară viteza pe mobil cu PageSpeed și caută firma pe
+Google Maps. Pentru PageSpeed și Google Maps are nevoie de o cheie Google (`GOOGLE_API_KEY`). Fără ea,
+partea asta dă eroare și o faci manual. Fișierul lui are pentru fiecare membru `scan_baza`, semnale
+cu dovezi și un scor preliminar. Semnalele lui sunt dovezi, dar nevoile și scorul final le decizi tu.
+
+O eroare de rețea la scanare nu înseamnă că site-ul e căzut: proxy-ul sau un firewall pot bloca
+cererea. Asemenea cazuri le marchezi „neverificat” și nu le pui în mesaj.
+
+Fără scaner (sau pentru ce n-a putut verifica), verifici manual, 2–4 minute pe membru:
 
 - **Site**: există? Arată bine pe telefon? Are formular, programare online sau o ofertă clară?
   Pare abandonat (an vechi în subsol, fără https, design depășit)?
@@ -72,12 +100,9 @@ Datele din BNI Connect spun ce face omul. Nevoia se vede de obicei în afara lui
 Notezi fiecare constatare ca semnal, cu sursa. Dacă găsești mai multe firme cu același nume, alegi
 doar ce se potrivește clar cu orașul și domeniul din BNI. Altfel marchezi „neverificat”.
 
-Pentru membrii cu scor de cel puțin 75, dacă utilizatorul cere o analiză mai adâncă și skill-ul
-`analiza-site` e instalat, îl poți folosi pe site-ul lor.
-
 ### 4. Evaluează
 
-Urmează `references/nevoi.md`: nivelul 0–3 pe fiecare serviciu, rolul (client, partener, concurent),
+Urmează `references/nevoi.md`: nivelul 0–3 pe fiecare dintre cele șase servicii, rolul (client, partener, concurent),
 scorul 0–100 cu detaliul lui, motivul într-o propoziție, portofoliul pe care îl putem arăta și
 ciorna de mesaj pentru 1-2-1.
 
@@ -88,6 +113,16 @@ La prima rulare din conversație întreabă o singură dată cine semnează mesa
 
 Scrie analiza în documentul membrului cu `etapa: "analizat"`, cum scrie în `references/baza.md`.
 Salvează pe parcurs, câte 5–10 membri o dată, nu totul la final.
+
+### 5b. Auditul pentru primii 50
+
+Când utilizatorul îl cere, sau după ce un lot mare e analizat, urmezi `references/audit.md`: alegi
+lista, verifici canalele în detaliu, reevaluezi nevoile, scrii `audit` și `date_firma` și treci
+membrul la `etapa: "audit"`. În panou, la fiecare membru cu audit, apar butoanele „Raport pentru
+membru” și „Fișă internă”, gata de printat sau de salvat ca PDF.
+
+Datele despre firmă (cifră de afaceri, angajați, firme legate) vin din aplicația de date a
+utilizatorului. O deschide el, logat, într-un tab nou, iar tu doar citești pagina firmei.
 
 ### 6. Raportează în chat
 
@@ -109,6 +144,19 @@ Citește toată colecția. Pentru membrii cu rol de client, numără pe fiecare 
 serviciu câți au nivelul 2 sau 3 și ce scor mediu au. Recomandă primele 3 portofolii și spune pentru
 fiecare: câți membri sunt, scorul mediu, ce dovezi avem deja (de exemplu ITP Ușor pentru auto) și ce
 ar trebui să conțină portofoliul ca să răspundă la nevoia văzută. Panoul arată aceeași matrice vizual.
+
+## Import din Claude in Chrome
+
+Utilizatorul poate lucra și fără skill, cu prompturile din `docs/`: `bni-radar-prompt-chrome-lista.md`
+(colectare rapidă), `bni-radar-prompt-chrome.md` (colectare cu analiză, câte 25) și
+`bni-radar-prompt-chrome-audit.md` (faptele pentru audit, câte 5). Când lipește blocurile JSON:
+
+1. verifici fiecare membru: câmpurile din `baza.md`, scorul egal cu suma părților, nicio nevoie de nivel
+   2 fără semnal și niciun telefon, email sau adresă;
+2. pentru faptele de audit, scrii tu rapoartele după `audit.md`;
+3. salvezi în bază cum scrie în `baza.md` și spui pe scurt ce ai importat și ce ai corectat.
+
+Fișierele cu date despre membri nu intră în git: țin-le în `content/exports/`, care e ignorat.
 
 ## Mod manual (fără browser)
 

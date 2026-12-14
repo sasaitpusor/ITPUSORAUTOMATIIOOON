@@ -6,6 +6,10 @@ altul, folosește-l pe acela în mesaje.
 Vindem marketing complet, de la reclamă până la client fidel. Fiecare serviciu se poate lua separat,
 dar valoarea cea mai mare e lanțul întreg: clipul aduce oameni, funnelul îi transformă în cereri,
 CRM-ul nu lasă nicio cerere fără răspuns, iar la final clientul mulțumit lasă o recenzie pe Google.
+Postările constante pe rețele țin firma în minte între două reclame.
+
+`video` înseamnă clipuri filmate pentru reclame; `social` înseamnă prezența de zi cu zi pe rețele.
+Același om poate avea nevoie de amândouă, dar le judeci separat.
 
 ## Servicii (cheile folosite în bază)
 
@@ -16,6 +20,7 @@ CRM-ul nu lasă nicio cerere fără răspuns, iar la final clientul mulțumit la
 | `video` | Filmarea clipurilor pentru reclame pe Facebook, Instagram și TikTok | Afaceri care se văd bine pe video: auto, frumusețe, imobiliare, turism, horeca, amenajări, clinici |
 | `google` | Google Business Profile și SEO local: profil complet, poze, strategie de recenzii, apariția în Maps la „serviciu + oraș” | Afaceri locale, unde clientul caută pe Google înainte să sune |
 | `reclame` | Rularea și optimizarea campaniilor plătite (Meta, TikTok, Google), cu clipurile noastre | Cine vrea clienți noi și are marja să plătească reclame |
+| `social` | Social media management: calendar de postări, conținut filmat și foto, povești, răspunsuri la comentarii și mesaje, pe Facebook, Instagram și TikTok | Afaceri locale B2C care trăiesc din încredere și recomandări și n-au timp să posteze constant |
 
 ## Ce putem arăta (portofoliu)
 

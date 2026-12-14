@@ -9,8 +9,8 @@
 | 2 | Probabil | Cel puțin un semnal concret, cu sursă |
 | 3 | Clar | Mai multe semnale concrete, sau o spune chiar el în profil („caut clienți noi”, „vreau mai multe programări”) |
 
-Regulile de mai jos dau nivelul pentru un semnal. Două sau mai multe semnale diferite pe același
-serviciu urcă nivelul la 3. Un serviciu care nu se potrivește domeniului rămâne la 0 dacă n-ai văzut
+Sunt șase servicii: `crm`, `funnel`, `video`, `google`, `reclame`, `social`. Regulile de mai jos
+dau nivelul pentru un semnal. Două sau mai multe semnale diferite pe același serviciu urcă nivelul la 3. Un serviciu care nu se potrivește domeniului rămâne la 0 dacă n-ai văzut
 un semnal concret.
 
 Un serviciu pe care nu l-ai putut verifica deloc rămâne la nivelul dat de domeniu (de obicei 1). Adaugi
@@ -55,7 +55,21 @@ un semnal cu `sursa` unde ai încercat și textul începând cu „neverificat: 
 
 - Nu rulează reclame acum, dar e B2C cu marjă bună: 1–2.
 - Rulează reclame fără landing page sau fără video: 2.
+- Rulează reclame, dar site-ul nu are pixel Meta sau Google Analytics (nu știe ce reclamă aduce clienți): 2.
 - Spune în profil că vrea creștere sau clienți noi: semnal în plus.
+
+### `social` (social media management)
+
+Postarea constantă și comunitatea, nu clipul pentru reclamă: aici e vorba de calendar, postări,
+povești, răspunsuri la comentarii.
+
+- Afacere B2C locală care trăiește din încredere și recomandări (frumusețe, fitness, horeca, sănătate,
+  turism, imobiliare, auto, evenimente, educație, comerț): pornești de la 1.
+- Fără conturi de Facebook, Instagram sau TikTok ale firmei: 2.
+- Ultima postare e mai veche de 30 de zile, sau sub 4 postări pe lună: 2.
+- Comentarii și mesaje publice fără răspuns: semnal.
+- Postează des, dar doar oferte, fără nimic despre oameni, rezultate sau culise: semnal.
+- Postează regulat, cu video și răspunde la comentarii: 0–1.
 
 ## Rolul
 
@@ -65,7 +79,8 @@ cine are exact clienții noștri (un contabil cu multe firme mici locale), 0 pen
 
 ## Scorul (0–100)
 
-Scorul e pentru client: cât merită să ceri un 1-2-1 acum. Se adună din patru părți, pe care le
+Scorul e pentru client: cât merită să ceri un 1-2-1 acum. Scanerul automat calculează un scor
+preliminar după aceeași rubrică; cel din bază îl scrii tu, după ce ai văzut dovezile. Se adună din patru părți, pe care le
 salvezi separat în `scor_detaliu`, ca echipa să vadă de unde vine.
 
 | Parte | Puncte | Cum |
@@ -73,7 +88,7 @@ salvezi separat în `scor_detaliu`, ca echipa să vadă de unde vine.
 | `nevoie` | 0–50 | nivelul cel mai mare × 10 (maximum 30), plus 5 pentru fiecare alt serviciu cu nivel ≥ 2 (maximum 20) |
 | `portofoliu` | 0–20 | 20 dacă avem portofoliu în industria lui (auto); 12 dacă e în lucru (turism); 8 pentru celelalte industrii cu programări sau cereri (sănătate, frumusețe, imobiliare, construcții, educație, fitness, evenimente); 4 în rest |
 | `acces` | 0–15 | 15 în același capitol cu cine semnează; 12 în același oraș sau în localitățile din jurul lui (Florești sau Apahida pentru Cluj); 8 în aceeași țară; 5 în altă țară. Dacă nevoia principală e `video` și omul e mai departe de zona orașului, scazi 3: filmarea cere deplasare |
-| `marime` | 0–15 | câte 5 pentru fiecare semnal că își permite: mai multe locații, echipă de peste 10 oameni, peste 5 ani pe piață, reclame active acum, zeci sau sute de clienți declarați. Dacă nu știi nimic despre mărime, 3 |
+| `marime` | 0–15 | câte 5 pentru fiecare semnal că își permite: mai multe locații, echipă de peste 10 oameni, peste 5 ani pe piață, reclame active acum, zeci sau sute de clienți declarați. Dacă nu știi nimic despre mărime, 3. Când ai `date_firma` din audit, folosești cifra de afaceri pe ultimul an: peste 5 milioane de lei 15, între 1 și 5 milioane 12, între 300.000 și 1 milion 8, sub 300.000 4 |
 
 Pentru `concurent` totul e 0: `nevoi`, `scor_detaliu`, `scor` și `potential_partener`, iar
 `serviciu_principal` e gol. Pentru un `partener` fără nicio nevoie de nivel 2, scorul iese mic și e

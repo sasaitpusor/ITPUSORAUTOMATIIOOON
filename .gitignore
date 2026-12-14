@@ -5,6 +5,7 @@ node_modules/
 *.local.json
 content/exports/*.csv
 content/exports/*.json
+content/exports/*/
 !content/exports/.gitkeep
 .DS_Store
 
