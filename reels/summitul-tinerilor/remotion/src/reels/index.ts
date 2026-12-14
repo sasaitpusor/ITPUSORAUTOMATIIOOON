@@ -12,5 +12,5 @@ import {R9} from './r9';
 import {R10} from './r10';
 import {R11} from './r11';
 import {R12} from './r12';
+import {R13} from './r13';
 
-export const OVERLAYS: Record<string, React.FC<OverlayProps>> = {r1: R1, r2: R2, r3: R3, r4: R4, r5: R5, r6: R6, r7: R7, r8: R8, r9: R9, r10: R10, r11: R11, r12: R12};

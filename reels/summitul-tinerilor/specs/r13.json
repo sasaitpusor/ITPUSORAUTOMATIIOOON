@@ -1,0 +1,520 @@
+{
+ "id": "r13",
+ "title": "Am intrat în voluntariat aruncând cu ouă în perete",
+ "clip": "c1",
+ "tail_frames": 75,
+ "segments": [
+  {
+   "from": 403.8,
+   "to": 406.0,
+   "cut_in": 403.8,
+   "cut_out": 406.02,
+   "side": "left",
+   "zoom": 1.6,
+   "speaker": "Ale"
+  },
+  {
+   "from": 340.4,
+   "to": 342.3,
+   "cut_in": 340.45,
+   "cut_out": 342.38,
+   "side": "left",
+   "zoom": 1.45,
+   "speaker": "Ale"
+  },
+  {
+   "from": 342.7,
+   "to": 344.95,
+   "cut_in": 343.12,
+   "cut_out": 344.95,
+   "side": "left",
+   "zoom": 1.45,
+   "speaker": "Ale"
+  },
+  {
+   "from": 346.8,
+   "to": 350.7,
+   "cut_in": 346.86,
+   "cut_out": 350.75,
+   "side": "left",
+   "zoom": 1.6,
+   "speaker": "Ale"
+  },
+  {
+   "from": 351.0,
+   "to": 353.1,
+   "cut_in": 351.22,
+   "cut_out": 353.2,
+   "side": "left",
+   "zoom": 1.45,
+   "speaker": "Ale"
+  },
+  {
+   "from": 390.45,
+   "to": 393.0,
+   "cut_in": 390.44,
+   "cut_out": 393.12,
+   "side": "left",
+   "zoom": 1.6,
+   "speaker": "Ale"
+  },
+  {
+   "from": 393.5,
+   "to": 400.0,
+   "cut_in": 393.6,
+   "cut_out": 400.08,
+   "side": "left",
+   "zoom": 1.45,
+   "speaker": "Ale"
+  },
+  {
+   "from": 401.0,
+   "to": 403.0,
+   "cut_in": 401.0,
+   "cut_out": 402.98,
+   "side": "left",
+   "zoom": 1.6,
+   "speaker": "Ale"
+  },
+  {
+   "from": 403.8,
+   "to": 406.0,
+   "cut_in": 403.8,
+   "cut_out": 406.02,
+   "side": "left",
+   "zoom": 1.45,
+   "speaker": "Ale"
+  },
+  {
+   "from": 407.45,
+   "to": 411.4,
+   "cut_in": 407.75,
+   "cut_out": 411.42,
+   "side": "left",
+   "zoom": 1.6,
+   "speaker": "Ale"
+  },
+  {
+   "from": 411.8,
+   "to": 412.85,
+   "cut_in": 411.86,
+   "cut_out": 413.14,
+   "side": "left",
+   "zoom": 1.45,
+   "speaker": "Ale"
+  },
+  {
+   "from": 412.85,
+   "to": 417.8,
+   "cut_in": 413.5,
+   "cut_out": 417.8,
+   "side": "left",
+   "zoom": 1.6,
+   "speaker": "Ale"
+  },
+  {
+   "from": 418.2,
+   "to": 420.9,
+   "cut_in": 418.33,
+   "cut_out": 420.92,
+   "side": "left",
+   "zoom": 1.45,
+   "speaker": "Ale"
+  },
+  {
+   "from": 420.9,
+   "to": 424.3,
+   "cut_in": 420.92,
+   "cut_out": 424.25,
+   "side": "left",
+   "zoom": 1.6,
+   "speaker": "Ale"
+  }
+ ],
+ "hook": {
+  "kicker": "Ale, despre cum a început totul",
+  "impact": true,
+  "until": {
+   "seg": 2,
+   "offset": 0
+  },
+  "lines": [
+   {
+    "text": "Am intrat în voluntariat",
+    "bg": "#FFFFFF",
+    "fg": "#8016E2",
+    "size": 76
+   },
+   {
+    "text": "aruncând cu *ouă*",
+    "bg": "#FCE651",
+    "fg": "#E05CD7",
+    "shift": 24,
+    "size": 110
+   },
+   {
+    "text": "în perete",
+    "bg": "#8016E2",
+    "fg": "#FFFFFF",
+    "font": "fun",
+    "size": 72,
+    "shift": 8
+   }
+  ]
+ },
+ "name": {
+  "text": "Ale",
+  "who": "Ale",
+  "sub": "la Summitul Tinerilor 11",
+  "from": {
+   "seg": 2,
+   "offset": 0.05
+  },
+  "to": {
+   "seg": 2,
+   "offset": 2.6
+  }
+ },
+ "accents": [
+  "Alexandre",
+  "ouă",
+  "voluntariatul"
+ ],
+ "fixes": [
+  {
+   "near": 0.09,
+   "from": "mi",
+   "to": "Mi"
+  },
+  {
+   "near": 0.38,
+   "from": "fanio",
+   "to": "fain o",
+   "split": true
+  },
+  {
+   "near": 1.82,
+   "from": "perete",
+   "to": "perete."
+  },
+  {
+   "near": 3.24,
+   "from": "Ale",
+   "to": "Ale."
+  },
+  {
+   "near": 6.04,
+   "from": "1-4",
+   "to": "în clasele I–IV",
+   "s": 6.08,
+   "e": 7.9,
+   "split": true
+  },
+  {
+   "near": 9.99,
+   "from": "trebuiam",
+   "to": "trebuia"
+  },
+  {
+   "near": 10.44,
+   "from": "diferența",
+   "to": "diferențiate"
+  },
+  {
+   "near": 11.3,
+   "from": "de",
+   "to": ""
+  },
+  {
+   "near": 11.4,
+   "from": "cumva",
+   "to": "cumva."
+  },
+  {
+   "near": 11.9,
+   "from": "am",
+   "to": "Am"
+  },
+  {
+   "near": 15.14,
+   "from": "în",
+   "to": "în",
+   "s": 14.66
+  },
+  {
+   "near": 15.45,
+   "from": "șasea",
+   "to": "șasea."
+  },
+  {
+   "near": 20.03,
+   "from": "colegiului",
+   "to": "Colegiului"
+  },
+  {
+   "near": 21.02,
+   "from": "național",
+   "to": "Național"
+  },
+  {
+   "near": 21.96,
+   "from": "Viteazu,",
+   "to": "Viteazul,"
+  },
+  {
+   "near": 22.9,
+   "from": "fost",
+   "to": "fost."
+  },
+  {
+   "near": 23.06,
+   "from": "mi",
+   "to": "Mi"
+  },
+  {
+   "near": 23.35,
+   "from": "fanio",
+   "to": "fain o",
+   "split": true
+  },
+  {
+   "near": 24.79,
+   "from": "perete",
+   "to": "perete."
+  },
+  {
+   "near": 27.19,
+   "from": "ce",
+   "to": "cine"
+  },
+  {
+   "near": 28.23,
+   "from": "la",
+   "to": "ouă la",
+   "split": true
+  },
+  {
+   "near": 28.49,
+   "from": "cel",
+   "to": "cel",
+   "s": 28.9,
+   "e": 29.15
+  },
+  {
+   "near": 28.91,
+   "from": "mai",
+   "to": "mai",
+   "s": 29.15
+  },
+  {
+   "near": 29.57,
+   "from": "nivel",
+   "to": "nivel."
+  },
+  {
+   "near": 36.06,
+   "from": "voluntariatul",
+   "to": "voluntariatul."
+  },
+  {
+   "near": 39.71,
+   "from": "comunități",
+   "to": "comunități."
+  },
+  {
+   "near": 31.33,
+   "from": "super",
+   "to": "super",
+   "s": 31.5
+  }
+ ],
+ "glue": [
+  "fain o activitate",
+  "cu ouă în perete.",
+  "eram șase Alexandre",
+  "în clasele I–IV",
+  "diferențiate cumva.",
+  "în primul ONG,",
+  "în clasa a șasea.",
+  "o chestie foarte banală,",
+  "Colegiului Național",
+  "Mihai Viteazul,",
+  "liceul la care am fost.",
+  "o pancartă mare",
+  "un concurs",
+  "cele mai multe ouă",
+  "la cel mai înalt nivel.",
+  "super fun",
+  "toată nebunia",
+  "foarte multe comunități.",
+  "Mi se zice Ale",
+  "care mi s-a părut",
+  "super fun și de acolo",
+  "toată nebunia"
+ ],
+ "joinCuts": [
+  3,
+  6,
+  7,
+  10,
+  12
+ ],
+ "cta": {
+  "lines": [
+   {
+    "text": "Trimite-l cuiva",
+    "bg": "#FFFFFF",
+    "fg": "#8016E2"
+   },
+   {
+    "text": "care încă *n-a început*.",
+    "bg": "#FCE651",
+    "fg": "#E05CD7",
+    "shift": 24
+   }
+  ],
+  "sub": "Uneori totul pornește de la o chestie banală.",
+  "handle": "@summitul.tinerilor"
+ },
+ "broll": [
+  {
+   "from": {
+    "word": "Doar"
+   },
+   "to": {
+    "seg": 8
+   }
+  },
+  {
+   "from": {
+    "seg": 9
+   },
+   "to": {
+    "seg": 11
+   }
+  }
+ ],
+ "cues": {
+  "impact": {
+   "t": 0,
+   "sfx": "hit"
+  },
+  "fun": {
+   "word": "fun",
+   "sfx": "pop"
+  },
+  "p1In": {
+   "seg": 3,
+   "offset": -0.05
+  },
+  "six": {
+   "word": "șase",
+   "sfx": "pop"
+  },
+  "diff": {
+   "seg": 4,
+   "offset": 0.4,
+   "sfx": "shine"
+  },
+  "p1Out": {
+   "seg": 5
+  },
+  "door": {
+   "seg": 5,
+   "offset": 0.05,
+   "sfx": "pop"
+  },
+  "ong": {
+   "word": "ONG,",
+   "sfx": "shine"
+  },
+  "grade": {
+   "word": "șasea",
+   "sfx": "pop"
+  },
+  "b1In": {
+   "word": "Doar",
+   "sfx": "whoosh"
+  },
+  "banal": {
+   "word": "banală,",
+   "sfx": "pop"
+  },
+  "days": {
+   "word": "zilele",
+   "sfx": "pop"
+  },
+  "school": {
+   "seg": 7,
+   "sfx": "pop"
+  },
+  "b1Out": {
+   "seg": 8
+  },
+  "throw": {
+   "word": "arunci",
+   "n": 2,
+   "sfx": "whoosh"
+  },
+  "splat": {
+   "word": "perete",
+   "n": 2,
+   "offset": 0.05,
+   "sfx": "hit"
+  },
+  "pEOut": {
+   "seg": 9
+  },
+  "b2In": {
+   "seg": 9,
+   "sfx": "whoosh"
+  },
+  "board": {
+   "word": "pancartă",
+   "sfx": "pop"
+  },
+  "contest": {
+   "word": "concurs",
+   "sfx": "pop"
+  },
+  "most": {
+   "word": "multe",
+   "n": 1,
+   "sfx": "pop"
+  },
+  "high": {
+   "word": "înalt",
+   "sfx": "pop"
+  },
+  "b2Out": {
+   "seg": 11
+  },
+  "start": {
+   "word": "început",
+   "sfx": "pop"
+  },
+  "boom": {
+   "word": "nebunia",
+   "sfx": "hit"
+  },
+  "vol": {
+   "word": "voluntariatul",
+   "sfx": "shine"
+  },
+  "comm": {
+   "word": "comunități",
+   "sfx": "pop"
+  },
+  "end": {
+   "t": -2.5
+  },
+  "outro": {
+   "t": -2.5,
+   "sfx": "whoosh"
+  },
+  "board1": {
+   "seg": 3,
+   "offset": 0.1
+  }
+ }
+}

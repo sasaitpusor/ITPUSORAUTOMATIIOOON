@@ -101,6 +101,10 @@ def words_of(transcript):
 
 def refine_segment(seg, words, env):
     inside = [w for w in words if w["s"] >= seg["from"] - 0.12 and w["s"] < seg["to"] - 0.05]
+    if not inside and "cut_in" in seg and "cut_out" in seg:
+        # segment fără vorbe (aplauze, reacții): tăieturi date explicit în spec
+        frames = max(1, round((seg["cut_out"] - seg["cut_in"]) * FPS))
+        return {**seg, "cut_out_target": seg["cut_out"], "frames": frames, "dur": frames / FPS, "first_onset": seg["cut_in"], "words": []}
     if not inside:
         raise SystemExit(f"segment fără cuvinte: {seg}")
     first, last = inside[0], inside[-1]
@@ -165,7 +169,7 @@ def assemble_voice(x, segs):
         L = int(round(s["dur"] * SR))
         lead = half if n > 0 else 0
         tail = half if n < len(segs) - 1 else 0
-        chunk = x[s["_clip"]][a - lead: a + L + tail].copy()
+        chunk = x[s["_clip"]][a - lead: a + L + tail].copy() * (10 ** (s.get("gain_db", 0) / 20))  # nivel per segment
         if n > 0:
             chunk[:f] *= ramp
         else:
