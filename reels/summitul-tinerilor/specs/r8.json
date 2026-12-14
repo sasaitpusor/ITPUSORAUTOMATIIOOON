@@ -1,0 +1,250 @@
+{
+ "id": "r8",
+ "title": "O discuție într-o pauză i-a schimbat cariera",
+ "clip": "c1",
+ "tail_frames": 75,
+ "segments": [
+  {
+   "from": 1966.78,
+   "to": 1971.45,
+   "cut_in": 1966.85,
+   "cut_out": 1971.45,
+   "side": "auto",
+   "zoom": 1.3,
+   "speaker": "Mircea"
+  },
+  {
+   "from": 1987.3,
+   "to": 1991.5,
+   "cut_in": 1987.35,
+   "cut_out": 1991.45,
+   "side": "auto",
+   "zoom": 1.45,
+   "speaker": "Mircea"
+  },
+  {
+   "from": 2005.84,
+   "to": 2009.3,
+   "cut_in": 2005.2,
+   "cut_out": 2009.35,
+   "side": "auto",
+   "zoom": 1.3,
+   "speaker": "Mircea"
+  },
+  {
+   "from": 2021.68,
+   "to": 2033.0,
+   "cut_in": 2021.7,
+   "cut_out": 2033.1,
+   "side": "auto",
+   "zoom": 1.45,
+   "speaker": "Mircea"
+  },
+  {
+   "from": 2033.9,
+   "to": 2043.2,
+   "cut_in": 2033.95,
+   "cut_out": 2043.3,
+   "side": "auto",
+   "zoom": 1.3,
+   "speaker": "Mircea"
+  },
+  {
+   "from": 2044.18,
+   "to": 2046.75,
+   "cut_in": 2044.2,
+   "cut_out": 2046.7,
+   "side": "auto",
+   "zoom": 1.6,
+   "speaker": "Mircea"
+  },
+  {
+   "from": 2053.6,
+   "to": 2058.75,
+   "cut_in": 2053.85,
+   "cut_out": 2058.83,
+   "side": "auto",
+   "zoom": 1.45,
+   "speaker": "Mircea"
+  },
+  {
+   "from": 2064.74,
+   "to": 2070.9,
+   "cut_in": 2064.85,
+   "cut_out": 2070.85,
+   "side": "auto",
+   "zoom": 1.3,
+   "speaker": "Mircea"
+  },
+  {
+   "from": 2071.4,
+   "to": 2072.9,
+   "cut_in": 2071.43,
+   "cut_out": 2073.1,
+   "side": "auto",
+   "zoom": 1.6,
+   "speaker": "Mircea"
+  }
+ ],
+ "hook": {
+  "kicker": "Mircea, despre impactul pe care nu-l vezi",
+  "until": {
+   "word": "liceu",
+   "offset": -0.1
+  },
+  "lines": [
+   {
+    "text": "O discuție",
+    "bg": "#FFFFFF",
+    "fg": "#8016E2"
+   },
+   {
+    "text": "într-o *pauză*",
+    "bg": "#FCE651",
+    "fg": "#E05CD7",
+    "shift": 24
+   },
+   {
+    "text": "i-a schimbat cariera",
+    "bg": "#8016E2",
+    "fg": "#FFFFFF",
+    "font": "fun",
+    "size": 64,
+    "shift": 8
+   }
+  ]
+ },
+ "name": {
+  "text": "Mircea",
+  "who": "Mircea",
+  "sub": "la Summitul Tinerilor 11",
+  "from": {
+   "word": "liceu",
+   "offset": 0.0
+  },
+  "to": {
+   "word": "voluntar",
+   "offset": 0.4
+  }
+ },
+ "accents": [
+  "pauză",
+  "Barou.",
+  "emoții."
+ ],
+ "fixes": [
+  {
+   "near": 3.41,
+   "from": "povestesc,",
+   "to": "povestesc.",
+   "s": 4.11
+  },
+  {
+   "near": 7.21,
+   "from": "noastre",
+   "to": "noastre."
+  },
+  {
+   "near": 11.82,
+   "from": "parte",
+   "to": "parte."
+  },
+  {
+   "near": 34.83,
+   "from": "mască",
+   "to": "mască."
+  },
+  {
+   "near": 39.64,
+   "from": "definitoriu",
+   "to": "definitoriu."
+  },
+  {
+   "near": 3.25,
+   "from": "să",
+   "to": "să",
+   "s": 3.45
+  }
+ ],
+ "glue": [
+  "într-o pauză",
+  "una de organizațiile",
+  "să povestesc"
+ ],
+ "cta": {
+  "lines": [
+   {
+    "text": "Cine ți-a schimbat",
+    "bg": "#FFFFFF",
+    "fg": "#8016E2"
+   },
+   {
+    "text": "*drumul* cu o frază?",
+    "bg": "#FCE651",
+    "fg": "#E05CD7",
+    "shift": 24
+   }
+  ],
+  "sub": "Etichetează persoana în comentarii.",
+  "handle": "@summitul.tinerilor"
+ },
+ "cues": {
+  "pause": {
+   "word": "pauză",
+   "sfx": "pop"
+  },
+  "quit": {
+   "word": "renunț",
+   "sfx": "pop"
+  },
+  "finish": {
+   "word": "capăt"
+  },
+  "waste": {
+   "word": "ratez"
+  },
+  "forkOut": {
+   "seg": 4,
+   "offset": -0.05
+  },
+  "eco": {
+   "word": "economie",
+   "sfx": "whoosh"
+  },
+  "law": {
+   "word": "drept",
+   "sfx": "pop"
+  },
+  "bar": {
+   "word": "examenul",
+   "sfx": "pop"
+  },
+  "routeOut": {
+   "word": "mască",
+   "offset": 0.3
+  },
+  "defining": {
+   "word": "definitoriu",
+   "sfx": "pop"
+  },
+  "definingOut": {
+   "seg": 7,
+   "offset": 1.6
+  },
+  "charge": {
+   "word": "încărcător",
+   "sfx": "pop"
+  },
+  "good": {
+   "word": "bine",
+   "n": 2
+  },
+  "end": {
+   "t": -2.5
+  },
+  "outro": {
+   "t": -2.5,
+   "sfx": "whoosh"
+  }
+ }
+}

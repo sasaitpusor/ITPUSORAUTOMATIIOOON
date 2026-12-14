@@ -12,22 +12,25 @@ Video-urile nu sunt în repo (doar scripturile, specificațiile și codul Remoti
 | 5 | R5_refuzam_orice_oportunitate_v2.mp4 | 41,8 s | Ale · clip 1: 6:01.9–7:01.0 (2 tăieturi) | Acum câțiva ani refuzam orice oportunitate | Tu cum ai ajuns în prima ta comunitate? | 2 false: „fețe” detectate pe mânecă și braț |
 | 6 | R6_toate_comunitatile.mp4 | 44,2 s | Ale · clip 1: 14:23.8–15:31.3 (6 tăieturi) | Trebuie să fiu în toate comunitățile? | În câte comunități ești tu? Scrie numărul. | 2 acceptate: „față” falsă pe mâini; „Mi-am…” apare la tăietură, cu 0,33 s înaintea vocii |
 | 7 | R7_liantul.mp4 | 40,0 s | Ale · clip 2: 0:15.2–0:55.8 (4 tăieturi) | Orice comunitate are nevoie de un liant | Etichetează liantul comunității tale. | 0 probleme |
+| 8 | R8_fraza_din_pauza.mp4 | 51,2 s | Mircea · clip 1: 32:46.9–34:33.1 (9 tăieturi) | O discuție într-o pauză i-a schimbat cariera | Cine ți-a schimbat drumul cu o frază? Etichetează persoana. | 1 falsă: „fost” e pe pagina anterioară, iar verificarea l-a luat drept începutul paginii următoare |
 
-Scheme ilustrative (nu sunt date reale), marcate pe ecran „schemă ilustrativă”: R1 (contact autentic), R2 (harta și drumul), R3 (cronologia liceu → azi), R4 (zona de confort), R5 (cursorul introvertă ↔ deschisă), R6 (bulele), R7 (punctele și liantul).
+Scheme ilustrative (nu sunt date reale), marcate pe ecran „schemă ilustrativă”: R1 (contact autentic), R2 (harta și drumul), R3 (cronologia liceu → azi), R4 (zona de confort), R5 (cursorul introvertă ↔ deschisă), R6 (bulele), R7 (punctele și liantul), R8 (bifurcația „renunț / o duc până la capăt” și bateria „încărcător de emoții”). Traseul din R8 (economie → drept → examenul de aderare în Barou) redă exact ce povestește el.
 
 ## Corecturi de transcriere afișate în subtitrări
 - R3: „protesturilor” → „protestelor”, „liceni” → „liceeni”, „primării” → „primăriei”.
 - R5: „opus” → „opusă”.
 - R6: „Crucea Roșu” → „Crucea Roșie”; „din o comunitate” → „din, nu știu, o comunitate” (verificat pe audio).
 - R7: „fugi” → „fuge”; am scos un „unul” pe care Whisper l-a adăugat, dar ea nu îl spune; am adăugat „nu știu” (se aude, Whisper îl omisese).
+- R8: am scos „și de…” de după „emoții” (frază neterminată).
 - Fragmente neclare scoase din montaj: R6 „De ce mă … epuizată?”, R7 „acel” prelungit și pauza dinainte de „hook”.
 
 ## Checklist brand și legal
-- [ ] **Acordul persoanelor filmate**: Mircea (R1–R4) și Ale (R5–R7) apar în prim-plan. În cadru apar și alți participanți (în fundal, uneori cu fața vizibilă). Trebuie confirmat că toți au fost de acord să fie filmați și publicați; dacă vreunul e minor, e nevoie de acordul părinților.
+- [ ] **Acordul persoanelor filmate**: Mircea (R1–R4, R8) și Ale (R5–R7) apar în prim-plan. În cadru apar și alți participanți (în fundal, uneori cu fața vizibilă). Trebuie confirmat că toți au fost de acord să fie filmați și publicați; dacă vreunul e minor, e nevoie de acordul părinților.
 - [ ] **Nume**: pe ecran folosesc doar prenumele „Mircea” și „Ale”. Badge-urile din cadru le arată și numele de familie. De confirmat cum se scriu corect și dacă vor să apară așa.
 - [x] **Muzică și efecte sonore**: compuse și sintetizate de la zero în scriptul `audio.py`. Nu folosesc sample-uri sau piese ale altcuiva, deci nu e nevoie de licență.
 - [x] **Imagini și logo-uri**: nu am folosit fotografii, logo-uri sau iconițe ale altcuiva. Toate pictogramele sunt desenate în cod. Logo-ul summitului nu e redesenat; apare doar handle-ul @summitul.tinerilor în CTA.
 - [x] **Citate**: textele dintre ghilimele sunt exact ce spune vorbitorul (R1, R2; R6 „mult mai mult de a fi cool”; R7 „hai să vedem cum o rezolvăm”). Hook-urile fără ghilimele sunt titluri care redau ideea.
 - [x] **Cifre**: „2–3 luni”, „5 ha de vie” (R2) și „2 activități pe zi” (R4) sunt spuse de vorbitor. Nu am adăugat alte date.
+- [ ] **R8 povestește despre o persoană reală** (o voluntară, fără nume): parcursul ei (economie → drept → Barou) e spus de Mircea pe scenă. Nu am adăugat alte detalii. De confirmat că e ok de publicat.
 - [ ] **Organizații menționate verbal**: Crucea Roșie (R6) apare ca text simplu, fără logo. De confirmat dacă vreți să o menționați.
 - [ ] **Denumirea „Summitul Tinerilor 11”** din eticheta cu numele: de confirmat că e corectă.
