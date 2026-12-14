@@ -121,6 +121,17 @@ lista, verifici canalele în detaliu, reevaluezi nevoile, scrii `audit` și `dat
 membrul la `etapa: "audit"`. În panou, la fiecare membru cu audit, apar butoanele „Raport pentru
 membru” și „Fișă internă”, gata de printat sau de salvat ca PDF.
 
+Reclamele le judeci pe pagina unde aterizează, nu pe site-ul principal. Domeniul îl iei din Meta Ad
+Library, apoi rulezi:
+
+```bash
+node scripts/funnel.mjs https://oferta.exemplu.ro/ https://exemplu.ro/
+```
+
+Scriptul (are nevoie de Playwright) parcurge pagina pe telefon, apasă butoanele fără să trimită
+formulare, citește din cod pașii de după formular (plată, evenimente de pixel, ce se întâmplă după
+plată) și verifică certificatul și confidențialitatea. Nu lași niciodată un lead de test și nu plătești.
+
 Datele despre firmă (cifră de afaceri, angajați, firme legate) vin din aplicația de date a
 utilizatorului. O deschide el, logat, într-un tab nou, iar tu doar citești pagina firmei.
 

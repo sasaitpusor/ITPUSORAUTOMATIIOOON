@@ -24,10 +24,34 @@ nu dai like și nu urmărești conturi: orice acțiune de felul ăsta îl contac
 | `site` | ce dă scanarea (viteză, formular, pixeli, https) plus ce vezi pe telefon: se vede din primul ecran ce oferă și cum ceri o programare? oferta e clară? are dovezi (recenzii, înainte/după)? | site, PageSpeed |
 | `social` | pe Facebook, Instagram și TikTok: urmăritori, data ultimei postări, postări în ultimele 30 de zile, câte video în ultimele 90, dacă răspunde la comentarii, linkul din bio | rețelele firmei |
 | `video` | ce fel de video are, cât de des, dacă e filmat cu grijă sau doar din mână, dacă are subtitrări și un îndemn clar | rețele, reclame |
-| `reclame` | câte reclame active, de când rulează cea mai veche, formatele (video, imagine, carusel), unde trimit (formular, site, WhatsApp, Messenger) | Meta Ad Library, Google Ads Transparency Center |
-| `automatizare` | cum ajunge o cerere la ei și ce se întâmplă după: formular, programare online, chat, confirmare, remindere | site, reclame |
+| `reclame` | câte reclame active, de când rulează cea mai veche, formatele (video, imagine, carusel), unde trimit: domeniul scris sub fiecare reclamă (de exemplu OFERTA.EXEMPLU.RO), formular Meta, WhatsApp, Messenger | Meta Ad Library, Google Ads Transparency Center |
+| funnel | pagina pe care aterizează reclamele, parcursă cu `scripts/funnel.mjs`: pixeli și evenimente, butoane, pașii formularului, plata, ce urmează după, cronometre, confidențialitate, certificat, greutate | destinația reclamelor |
+| `automatizare` | cum ajunge o cerere la ei și ce se întâmplă după: formular, programare online, chat, confirmare, remindere | site, funnel, reclame |
 | presă | articole despre firmă din ultimii 2 ani: titlul, publicația, data, linkul; cel mult 5 | căutare Google și Google News |
 | date firmă | CUI, anul înființării, CAEN, cifra de afaceri și profitul pe ultimul an, angajați, câte firme legate | aplicația de date despre firme, într-un tab deschis de utilizator; altfel mfinante.gov.ro |
+
+## Funnelul din reclame
+
+Reclamele nu duc mereu pe site-ul principal. Des trimit pe o pagină de ofertă separată, uneori pe alt
+domeniu, cu pixelul și plata acolo. De aceea măsurarea reclamelor se judecă doar pe pagina unde
+aterizează reclamele, niciodată doar pe site-ul principal.
+
+1. Din Meta Ad Library notezi, la fiecare reclamă activă, domeniul scris sub ea și dacă e formular Meta.
+   Le pui în `fapte.ads.destinatii`, cu câte reclame are fiecare.
+2. Rulezi `node scripts/funnel.mjs <destinație> <site principal>`. Scriptul parcurge pagina ca un
+   vizitator pe telefon, apasă butoanele principale fără să trimită nimic, citește din codul paginii
+   pașii de după formular și verifică certificatul pe domeniul de bază. În mediul cloud, domeniile
+   trebuie permise în rețea; altfel îl rulezi pe calculatorul tău.
+3. Ce scoate scriptul intră în `fapte.funnel`. Ce n-ai văzut (destinația necunoscută, pagina blocată,
+   reclame doar cu formular Meta) rămâne `neverificat` și nu ajunge problemă în raport.
+
+Nu lași date de test în formular și nu plătești, nici măcar un avans mic: lead-ul ajunge în lista
+membrului, îi strică cifrele și îl contactezi fără să știe. Ce se întâmplă după formular (email,
+SMS, apel) afli de la membru, la 1-2-1.
+
+În raportul pentru membru scrii doar ce vede orice vizitator: textele paginii, pașii, ce se întâmplă
+la reîncărcare, linkurile, certificatul. Numele funcțiilor din cod, tabelele în care ajung datele și
+ID-urile pixelilor rămân în fișa internă.
 
 **Date despre firmă.** Aplicația de date o deschide utilizatorul, logat, într-un tab nou. Tu doar
 citești pagina firmei. Nu te loghezi tu și nu exporți. Salvezi doar date despre firmă. Despre asociați
@@ -81,7 +105,10 @@ trebuie să vadă de ce s-a schimbat scorul.
       "riscuri": [""],
       "urmatorul_pas": ""
     },
-    "fapte": {"google": {}, "social": {}, "ads": {}, "site": {}},
+    "fapte": {"google": {}, "social": {}, "ads": {"destinatii": [{"domeniu": "", "reclame": null}]}, "site": {},
+              "funnel": {"url": "", "pasi": [""], "pixeli": null, "evenimente": [], "plata": "", "dupa_plata": "",
+                         "confidentialitate": "", "cookie": null, "cronometru_reporneste": null, "certificat": [""],
+                         "greutate_mb": null, "sursa": "funnel.mjs, AAAA-LL-ZZ"}},
     "presa": [{"titlu": "", "sursa": "", "data": "AAAA-LL", "link": "https://..."}],
     "corectii": [""]
   },

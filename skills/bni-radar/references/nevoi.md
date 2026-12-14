@@ -55,7 +55,10 @@ un semnal cu `sursa` unde ai încercat și textul începând cu „neverificat: 
 
 - Nu rulează reclame acum, dar e B2C cu marjă bună: 1–2.
 - Rulează reclame fără landing page sau fără video: 2.
-- Rulează reclame, dar site-ul nu are pixel Meta sau Google Analytics (nu știe ce reclamă aduce clienți): 2.
+- Rulează reclame, dar pagina pe care aterizează reclamele nu are pixel Meta sau Google Analytics (nu știe
+  ce reclamă aduce clienți): 2. Pagina o afli din Meta Ad Library (domeniul de sub reclamă) și o verifici
+  cu `scripts/funnel.mjs`. Dacă știi doar că site-ul principal n-are pixel, rămâi la 1 cu semnal „de
+  verificat”: multe afaceri trimit reclamele pe o pagină de ofertă separată, cu pixelul acolo.
 - Spune în profil că vrea creștere sau clienți noi: semnal în plus.
 
 ### `social` (social media management)

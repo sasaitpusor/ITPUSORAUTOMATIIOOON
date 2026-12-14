@@ -14,7 +14,7 @@ din BNI Connect și din prezența lor online. Are două părți:
 |---|---|---|---|
 | 1. Colectare | toți membrii din lot | Claude in Chrome, logat în BNI Connect, cu [promptul de colectare rapidă](bni-radar-prompt-chrome-lista.md) | 50 pe conversație, 100 pe zi |
 | 2. Scanare scurtă | toți | scanerul [`skills/bni-radar/scripts/scan.mjs`](../skills/bni-radar/scripts/scan.mjs) (site, formular, programare, pixeli, viteză pe mobil, Google Maps), apoi Claude dă nevoile, scorul și ciorna | câteva minute la 100 de membri |
-| 3. Audit | primii 50 după scor | Claude in Chrome cu [promptul de audit](bni-radar-prompt-chrome-audit.md): Google Maps, rețele, Meta Ad Library, presă, aplicația voastră de date despre firme (deschisă de voi într-un tab) | 5 membri pe conversație |
+| 3. Audit | primii 50 după scor | Claude in Chrome cu [promptul de audit](bni-radar-prompt-chrome-audit.md): Google Maps, rețele, Meta Ad Library (inclusiv domeniul pe care trimite fiecare reclamă), presă, aplicația voastră de date despre firme (deschisă de voi într-un tab); apoi [`funnel.mjs`](../skills/bni-radar/scripts/funnel.mjs) pe pagina pe care aterizează reclamele | 5 membri pe conversație |
 | 4. Rapoarte | primii 50 | Claude scrie, din faptele auditului, raportul pentru membru și fișa internă; în panou se printează sau se salvează ca PDF | – |
 
 Cu 100 de profiluri pe zi, 1000 de membri înseamnă cam două săptămâni de colectare. Scanarea și
@@ -35,6 +35,29 @@ node skills/bni-radar/scripts/scan.mjs content/exports/lot.json --semnez "BNI Cr
 - În sesiunea Claude Code din cloud, site-urile membrilor se deschid doar dacă rețeaua mediului le
   permite. Altfel scanerul le marchează „nescanat”, nu „căzut”. Cheia Google se poate salva în mediu
   (ca secret pentru `www.googleapis.com` și `places.googleapis.com`, în antetul `X-Goog-Api-Key`).
+
+### Funnelul din reclame
+
+```bash
+node skills/bni-radar/scripts/funnel.mjs https://oferta.exemplu.ro/ https://exemplu.ro/
+```
+
+Reclamele duc des pe o pagină de ofertă separată, cu pixelul și plata acolo. Despre reclame tragem
+concluzii doar pe pagina unde aterizează ele. Scriptul o parcurge ca un vizitator pe telefon:
+
+- notează pixelii și evenimentele, uneltele (Stripe, Calendly, GoHighLevel...), bannerul de
+  cookie-uri și linkul de confidențialitate;
+- apasă butoanele principale fără să trimită formulare și citește din cod pașii de după formular;
+- vede dacă cronometrul ofertei repornește la reîncărcare;
+- verifică certificatul pe domeniul de bază și pe www, și cât de grea e pagina.
+
+Cererile de măsurare (Meta, Google, TikTok, Clarity) le oprește înainte să plece, ca vizita să nu
+strice statisticile membrului. Pentru plată se oprește înainte și nu lasă niciodată un lead de test.
+
+Are nevoie de Playwright: în cloud e instalat, iar pe calculatorul vostru rulați
+`npm i playwright && npx playwright install chromium`. În cloud, domeniile membrului trebuie permise
+în rețeaua mediului. Pentru zeci de membri e mai simplu să-l rulați pe calculatorul vostru sau într-un
+mediu cu rețea nerestricționată.
 
 ### Rapoartele
 
@@ -65,6 +88,7 @@ Fără browser merge și manual: lipiți textul profilurilor în conversație ș
 - Nu trimite mesaje și nu cere 1-2-1 din BNI Connect: ciornele le trimite un om.
 - Nu folosește exportul și nu deschide zeci de profiluri deodată (cel mult 25 pe rulare cu analiză, 50 la colectarea simplă, 100 pe zi).
 - Nu completează formulare, nu scrie pe chat și nu urmărește conturi la audit: orice acțiune îl contactează pe om.
+- Nu lasă lead-uri de test și nu plătește în funnelul membrului, nici un avans mic. Ce se întâmplă după formular aflați de la el, la 1-2-1.
 - Din aplicația de date despre firme ia doar date despre firmă, nu despre asociați ca persoane.
 - Nu salvează telefoane, emailuri sau date din „My Bio”. Contactul rămâne în BNI Connect, la link.
 

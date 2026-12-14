@@ -250,8 +250,12 @@ function evaluate(m, s) {
     if (!forms && !booking.length) add("crm", "site", `Pe ${host(d.url)} nu există formular sau programare online${d.whatsapp ? ", doar WhatsApp" : d.telefon ? ", doar telefon" : ""}.`, 2);
     if (booking.length) niv.crm = Math.max(0, niv.crm - 1);
     const t = d.tags;
-    if (!t.meta_pixel && !t.ga4 && !t.gtm) add("reclame", "site", `${host(d.url)} nu are pixel Meta, Google Analytics sau Tag Manager: vizitele nu se măsoară.`, m.reclame_active ? 2 : 1);
-    else if (m.reclame_active && !t.meta_pixel) add("reclame", "site", `Rulează reclame pe Meta, dar ${host(d.url)} nu are pixel Meta: nu știe ce reclamă aduce clienți.`, 2);
+    // Reclamele pot ateriza pe alt domeniu (o pagină de ofertă), cu pixelul acolo. Din site-ul principal
+    // nu tragem concluzii despre reclame: nivelul 2 vine doar din funnel.mjs rulat pe destinația reclamelor.
+    if (!t.meta_pixel && !t.ga4 && !t.gtm) add("reclame", "site", m.reclame_active
+      ? `${host(d.url)} nu are pixel Meta, Google Analytics sau Tag Manager. Reclamele pot duce pe altă pagină: de verificat cu funnel.mjs pe destinația lor.`
+      : `${host(d.url)} nu are pixel Meta, Google Analytics sau Tag Manager: vizitele nu se măsoară.`, 1);
+    else if (m.reclame_active && !t.meta_pixel) add("reclame", "site", `${host(d.url)} nu are pixel Meta. Reclamele pot duce pe altă pagină: de verificat cu funnel.mjs pe destinația lor.`, 1);
     if (!d.titlu || !d.descriere) add("google", "site", `Pagina principală nu are ${!d.titlu ? "titlu" : "descriere"} pentru Google.`, 1);
     if (LOCALE.includes(ind) && !d.schema.some((x) => /LocalBusiness|Store|Clinic|Dentist|Restaurant|AutoRepair|HealthClub|Hotel|RealEstateAgent|ProfessionalService|MedicalBusiness|BeautySalon|LegalService|Accounting/i.test(x)))
       add("google", "site", `Site-ul nu spune lui Google ce fel de afacere locală e (lipsește schema LocalBusiness).`, 1);
