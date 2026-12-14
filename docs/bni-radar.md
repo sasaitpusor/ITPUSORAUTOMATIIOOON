@@ -12,7 +12,7 @@ din BNI Connect și din prezența lor online. Are două părți:
 
 | Etapă | Pentru cine | Cum | Ritm |
 |---|---|---|---|
-| 1. Colectare | toți membrii din lot | Claude in Chrome, logat în BNI Connect, cu [promptul de colectare rapidă](bni-radar-prompt-chrome-lista.md) | 50 pe conversație, 100 pe zi |
+| 1. Colectare | toți membrii din lot | Claude in Chrome, logat în BNI Connect, cu [promptul de colectare rapidă](bni-radar-prompt-chrome-lista.md), sau Cowork peste noapte cu [promptul de noapte](bni-radar-prompt-cowork-noapte.md) | 50 pe conversație, 100 pe zi |
 | 2. Scanare scurtă | toți | scanerul [`skills/bni-radar/scripts/scan.mjs`](../skills/bni-radar/scripts/scan.mjs) (site, formular, programare, pixeli, viteză pe mobil, Google Maps), apoi Claude dă nevoile, scorul și ciorna | câteva minute la 100 de membri |
 | 3. Audit | primii 50 după scor | Claude in Chrome cu [promptul de audit](bni-radar-prompt-chrome-audit.md): Google Maps, rețele, Meta Ad Library (inclusiv domeniul pe care trimite fiecare reclamă), presă, aplicația voastră de date despre firme (deschisă de voi într-un tab); apoi [`funnel.mjs`](../skills/bni-radar/scripts/funnel.mjs) pe pagina pe care aterizează reclamele | 5 membri pe conversație |
 | 4. Rapoarte | primii 50 | Claude scrie, din faptele auditului, raportul pentru membru și fișa internă; în panou se printează sau se salvează ca PDF | – |

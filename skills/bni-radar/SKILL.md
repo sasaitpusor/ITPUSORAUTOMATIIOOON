@@ -160,12 +160,16 @@ ar trebui să conțină portofoliul ca să răspundă la nevoia văzută. Panoul
 
 Utilizatorul poate lucra și fără skill, cu prompturile din `docs/`: `bni-radar-prompt-chrome-lista.md`
 (colectare rapidă), `bni-radar-prompt-chrome.md` (colectare cu analiză, câte 25) și
-`bni-radar-prompt-chrome-audit.md` (faptele pentru audit, câte 5). Când lipește blocurile JSON:
+`bni-radar-prompt-chrome-audit.md` (faptele pentru audit, câte 5) și `bni-radar-prompt-cowork-noapte.md`
+(colectare nesupravegheată peste noapte, cel mult 100, salvată în fișiere `lot-*.json` plus un raport).
+Când lipește blocurile JSON sau aduce fișierele:
 
 1. verifici fiecare membru: câmpurile din `baza.md`, scorul egal cu suma părților, nicio nevoie de nivel
    2 fără semnal și niciun telefon, email sau adresă;
 2. pentru faptele de audit, scrii tu rapoartele după `audit.md`;
-3. salvezi în bază cum scrie în `baza.md` și spui pe scurt ce ai importat și ce ai corectat.
+3. salvezi în bază cum scrie în `baza.md` și spui pe scurt ce ai importat și ce ai corectat;
+4. după o rulare peste noapte, citești și raportul ei: de ce s-a oprit și unde a rămas. Dacă s-a oprit la
+   un captcha sau la o delogare, următoarea rulare așteaptă o zi.
 
 Fișierele cu date despre membri nu intră în git: țin-le în `content/exports/`, care e ignorat.
 
