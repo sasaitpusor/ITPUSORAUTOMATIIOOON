@@ -29,6 +29,21 @@ export const buildPages = (prep: Prep, spec: Spec): Page[] => {
     else toks[k] = {...toks[k], w: fx.to};
     // „s”: începutul verificat pe anvelopă, când Whisper a lipit cuvântul de cel dinainte
     if (fx.s !== undefined && fx.to !== '') toks[k] = {...toks[k], s: fx.s, e: Math.max(toks[k].e, fx.s + 0.04)};
+    if (fx.e !== undefined && fx.to !== '') toks[k] = {...toks[k], e: fx.e};
+    // „split”: cuvinte pe care Whisper le-a omis (verificate pe audio) devin tokeni separați,
+    // cu timpii împărțiți după numărul de litere între s și e
+    if (fx.split && fx.to !== '') {
+      const t0 = toks[k];
+      const ws = fx.to.split(' ');
+      const total = ws.reduce((a, w) => a + w.length + 1, 0);
+      let acc = 0;
+      const parts = ws.map((w) => {
+        const s = t0.s + ((t0.e - t0.s) * acc) / total;
+        acc += w.length + 1;
+        return {...t0, w, s, e: t0.s + ((t0.e - t0.s) * acc) / total};
+      });
+      toks = [...toks.slice(0, k), ...parts, ...toks.slice(k + 1)];
+    }
   }
   const acc = new Set(spec.accents.map(norm));
   toks = toks.map((t) => ({...t, accent: acc.has(norm(t.w))}));

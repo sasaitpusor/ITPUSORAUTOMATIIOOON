@@ -139,7 +139,7 @@ def extract_video(src, segs, out_mp4, tmp, tail=0):
         nf = s["frames"] + (tail if n == len(segs) - 1 else 0)
         p = os.path.join(tmp, f"seg{n:02d}.mp4")
         vf = "fps=30,eq=contrast=1.04:saturation=1.08:gamma=1.03,format=yuv420p"
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{s['cut_in']:.3f}", "-i", src, "-map", "0:v:0",
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{s['cut_in']:.3f}", "-i", src[s["_clip"]], "-map", "0:v:0",
                         "-vf", vf, "-frames:v", str(nf), "-an", "-c:v", "libx264", "-preset", "fast",
                         "-crf", "12", "-g", "30", "-pix_fmt", "yuv420p", "-color_primaries", "bt709",
                         "-color_trc", "bt709", "-colorspace", "bt709", p], check=True)
@@ -165,7 +165,7 @@ def assemble_voice(x, segs):
         L = int(round(s["dur"] * SR))
         lead = half if n > 0 else 0
         tail = half if n < len(segs) - 1 else 0
-        chunk = x[a - lead: a + L + tail].copy()
+        chunk = x[s["_clip"]][a - lead: a + L + tail].copy()
         if n > 0:
             chunk[:f] *= ramp
         else:
@@ -246,7 +246,7 @@ def map_words(segs, env):
     out, t0 = [], 0.0
     for s in segs:
         ws = [dict(w) for w in s["words"]]
-        align_words(ws, env, s["cut_in"])
+        align_words(ws, env[s["_clip"]], s["cut_in"])
         for w in ws:
             out.append({"w": w["w"], "s": round(t0 + w["s"] - s["cut_in"], 3), "e": round(t0 + w["e"] - s["cut_in"], 3),
                         "p": w["p"], "unsure": w["unsure"]})
@@ -303,31 +303,34 @@ def main():
     os.makedirs(out, exist_ok=True)
     tmp = os.path.join(out, "tmp")
     os.makedirs(tmp, exist_ok=True)
-    clip = spec["clip"]
-    src = os.path.join(work, "src", f"{clip}.mp4")
-    x = load_wav_mono(os.path.join(work, clip, "audio48.wav"))
-    env = Env(x)
-    words = words_of(json.load(open(os.path.join(work, clip, "transcript.json"), encoding="utf-8")))
-
-    segs = [refine_segment(s, words, env) for s in spec["segments"]]
+    # Un segment poate veni din alt clip decât cel al reel-ului („clip” în segment, de la R14).
+    clips = {}
+    for c in {spec["clip"]} | {s.get("clip", spec["clip"]) for s in spec["segments"]}:
+        xc = load_wav_mono(os.path.join(work, c, "audio48.wav"))
+        clips[c] = {"src": os.path.join(work, "src", f"{c}.mp4"), "x": xc, "env": Env(xc),
+                    "words": words_of(json.load(open(os.path.join(work, c, "transcript.json"), encoding="utf-8")))}
+    segs = []
+    for s in spec["segments"]:
+        c = clips[s.get("clip", spec["clip"])]
+        segs.append(refine_segment(s, c["words"], c["env"]) | {"_clip": s.get("clip", spec["clip"])})
     tail = int(spec.get("tail_frames", 0))
     old = json.load(open(os.path.join(out, "prep.json"), encoding="utf-8")) if keep_video else None
     if old and [s["cut_in"] for s in old["segments"]] != [s["cut_in"] for s in segs]:
         raise SystemExit("--keep-video: tăieturile s-au schimbat, trebuie refăcut și video-ul")
     if not keep_video:
-        extract_video(src, segs, os.path.join(out, "base.mp4"), tmp, tail)
-    voice = assemble_voice(x, segs)
+        extract_video({c: v["src"] for c, v in clips.items()}, segs, os.path.join(out, "base.mp4"), tmp, tail)
+    voice = assemble_voice({c: v["x"] for c, v in clips.items()}, segs)
     with wave.open(os.path.join(out, "voice_raw.wav"), "wb") as w:
         w.setnchannels(1)
         w.setsampwidth(2)
         w.setframerate(SR)
         w.writeframes((np.clip(voice, -1, 1) * 32767).astype(np.int16).tobytes())
-    mapped = map_words(segs, env)
+    mapped = map_words(segs, {c: v["env"] for c, v in clips.items()})
     faces = old["faces"] if keep_video else detect_faces(os.path.join(out, "base.mp4"))
 
     t, seg_out = 0, []
     for s in segs:
-        seg_out.append({k: s[k] for k in s if k not in ("words",)} | {"start_frame": t})
+        seg_out.append({k: s[k] for k in s if k not in ("words", "_clip")} | {"clip": s["_clip"], "start_frame": t})
         t += s["frames"]
     for s in seg_out:
         s["focus"] = speaker_focus(faces, s, s.get("side", "auto"))

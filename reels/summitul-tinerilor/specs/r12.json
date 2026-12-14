@@ -1,0 +1,409 @@
+{
+ "id": "r12",
+ "title": "Mergi în celălalt colț",
+ "clip": "c1",
+ "tail_frames": 75,
+ "segments": [
+  {
+   "from": 1154.4,
+   "to": 1154.6,
+   "cut_in": 1155.2,
+   "cut_out": 1155.5,
+   "side": "auto",
+   "zoom": 1.45,
+   "speaker": "Mircea"
+  },
+  {
+   "from": 1155.9,
+   "to": 1159.5,
+   "cut_in": 1155.98,
+   "cut_out": 1159.09,
+   "side": "auto",
+   "zoom": 1.45,
+   "speaker": "Mircea"
+  },
+  {
+   "from": 1159.6,
+   "to": 1162.3,
+   "cut_in": 1159.6,
+   "cut_out": 1162.1,
+   "side": "auto",
+   "zoom": 1.6,
+   "speaker": "Mircea"
+  },
+  {
+   "from": 1236.5,
+   "to": 1238.0,
+   "cut_in": 1236.94,
+   "cut_out": 1238.06,
+   "side": "auto",
+   "zoom": 1.3,
+   "speaker": "Mircea"
+  },
+  {
+   "from": 1239.6,
+   "to": 1244.6,
+   "cut_in": 1239.96,
+   "cut_out": 1244.84,
+   "side": "auto",
+   "zoom": 1.3,
+   "speaker": "Mircea"
+  },
+  {
+   "from": 1244.6,
+   "to": 1248.6,
+   "cut_in": 1245.3,
+   "cut_out": 1248.44,
+   "side": "auto",
+   "zoom": 1.45,
+   "speaker": "Mircea"
+  },
+  {
+   "from": 1248.7,
+   "to": 1251.5,
+   "cut_in": 1249.1,
+   "cut_out": 1251.02,
+   "side": "auto",
+   "zoom": 1.45,
+   "speaker": "Mircea"
+  },
+  {
+   "from": 1251.6,
+   "to": 1257.2,
+   "cut_in": 1251.5,
+   "cut_out": 1256.98,
+   "side": "auto",
+   "zoom": 1.3,
+   "speaker": "Mircea"
+  },
+  {
+   "from": 1257.6,
+   "to": 1261.5,
+   "cut_in": 1258.16,
+   "cut_out": 1261.22,
+   "side": "auto",
+   "zoom": 1.3,
+   "speaker": "Mircea"
+  },
+  {
+   "from": 1261.5,
+   "to": 1263.3,
+   "cut_in": 1261.64,
+   "cut_out": 1263.4,
+   "side": "auto",
+   "zoom": 1.45,
+   "speaker": "Mircea"
+  },
+  {
+   "from": 1263.3,
+   "to": 1270.85,
+   "cut_in": 1264.18,
+   "cut_out": 1270.88,
+   "side": "auto",
+   "zoom": 1.3,
+   "speaker": "Mircea"
+  },
+  {
+   "from": 1270.85,
+   "to": 1277.5,
+   "cut_in": 1271.3,
+   "cut_out": 1277.26,
+   "side": "auto",
+   "zoom": 1.45,
+   "speaker": "Mircea"
+  }
+ ],
+ "hook": {
+  "kicker": "Mircea, despre unghiul din care privești",
+  "impact": true,
+  "until": {
+   "seg": 1,
+   "offset": 1.9
+  },
+  "lines": [
+   {
+    "text": "Mergi în",
+    "bg": "#FFFFFF",
+    "fg": "#8016E2"
+   },
+   {
+    "text": "celălalt *colț*",
+    "bg": "#FCE651",
+    "fg": "#E05CD7",
+    "shift": 24,
+    "size": 120
+   },
+   {
+    "text": "și vezi ce nu văd ceilalți",
+    "bg": "#8016E2",
+    "fg": "#FFFFFF",
+    "font": "fun",
+    "size": 60,
+    "shift": 8
+   }
+  ]
+ },
+ "name": {
+  "text": "Mircea",
+  "who": "Mircea",
+  "sub": "la Summitul Tinerilor 11",
+  "from": {
+   "seg": 2,
+   "offset": 0.1
+  },
+  "to": {
+   "seg": 2,
+   "offset": 2.3
+  }
+ },
+ "accents": [
+  "inovația",
+  "colț",
+  "fisuri"
+ ],
+ "fixes": [
+  {
+   "near": 0.05,
+   "from": "care",
+   "to": ""
+  },
+  {
+   "near": 0.07,
+   "from": "o",
+   "to": "O",
+   "s": 0.03
+  },
+  {
+   "near": 1.06,
+   "from": "punctul",
+   "to": "zona cea mai mică sau punctul",
+   "s": 1.07,
+   "e": 3.38,
+   "split": true
+  },
+  {
+   "near": 5.4,
+   "from": "inovația",
+   "to": "inovația."
+  },
+  {
+   "near": 9.61,
+   "from": "vede",
+   "to": "vede",
+   "s": 8.71
+  },
+  {
+   "near": 26.78,
+   "from": "sprijinim.",
+   "to": "sprijinim,"
+  },
+  {
+   "near": 27.32,
+   "from": "Ci",
+   "to": "ci"
+  },
+  {
+   "near": 18.65,
+   "from": "o",
+   "to": "o",
+   "s": 18.86
+  },
+  {
+   "near": 28.79,
+   "from": "o",
+   "to": "o",
+   "s": 29.05
+  },
+  {
+   "near": 36.11,
+   "from": "pe",
+   "to": "pe",
+   "s": 36.33
+  },
+  {
+   "near": 38.77,
+   "from": "din",
+   "to": "din",
+   "s": 38.99
+  }
+ ],
+ "glue": [
+  "zona cea mai mică",
+  "punctul cel mai mic",
+  "testa inovația.",
+  "într-un colț",
+  "în celălalt colț.",
+  "celelalte două colțuri,",
+  "o altă perspectivă,",
+  "un singur unghi",
+  "sau punctul cel mai mic",
+  "e ca și cum",
+  "modul în care o comunitate",
+  "acea comunitate mergem",
+  "toți membrii comunității",
+  "se află într-un colț",
+  "lucrurile din jur,",
+  "și toți membrii comunității",
+  "vede lucrurile din jur,"
+ ],
+ "cta": {
+  "lines": [
+   {
+    "text": "Trimite-l cuiva",
+    "bg": "#FFFFFF",
+    "fg": "#8016E2"
+   },
+   {
+    "text": "care vede *altfel*.",
+    "bg": "#FCE651",
+    "fg": "#E05CD7",
+    "shift": 24
+   }
+  ],
+  "sub": "Din ce colț privești tu?",
+  "handle": "@summitul.tinerilor"
+ },
+ "broll": [
+  {
+   "from": {
+    "seg": 4
+   },
+   "to": {
+    "seg": 6
+   }
+  },
+  {
+   "from": {
+    "seg": 7
+   },
+   "to": {
+    "seg": 8
+   }
+  },
+  {
+   "from": {
+    "seg": 10
+   },
+   "to": {
+    "word": "reparate",
+    "offset": 1.15
+   }
+  }
+ ],
+ "cues": {
+  "impact": {
+   "t": 0,
+   "sfx": "hit"
+  },
+  "p0In": {
+   "seg": 1,
+   "offset": 1.9
+  },
+  "small": {
+   "word": "mic",
+   "sfx": "pop"
+  },
+  "test": {
+   "word": "testa",
+   "sfx": "pop"
+  },
+  "inov": {
+   "word": "inovația",
+   "sfx": "shine"
+  },
+  "p0Out": {
+   "seg": 3
+  },
+  "b1In": {
+   "seg": 4,
+   "sfx": "whoosh"
+  },
+  "view": {
+   "seg": 4,
+   "offset": 1.7,
+   "sfx": "pop"
+  },
+  "members": {
+   "word": "membrii",
+   "sfx": "pop"
+  },
+  "b1Out": {
+   "seg": 6
+  },
+  "b1bIn": {
+   "seg": 7,
+   "sfx": "whoosh"
+  },
+  "walk": {
+   "word": "celelalte",
+   "sfx": "whoosh"
+  },
+  "newView": {
+   "word": "schimbăm",
+   "sfx": "pop"
+  },
+  "reveal": {
+   "word": "realitatea",
+   "sfx": "shine"
+  },
+  "b1bOut": {
+   "seg": 8
+  },
+  "against": {
+   "word": "împotriva",
+   "sfx": "pop"
+  },
+  "support": {
+   "word": "sprijinim",
+   "sfx": "pop"
+  },
+  "pFOut": {
+   "seg": 10
+  },
+  "b2In": {
+   "seg": 10,
+   "sfx": "whoosh"
+  },
+  "wrinkles": {
+   "word": "riduri",
+   "sfx": "pop"
+  },
+  "cracks": {
+   "word": "fisuri",
+   "sfx": "hit"
+  },
+  "repair": {
+   "word": "reparate",
+   "sfx": "pop"
+  },
+  "b2Out": {
+   "word": "reparate",
+   "offset": 1.15
+  },
+  "others": {
+   "word": "ceilalți",
+   "sfx": "pop"
+  },
+  "angle": {
+   "word": "unghi",
+   "sfx": "pop"
+  },
+  "end": {
+   "t": -2.5
+  },
+  "outro": {
+   "t": -2.5,
+   "sfx": "whoosh"
+  }
+ },
+ "joinCuts": [
+  1,
+  2,
+  4,
+  5,
+  7,
+  9,
+  10,
+  11
+ ]
+}
