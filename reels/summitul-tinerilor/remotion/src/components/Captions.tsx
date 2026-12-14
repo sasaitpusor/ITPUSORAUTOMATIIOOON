@@ -36,7 +36,9 @@ export const buildPages = (prep: Prep, spec: Spec): Page[] => {
   toks = toks.filter((t) => t.s < speechEnd);
 
   const {maxChars} = T.caption;
-  const segStarts = prep.segments.slice(1).map((s) => s.start_frame / prep.fps);
+  // „joinCuts”: tăieturi din mijlocul unei fraze (pauză scoasă), unde pagina poate continua
+  const join = new Set((spec.joinCuts as number[] | undefined) ?? []);
+  const segStarts = prep.segments.map((s, i) => ({t: s.start_frame / prep.fps, i})).filter((x) => x.i > 0 && !join.has(x.i)).map((x) => x.t);
   const crossesCut = (x: Tok, y: Tok) => segStarts.some((c) => x.s < c && y.s >= c);
   const forced = (x: Tok, y: Tok) => crossesCut(x, y) || y.s - x.e > 0.7;
   const n = toks.length;

@@ -1,0 +1,377 @@
+{
+ "id": "r10",
+ "title": "Ai nevoie de un buddy",
+ "clip": "c1",
+ "tail_frames": 75,
+ "segments": [
+  {
+   "from": 1385.0,
+   "to": 1387.9,
+   "cut_in": 1385.75,
+   "cut_out": 1387.62,
+   "side": "left",
+   "zoom": 1.9,
+   "speaker": "Ale"
+  },
+  {
+   "from": 1388.2,
+   "to": 1392.2,
+   "cut_in": 1388.22,
+   "cut_out": 1392.12,
+   "side": "left",
+   "zoom": 1.9,
+   "speaker": "Ale"
+  },
+  {
+   "from": 1399.0,
+   "to": 1402.3,
+   "cut_in": 1398.95,
+   "cut_out": 1402.15,
+   "side": "auto",
+   "zoom": 1.25,
+   "speaker": "Ale"
+  },
+  {
+   "from": 1402.5,
+   "to": 1411.95,
+   "cut_in": 1402.82,
+   "cut_out": 1412.02,
+   "side": "auto",
+   "zoom": 1.4,
+   "speaker": "Ale"
+  },
+  {
+   "from": 1412.3,
+   "to": 1414.5,
+   "cut_in": 1412.52,
+   "cut_out": 1414.2,
+   "side": "auto",
+   "zoom": 1.25,
+   "speaker": "Ale"
+  },
+  {
+   "from": 1415.3,
+   "to": 1415.9,
+   "cut_in": 1415.25,
+   "cut_out": 1415.65,
+   "side": "auto",
+   "zoom": 1.4,
+   "speaker": "Ale"
+  },
+  {
+   "from": 1416.8,
+   "to": 1424.3,
+   "cut_in": 1416.9,
+   "cut_out": 1424.28,
+   "side": "auto",
+   "zoom": 1.3,
+   "speaker": "Ale"
+  }
+ ],
+ "hook": {
+  "kicker": "Ale, despre cine te împinge de la spate",
+  "impact": true,
+  "until": {
+   "seg": 1,
+   "offset": 0.6
+  },
+  "lines": [
+   {
+    "text": "Ai nevoie",
+    "bg": "#FFFFFF",
+    "fg": "#8016E2"
+   },
+   {
+    "text": "de un *buddy*",
+    "bg": "#FCE651",
+    "fg": "#E05CD7",
+    "shift": 24,
+    "size": 120
+   },
+   {
+    "text": "care să creadă în tine",
+    "bg": "#8016E2",
+    "fg": "#FFFFFF",
+    "font": "fun",
+    "size": 64,
+    "shift": 8
+   }
+  ]
+ },
+ "name": {
+  "text": "Ale",
+  "who": "Ale",
+  "sub": "la Summitul Tinerilor 11",
+  "from": {
+   "seg": 2,
+   "offset": 0.15
+  },
+  "to": {
+   "seg": 2,
+   "offset": 2.9
+  }
+ },
+ "accents": [
+  "buddy",
+  "încredere"
+ ],
+ "fixes": [
+  {
+   "near": 1.01,
+   "from": "body",
+   "to": "buddy"
+  },
+  {
+   "near": 2.67,
+   "from": "împins",
+   "to": "împins cumva"
+  },
+  {
+   "near": 3.17,
+   "from": "în",
+   "to": "în",
+   "s": 3.6
+  },
+  {
+   "near": 3.35,
+   "from": "anumite",
+   "to": "anumite",
+   "s": 3.8
+  },
+  {
+   "near": 5.33,
+   "from": "spate",
+   "to": "spate."
+  },
+  {
+   "near": 8.42,
+   "from": "mine",
+   "to": "mine."
+  },
+  {
+   "near": 13.37,
+   "from": "ăla",
+   "to": "ăla."
+  },
+  {
+   "near": 17.15,
+   "from": "informaționale",
+   "to": "informaționale."
+  },
+  {
+   "near": 18.22,
+   "from": "cumva",
+   "to": "Cumva"
+  },
+  {
+   "near": 20.96,
+   "from": "bă,",
+   "to": "bă,",
+   "s": 19.62
+  },
+  {
+   "near": 20.98,
+   "from": "pot",
+   "to": "pot",
+   "s": 19.88
+  },
+  {
+   "near": 21.0,
+   "from": "să",
+   "to": "să",
+   "s": 20.27
+  },
+  {
+   "near": 21.02,
+   "from": "întorc",
+   "to": "întorc",
+   "s": 20.49
+  },
+  {
+   "near": 21.04,
+   "from": "chestia",
+   "to": "chestia",
+   "s": 20.87
+  },
+  {
+   "near": 24.37,
+   "from": "persoană",
+   "to": "persoană."
+  },
+  {
+   "near": 26.93,
+   "from": "lucru",
+   "to": "lucru."
+  }
+ ],
+ "glue": [
+  "care m-a împins cumva",
+  "un lucru care m-a crescut",
+  "chestia asta"
+ ],
+ "cta": {
+  "lines": [
+   {
+    "text": "Etichetează-ți",
+    "bg": "#FFFFFF",
+    "fg": "#8016E2"
+   },
+   {
+    "text": "*buddy-ul*.",
+    "bg": "#FCE651",
+    "fg": "#E05CD7",
+    "shift": 24
+   }
+  ],
+  "sub": "Cine te-a împins de la spate?",
+  "handle": "@summitul.tinerilor"
+ },
+ "broll": [
+  {
+   "from": {
+    "seg": 1
+   },
+   "to": {
+    "seg": 2
+   }
+  },
+  {
+   "from": {
+    "word": "când"
+   },
+   "to": {
+    "seg": 4
+   }
+  },
+  {
+   "from": {
+    "seg": 5
+   },
+   "to": {
+    "word": "persoană",
+    "offset": 0.55
+   }
+  }
+ ],
+ "cues": {
+  "impact": {
+   "t": 0,
+   "sfx": "hit"
+  },
+  "b1In": {
+   "seg": 1,
+   "sfx": "whoosh"
+  },
+  "afterHook": {
+   "seg": 1,
+   "offset": 0.6
+  },
+  "push1": {
+   "word": "împins",
+   "sfx": "pop"
+  },
+  "push2": {
+   "word": "momente",
+   "sfx": "pop"
+  },
+  "push3": {
+   "word": "spate",
+   "sfx": "pop"
+  },
+  "b1Out": {
+   "seg": 2
+  },
+  "trustIn": {
+   "seg": 2,
+   "offset": 0.25
+  },
+  "trust": {
+   "word": "încredere",
+   "n": 1,
+   "sfx": "pop"
+  },
+  "grow": {
+   "word": "crescut",
+   "sfx": "pop"
+  },
+  "trustOut": {
+   "word": "nu",
+   "n": 1,
+   "offset": -0.1
+  },
+  "quote": {
+   "word": "nu",
+   "n": 1,
+   "sfx": "pop"
+  },
+  "quoteOut": {
+   "word": "când",
+   "offset": -0.05
+  },
+  "b2In": {
+   "word": "când",
+   "sfx": "whoosh"
+  },
+  "inv1": {
+   "word": "încredere",
+   "n": 2,
+   "sfx": "pop"
+  },
+  "inv2": {
+   "word": "energie",
+   "sfx": "pop"
+  },
+  "inv3": {
+   "word": "resurse",
+   "sfx": "pop"
+  },
+  "b2Out": {
+   "seg": 4
+  },
+  "b3In": {
+   "seg": 5,
+   "sfx": "whoosh"
+  },
+  "turn": {
+   "seg": 6,
+   "offset": 0.26,
+   "sfx": "pop"
+  },
+  "become": {
+   "word": "buddy",
+   "sfx": "pop"
+  },
+  "other": {
+   "word": "altă"
+  },
+  "chain": {
+   "word": "persoană",
+   "sfx": "whoosh"
+  },
+  "b3Out": {
+   "word": "ajut",
+   "offset": 0.35
+  },
+  "spark": {
+   "word": "însuflu",
+   "sfx": "shine"
+  },
+  "glow": {
+   "word": "lucru",
+   "n": 2,
+   "sfx": "pop"
+  },
+  "end": {
+   "t": -2.5
+  },
+  "outro": {
+   "t": -2.5,
+   "sfx": "whoosh"
+  }
+ },
+ "joinCuts": [
+  1,
+  5,
+  6
+ ]
+}

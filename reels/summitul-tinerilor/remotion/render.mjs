@@ -49,3 +49,5 @@ if (mode === 'stills') {
     }});
   console.log('\n' + out);
 }
+// bundle-ul copiază tot public/ (~1 GB): îl ștergem după fiecare randare, altfel se umple discul
+fs.rmSync(serveUrl, {recursive: true, force: true});

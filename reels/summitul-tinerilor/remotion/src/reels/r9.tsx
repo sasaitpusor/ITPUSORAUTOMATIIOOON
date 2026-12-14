@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, Easing, interpolate, useCurrentFrame} from 'remotion';
-import {CheckMark, Illustrative, Panel, Person} from '../components/kit';
+import {BRoll, CheckMark, HEART, Illustrative, Panel, Person} from '../components/kit';
 import {T} from '../tokens';
 import type {OverlayProps} from '../types';
 import {fr, pop} from '../util';
@@ -14,27 +14,6 @@ const ease = (f: number, a: number, d: number, from = 0, to = 1) =>
 const txt = (size: number, color: string, weight = 800): React.CSSProperties => ({
   position: 'absolute', fontFamily: T.font.body, fontWeight: weight, fontSize: size, color, lineHeight: 1.1, whiteSpace: 'nowrap',
 });
-const HEART = 'M0 14 C -26 -4, -18 -30, 0 -15 C 18 -30, 26 -4, 0 14 Z';
-
-// B-roll animat pe tot ecranul: intră cu o deschidere circulară și iese la fel; subtitrările rămân deasupra.
-const BRoll: React.FC<{f: number; a: number; b: number; children: React.ReactNode}> = ({f, a, b, children}) => {
-  if (f < a || f >= b) return null;
-  const r = Math.min(ease(f, a, 8, 0, 1500), interpolate(f, [b - 6, b], [1500, 0], {...clamp, easing: Easing.in(Easing.cubic)}));
-  const drift = (f - a) * 0.6;
-  return (
-    <AbsoluteFill style={{clipPath: `circle(${r}px at 540px 800px)`}}>
-      <AbsoluteFill style={{background: 'linear-gradient(180deg, #4A4CF0 0%, #8016E2 50%, #2B0A57 100%)'}} />
-      <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0, opacity: 0.14}}>
-        {Array.from({length: 13 * 22}, (_, i) => {
-          const x = (i % 13) * 90 + 20;
-          const y = ((Math.floor(i / 13) * 90 + drift) % 1980) - 30;
-          return <circle key={i} cx={x} cy={y} r={4} fill={C.white} />;
-        })}
-      </svg>
-      {children}
-    </AbsoluteFill>
-  );
-};
 
 // Reel 9 — „Comunitatea e o oglindă”
 export const R9: React.FC<OverlayProps> = ({cue}) => {
