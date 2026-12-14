@@ -15,8 +15,9 @@ Video-urile nu sunt în repo (doar scripturile, specificațiile și codul Remoti
 | 8 | R8_fraza_din_pauza.mp4 | 51,2 s | Mircea · clip 1: 32:46.9–34:33.1 (9 tăieturi) | O discuție într-o pauză i-a schimbat cariera | Cine ți-a schimbat drumul cu o frază? Etichetează persoana. | 1 falsă: „fost” e pe pagina anterioară, iar verificarea l-a luat drept începutul paginii următoare |
 | 9 | R9_comunitatea_oglinda.mp4 | 45,0 s | Mircea · clip 2: 4:32.6–5:21.8 (11 tăieturi) | Comunitatea e o oglindă în care mă uit | Trimite-l cuiva care e oglinda ta. | 2 false: o mână luată drept față (fața reală nu e acoperită); „ceva” e pe pagina anterioară |
 | 10 | R10_ai_nevoie_de_un_buddy.mp4 | 30,1 s | Ale · clip 1: 23:05.8–23:44.3 (7 tăieturi) | Ai nevoie de un buddy care să creadă în tine | Etichetează-ți buddy-ul. Cine te-a împins de la spate? | 3 false: o mână și umărul unui participant din fundal luate drept fețe; vocea „detectată” la 5,60 s e coada lui „spate.”, dinaintea tăieturii |
+| 11 | R11_greselile_costa_putin.mp4 | 36,8 s | Mircea · clip 1: 27:43.0–28:22.2 (13 tăieturi) | Acum greșelile te costă puțin | Trimite-l cuiva care se teme să greșească. | 0 probleme |
 
-Scheme ilustrative (nu sunt date reale), marcate pe ecran „schemă ilustrativă”: R1 (contact autentic), R2 (harta și drumul), R3 (cronologia liceu → azi), R4 (zona de confort), R5 (cursorul introvertă ↔ deschisă), R6 (bulele), R7 (punctele și liantul), R8 (bifurcația „renunț / o duc până la capăt” și bateria „încărcător de emoții”). R9 (b-roll-urile „am greșit / iertare”, „unii pe alții”, oglinda și tehnologia; panourile „eu ⇄ celălalt” și „părțile pe care nu le știam”). R10 (b-roll-urile „împins de la spate” pe pantă, „a investit în mine” cu încredere / energie / resurse informaționale și lanțul de buddy; panourile „cineva → încredere → eu” și „să-i însuflu un lucru”). Traseul din R8 (economie → drept → examenul de aderare în Barou) redă exact ce povestește el.
+Scheme ilustrative (nu sunt date reale), marcate pe ecran „schemă ilustrativă”: R1 (contact autentic), R2 (harta și drumul), R3 (cronologia liceu → azi), R4 (zona de confort), R5 (cursorul introvertă ↔ deschisă), R6 (bulele), R7 (punctele și liantul), R8 (bifurcația „renunț / o duc până la capăt” și bateria „încărcător de emoții”). R9 (b-roll-urile „am greșit / iertare”, „unii pe alții”, oglinda și tehnologia; panourile „eu ⇄ celălalt” și „părțile pe care nu le știam”). R10 (b-roll-urile „împins de la spate” pe pantă, „a investit în mine” cu încredere / energie / resurse informaționale și lanțul de buddy; panourile „cineva → încredere → eu” și „să-i însuflu un lucru”). R11 (b-roll-urile „spațiul în care creștem”, cântarul „la vârsta voastră / în câmpul muncii” și cele două drumuri spre „la final: câștigat”; panourile „inițiativă → greșeală”, „mai complicat de atât”, „blazat” și „comunitatea întreagă”). Traseul din R8 (economie → drept → examenul de aderare în Barou) redă exact ce povestește el.
 
 ## Corecturi de transcriere afișate în subtitrări
 - R3: „protesturilor” → „protestelor”, „liceni” → „liceeni”, „primării” → „primăriei”.
@@ -26,10 +27,11 @@ Scheme ilustrative (nu sunt date reale), marcate pe ecran „schemă ilustrativ�
 - R8: am scos „și de…” de după „emoții” (frază neterminată).
 - R9: am scos repetiția „nu poate să… să mă ajute” → „nu poate să mă ajute”; am adăugat în subtitrare „să mă”, pe care Whisper îl omisese.
 - R10: „body” → „buddy” (ea spune „buddy”, verificat pe audio); am adăugat „cumva” după „m-a împins”, pe care Whisper îl omisese.
+- R11: Whisper a dat trei variante pentru începutul frazei despre câmpul muncii („Să ajungem din…”, „Să ajungeți în…”, „Când o să ajungi din…”). Pe anvelopă se aude o singură silabă înainte de verb, deci „Să…”. Am ales „Să ajungeți în câmpul muncii”, care se potrivește cu „n-ați apucat” din aceeași frază. „în același fel” → „în așa fel”, „o să transforme” → „o să se transforme” (confirmat la a doua ascultare cu Whisper). Am scos un „o” adăugat de Whisper în „sau plătim foarte puțin”.
 - Fragmente neclare scoase din montaj: R6 „De ce mă … epuizată?”, R7 „acel” prelungit și pauza dinainte de „hook”.
 
 ## Checklist brand și legal
-- [ ] **Acordul persoanelor filmate**: Mircea (R1–R4, R8, R9) și Ale (R5–R7, R10) apar în prim-plan. În cadru apar și alți participanți (în fundal, uneori cu fața vizibilă). Trebuie confirmat că toți au fost de acord să fie filmați și publicați; dacă vreunul e minor, e nevoie de acordul părinților.
+- [ ] **Acordul persoanelor filmate**: Mircea (R1–R4, R8, R9, R11) și Ale (R5–R7, R10) apar în prim-plan. În cadru apar și alți participanți (în fundal, uneori cu fața vizibilă). Trebuie confirmat că toți au fost de acord să fie filmați și publicați; dacă vreunul e minor, e nevoie de acordul părinților.
 - [ ] **Nume**: pe ecran folosesc doar prenumele „Mircea” și „Ale”. Badge-urile din cadru le arată și numele de familie. De confirmat cum se scriu corect și dacă vor să apară așa.
 - [x] **Muzică și efecte sonore**: compuse și sintetizate de la zero în scriptul `audio.py`. Nu folosesc sample-uri sau piese ale altcuiva, deci nu e nevoie de licență.
 - [x] **Imagini și logo-uri**: nu am folosit fotografii, logo-uri sau iconițe ale altcuiva. Toate pictogramele sunt desenate în cod. Logo-ul summitului nu e redesenat; apare doar handle-ul @summitul.tinerilor în CTA.
@@ -37,6 +39,7 @@ Scheme ilustrative (nu sunt date reale), marcate pe ecran „schemă ilustrativ�
 - [x] **Cifre**: „2–3 luni”, „5 ha de vie” (R2) și „2 activități pe zi” (R4) sunt spuse de vorbitor. Nu am adăugat alte date.
 - [ ] **R8 povestește despre o persoană reală** (o voluntară, fără nume): parcursul ei (economie → drept → Barou) e spus de Mircea pe scenă. Nu am adăugat alte detalii. De confirmat că e ok de publicat.
 - [ ] **Organizații menționate verbal**: Crucea Roșie (R6) apare ca text simplu, fără logo. De confirmat dacă vreți să o menționați.
+- [ ] **R11, „Să ajungeți în câmpul muncii”**: cuvintele dinainte de „câmpul muncii” sunt greu de desprins din înregistrare. De confirmat de cineva care a fost în sală sau de Mircea.
 - [ ] **Denumirea „Summitul Tinerilor 11”** din eticheta cu numele: de confirmat că e corectă.
 
 ## Format nou: b-roll animat (de la R9)
