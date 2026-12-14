@@ -1,0 +1,429 @@
+{
+ "id": "r11",
+ "title": "Acum greșelile te costă puțin",
+ "clip": "c1",
+ "tail_frames": 75,
+ "segments": [
+  {
+   "from": 1663.0,
+   "to": 1664.3,
+   "cut_in": 1663.02,
+   "cut_out": 1664.13,
+   "side": "auto",
+   "zoom": 1.45,
+   "speaker": "Mircea"
+  },
+  {
+   "from": 1664.5,
+   "to": 1667.5,
+   "cut_in": 1664.45,
+   "cut_out": 1667.48,
+   "side": "auto",
+   "zoom": 1.3,
+   "speaker": "Mircea"
+  },
+  {
+   "from": 1667.7,
+   "to": 1672.0,
+   "cut_in": 1668.02,
+   "cut_out": 1672.13,
+   "side": "auto",
+   "zoom": 1.3,
+   "speaker": "Mircea"
+  },
+  {
+   "from": 1672.0,
+   "to": 1675.0,
+   "cut_in": 1672.4,
+   "cut_out": 1675.02,
+   "side": "auto",
+   "zoom": 1.6,
+   "speaker": "Mircea"
+  },
+  {
+   "from": 1675.3,
+   "to": 1679.3,
+   "cut_in": 1675.62,
+   "cut_out": 1679.45,
+   "side": "auto",
+   "zoom": 1.3,
+   "speaker": "Mircea"
+  },
+  {
+   "from": 1679.25,
+   "to": 1684.2,
+   "cut_in": 1679.98,
+   "cut_out": 1684.27,
+   "side": "auto",
+   "zoom": 1.45,
+   "speaker": "Mircea"
+  },
+  {
+   "from": 1684.15,
+   "to": 1687.3,
+   "cut_in": 1684.27,
+   "cut_out": 1687.3,
+   "side": "auto",
+   "zoom": 1.3,
+   "speaker": "Mircea"
+  },
+  {
+   "from": 1688.4,
+   "to": 1691.25,
+   "cut_in": 1688.93,
+   "cut_out": 1691.27,
+   "side": "auto",
+   "zoom": 1.45,
+   "speaker": "Mircea"
+  },
+  {
+   "from": 1691.2,
+   "to": 1692.5,
+   "cut_in": 1691.27,
+   "cut_out": 1692.68,
+   "side": "auto",
+   "zoom": 1.3,
+   "speaker": "Mircea"
+  },
+  {
+   "from": 1692.5,
+   "to": 1695.5,
+   "cut_in": 1693.05,
+   "cut_out": 1695.68,
+   "side": "auto",
+   "zoom": 1.45,
+   "speaker": "Mircea"
+  },
+  {
+   "from": 1695.5,
+   "to": 1696.6,
+   "cut_in": 1695.92,
+   "cut_out": 1696.68,
+   "side": "auto",
+   "zoom": 1.3,
+   "speaker": "Mircea"
+  },
+  {
+   "from": 1696.6,
+   "to": 1698.3,
+   "cut_in": 1697.05,
+   "cut_out": 1698.29,
+   "side": "auto",
+   "zoom": 1.3,
+   "speaker": "Mircea"
+  },
+  {
+   "from": 1698.3,
+   "to": 1702.2,
+   "cut_in": 1698.29,
+   "cut_out": 1702.15,
+   "side": "auto",
+   "zoom": 1.6,
+   "speaker": "Mircea"
+  }
+ ],
+ "hook": {
+  "kicker": "Mircea, despre greșelile de la vârsta ta",
+  "impact": true,
+  "until": {
+   "seg": 1,
+   "offset": 0.6
+  },
+  "lines": [
+   {
+    "text": "Acum greșelile",
+    "bg": "#FFFFFF",
+    "fg": "#8016E2"
+   },
+   {
+    "text": "te costă *puțin*",
+    "bg": "#FCE651",
+    "fg": "#E05CD7",
+    "shift": 24,
+    "size": 120
+   }
+  ]
+ },
+ "name": {
+  "text": "Mircea",
+  "who": "Mircea",
+  "sub": "la Summitul Tinerilor 11",
+  "from": {
+   "seg": 2,
+   "offset": 0.15
+  },
+  "to": {
+   "seg": 2,
+   "offset": 2.9
+  }
+ },
+ "accents": [
+  "puțin.",
+  "câștigat.",
+  "comunității"
+ ],
+ "fixes": [
+  {
+   "near": 0.04,
+   "from": "spațiul",
+   "to": "Spațiul"
+  },
+  {
+   "near": 2.81,
+   "from": "sunteți",
+   "to": "sunteți,"
+  },
+  {
+   "near": 3.63,
+   "from": "voi",
+   "to": "voi,"
+  },
+  {
+   "near": 4.15,
+   "from": "Sunt",
+   "to": "sunt"
+  },
+  {
+   "near": 9.93,
+   "from": "o",
+   "to": ""
+  },
+  {
+   "near": 11.05,
+   "from": "ajungem",
+   "to": "ajungeți"
+  },
+  {
+   "near": 11.31,
+   "from": "din",
+   "to": "în"
+  },
+  {
+   "near": 14.96,
+   "from": "experimentați",
+   "to": "experimentați,"
+  },
+  {
+   "near": 15.76,
+   "from": "transforme",
+   "to": "se transforme"
+  },
+  {
+   "near": 22.07,
+   "from": "atunci",
+   "to": "Atunci"
+  },
+  {
+   "near": 24.02,
+   "from": "comunitate",
+   "to": "comunitate,"
+  },
+  {
+   "near": 28.04,
+   "from": "fel",
+   "to": "fel,"
+  },
+  {
+   "near": 28.44,
+   "from": "același",
+   "to": "așa"
+  }
+ ],
+ "glue": [
+  "nu plătim",
+  "foarte puțin.",
+  "câmpul muncii,",
+  "reducere de salariu,",
+  "pierderea job-ului",
+  "zona de confort",
+  "la final",
+  "comunității întregi.",
+  "Atunci când m-am simțit blazat",
+  "sau orice altceva mai complicat de atât.",
+  "într-o comunitate,"
+ ],
+ "cta": {
+  "lines": [
+   {
+    "text": "Trimite-l cuiva",
+    "bg": "#FFFFFF",
+    "fg": "#8016E2"
+   },
+   {
+    "text": "care se teme să *greșească*.",
+    "bg": "#FCE651",
+    "fg": "#E05CD7",
+    "shift": 24
+   }
+  ],
+  "sub": "Acum greșelile costă puțin.",
+  "handle": "@summitul.tinerilor"
+ },
+ "broll": [
+  {
+   "from": {
+    "seg": 1
+   },
+   "to": {
+    "seg": 2
+   }
+  },
+  {
+   "from": {
+    "word": "câmpul"
+   },
+   "to": {
+    "seg": 6
+   }
+  },
+  {
+   "from": {
+    "seg": 8
+   },
+   "to": {
+    "word": "Dar",
+    "offset": 0.1
+   }
+  }
+ ],
+ "cues": {
+  "impact": {
+   "t": 0,
+   "sfx": "hit"
+  },
+  "b1In": {
+   "seg": 1,
+   "sfx": "whoosh"
+  },
+  "afterHook": {
+   "seg": 1,
+   "offset": 0.6
+  },
+  "voi": {
+   "word": "voi",
+   "sfx": "pop"
+  },
+  "b1Out": {
+   "seg": 2
+  },
+  "idea": {
+   "word": "inițiativă",
+   "sfx": "pop"
+  },
+  "err1": {
+   "word": "greșeală",
+   "n": 1,
+   "sfx": "pop"
+  },
+  "pay1": {
+   "word": "plătim",
+   "n": 1,
+   "sfx": "pop"
+  },
+  "little": {
+   "word": "puțin",
+   "sfx": "shine"
+  },
+  "p1Out": {
+   "seg": 4
+  },
+  "b2In": {
+   "word": "câmpul",
+   "sfx": "whoosh"
+  },
+  "err2": {
+   "word": "greșeală",
+   "n": 2,
+   "offset": -0.27
+  },
+  "land1": {
+   "word": "greșeală",
+   "n": 2,
+   "sfx": "hit"
+  },
+  "salary": {
+   "word": "reducere",
+   "offset": -0.27
+  },
+  "land2": {
+   "word": "reducere",
+   "sfx": "hit"
+  },
+  "job": {
+   "word": "pierderea",
+   "offset": -0.27
+  },
+  "land3": {
+   "word": "pierderea",
+   "sfx": "hit"
+  },
+  "b2Out": {
+   "seg": 6
+  },
+  "knot": {
+   "word": "altceva",
+   "sfx": "whoosh"
+  },
+  "complex": {
+   "word": "complicat",
+   "sfx": "pop"
+  },
+  "p2Out": {
+   "seg": 7
+  },
+  "bored": {
+   "word": "blazat",
+   "sfx": "pop"
+  },
+  "p3Out": {
+   "seg": 8
+  },
+  "b3In": {
+   "seg": 8,
+   "sfx": "whoosh"
+  },
+  "init": {
+   "word": "inițiativa",
+   "sfx": "pop"
+  },
+  "exit": {
+   "word": "ieșit",
+   "sfx": "pop"
+  },
+  "rise": {
+   "word": "eu",
+   "sfx": "whoosh"
+  },
+  "win": {
+   "word": "final",
+   "sfx": "shine"
+  },
+  "b3Out": {
+   "word": "Dar",
+   "offset": 0.1
+  },
+  "help": {
+   "word": "ajutorul",
+   "sfx": "pop"
+  },
+  "comm": {
+   "word": "comunității",
+   "sfx": "pop"
+  },
+  "end": {
+   "t": -2.5
+  },
+  "outro": {
+   "t": -2.5,
+   "sfx": "whoosh"
+  }
+ },
+ "joinCuts": [
+  1,
+  5,
+  6,
+  8,
+  10,
+  11
+ ]
+}
