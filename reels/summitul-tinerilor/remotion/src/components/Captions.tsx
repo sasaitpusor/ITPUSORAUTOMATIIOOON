@@ -23,7 +23,11 @@ const len = (ts: Tok[]) => ts.reduce((a, t, i) => a + t.w.length + (i ? 1 : 0), 
 export const buildPages = (prep: Prep, spec: Spec): Page[] => {
   let toks = tokensOf(prep.words) as Tok[];
   for (const fx of spec.fixes ?? []) {
-    const k = toks.findIndex((t) => norm(t.w) === norm(fx.from) && Math.abs(t.s - fx.near) < 0.8);
+    // cel mai apropiat de „near” (nu primul găsit): contează când același cuvânt se repetă în 0,8 s
+    let k = -1;
+    toks.forEach((t, i) => {
+      if (norm(t.w) === norm(fx.from) && Math.abs(t.s - fx.near) < 0.8 && (k < 0 || Math.abs(t.s - fx.near) < Math.abs(toks[k].s - fx.near))) k = i;
+    });
     if (k < 0) throw new Error(`Corectura „${fx.from}” lângă ${fx.near}s nu a găsit cuvântul`);
     if (fx.to === '') toks = toks.filter((_, i) => i !== k);
     else toks[k] = {...toks[k], w: fx.to};

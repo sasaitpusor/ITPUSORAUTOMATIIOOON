@@ -1,0 +1,555 @@
+{
+ "id": "r14",
+ "title": "Ce nu s-a văzut la panel",
+ "clip": "c1",
+ "tail_frames": 75,
+ "segments": [
+  {
+   "clip": "c1",
+   "from": 45.9,
+   "to": 47.05,
+   "cut_in": 45.98,
+   "cut_out": 47.05,
+   "side": "auto",
+   "zoom": 1.08,
+   "speaker": "Ale",
+   "gain_db": 4,
+   "focusOverride": {
+    "x": 540,
+    "y": 700
+   }
+  },
+  {
+   "clip": "c1",
+   "from": 47.05,
+   "to": 47.75,
+   "cut_in": 47.05,
+   "cut_out": 47.7,
+   "side": "auto",
+   "zoom": 1.08,
+   "speaker": "moderatoare",
+   "gain_db": 14,
+   "focusOverride": {
+    "x": 540,
+    "y": 700
+   }
+  },
+  {
+   "clip": "c1",
+   "from": 49.95,
+   "to": 54.35,
+   "cut_in": 50.0,
+   "cut_out": 54.3,
+   "side": "auto",
+   "zoom": 1.02,
+   "speaker": "moderatoare",
+   "gain_db": 12,
+   "focusOverride": {
+    "x": 540,
+    "y": 700
+   }
+  },
+  {
+   "clip": "c1",
+   "from": 55.2,
+   "to": 58.7,
+   "cut_in": 55.25,
+   "cut_out": 58.7,
+   "side": "auto",
+   "zoom": 1.0,
+   "speaker": "public",
+   "gain_db": -2,
+   "focusOverride": {
+    "x": 540,
+    "y": 600
+   }
+  },
+  {
+   "clip": "c1",
+   "from": 1052.7,
+   "to": 1056.4,
+   "cut_in": 1053.4,
+   "cut_out": 1056.35,
+   "side": "auto",
+   "zoom": 1.12,
+   "speaker": "moderatoare",
+   "gain_db": 17,
+   "focusOverride": {
+    "x": 540,
+    "y": 700
+   }
+  },
+  {
+   "clip": "c1",
+   "from": 1057.6,
+   "to": 1058.8,
+   "cut_in": 1057.72,
+   "cut_out": 1058.76,
+   "side": "auto",
+   "zoom": 1.18,
+   "speaker": "Mircea",
+   "gain_db": 5,
+   "focusOverride": {
+    "x": 600,
+    "y": 680
+   }
+  },
+  {
+   "clip": "c1",
+   "from": 1059.1,
+   "to": 1060.7,
+   "cut_in": 1059.22,
+   "cut_out": 1060.62,
+   "side": "auto",
+   "zoom": 1.18,
+   "speaker": "Mircea",
+   "gain_db": 5,
+   "focusOverride": {
+    "x": 600,
+    "y": 680
+   }
+  },
+  {
+   "clip": "c2",
+   "from": 156.4,
+   "to": 159.7,
+   "cut_in": 156.9,
+   "cut_out": 159.7,
+   "side": "auto",
+   "zoom": 1.25,
+   "speaker": "moderatoare",
+   "gain_db": 3
+  },
+  {
+   "clip": "c2",
+   "from": 160.2,
+   "to": 161.7,
+   "cut_in": 160.3,
+   "cut_out": 161.65,
+   "side": "auto",
+   "zoom": 1.4,
+   "speaker": "moderatoare",
+   "gain_db": 3
+  },
+  {
+   "clip": "c2",
+   "from": 165.3,
+   "to": 167.8,
+   "cut_in": 165.9,
+   "cut_out": 167.8,
+   "side": "auto",
+   "zoom": 1.3,
+   "speaker": "Mircea",
+   "gain_db": 4
+  },
+  {
+   "clip": "c2",
+   "from": 174.2,
+   "to": 176.0,
+   "cut_in": 174.3,
+   "cut_out": 176.12,
+   "side": "auto",
+   "zoom": 1.4,
+   "speaker": "Mircea",
+   "gain_db": 1
+  },
+  {
+   "clip": "c2",
+   "from": 177.6,
+   "to": 180.2,
+   "cut_in": 177.7,
+   "cut_out": 180.15,
+   "side": "auto",
+   "zoom": 1.15,
+   "speaker": "Mircea",
+   "gain_db": 0
+  },
+  {
+   "clip": "c2",
+   "from": 193.1,
+   "to": 195.85,
+   "cut_in": 193.35,
+   "cut_out": 195.82,
+   "side": "auto",
+   "zoom": 1.3,
+   "speaker": "Mircea",
+   "gain_db": -3
+  },
+  {
+   "clip": "c2",
+   "from": 196.0,
+   "to": 197.6,
+   "cut_in": 196.12,
+   "cut_out": 197.56,
+   "side": "auto",
+   "zoom": 1.45,
+   "speaker": "Mircea",
+   "gain_db": -3
+  },
+  {
+   "clip": "c2",
+   "from": 321.7,
+   "to": 322.9,
+   "cut_in": 322.42,
+   "cut_out": 322.87,
+   "side": "auto",
+   "zoom": 1.3,
+   "speaker": "Mircea",
+   "gain_db": -3
+  },
+  {
+   "clip": "c2",
+   "from": 323.7,
+   "to": 326.4,
+   "cut_in": 323.78,
+   "cut_out": 326.36,
+   "side": "auto",
+   "zoom": 1.3,
+   "speaker": "Mircea",
+   "gain_db": -3
+  },
+  {
+   "clip": "c2",
+   "from": 326.8,
+   "to": 330.85,
+   "cut_in": 326.84,
+   "cut_out": 330.82,
+   "side": "auto",
+   "zoom": 1.45,
+   "speaker": "Mircea",
+   "gain_db": -3
+  }
+ ],
+ "hook": {
+  "kicker": "Momentele dintre întrebări",
+  "impact": true,
+  "until": {
+   "seg": 2
+  },
+  "lines": [
+   {
+    "text": "Ce nu s-a văzut",
+    "bg": "#FFFFFF",
+    "fg": "#8016E2",
+    "size": 92
+   },
+   {
+    "text": "la *panel*",
+    "bg": "#FCE651",
+    "fg": "#E05CD7",
+    "shift": 24,
+    "size": 120
+   }
+  ]
+ },
+ "name": {
+  "text": "Mircea",
+  "who": "Mircea",
+  "sub": "la Summitul Tinerilor 11",
+  "from": {
+   "seg": 9,
+   "offset": 0.1
+  },
+  "to": {
+   "seg": 9,
+   "offset": 1.8
+  }
+ },
+ "accents": [
+  "poem",
+  "carte",
+  "majoritate"
+ ],
+ "fixes": [
+  {
+   "near": 1.6,
+   "from": "nu,",
+   "to": "nu!"
+  },
+  {
+   "near": 2.07,
+   "from": "Ridica-te",
+   "to": "Ridică-te"
+  },
+  {
+   "near": 3.71,
+   "from": "din",
+   "to": "dintr-un"
+  },
+  {
+   "near": 3.79,
+   "from": "un",
+   "to": ""
+  },
+  {
+   "near": 17.32,
+   "from": "carte",
+   "to": "carte."
+  },
+  {
+   "near": 18.76,
+   "from": "una",
+   "to": "una."
+  },
+  {
+   "near": 22.25,
+   "from": "terminăm",
+   "to": "terminăm."
+  },
+  {
+   "near": 22.75,
+   "from": "Cine",
+   "to": "Cine",
+   "s": 24.05
+  },
+  {
+   "near": 27.13,
+   "from": "eu",
+   "to": "eu,"
+  },
+  {
+   "near": 27.31,
+   "from": "De",
+   "to": "de",
+   "s": 27.69,
+   "e": 27.85
+  },
+  {
+   "near": 27.69,
+   "from": "data",
+   "to": "data",
+   "s": 27.85
+  },
+  {
+   "near": 27.93,
+   "from": "asta",
+   "to": "asta,"
+  },
+  {
+   "near": 28.61,
+   "from": "curentului",
+   "to": "curentului."
+  },
+  {
+   "near": 29.14,
+   "from": "un",
+   "to": "un",
+   "e": 29.5
+  },
+  {
+   "near": 31.89,
+   "from": "ai",
+   "to": "ai",
+   "s": 32.14,
+   "e": 32.5
+  },
+  {
+   "near": 32.13,
+   "from": "avea",
+   "to": "avea",
+   "s": 32.8
+  },
+  {
+   "near": 35.78,
+   "from": "mine",
+   "to": "mine."
+  }
+ ],
+ "glue": [
+  "Putem doar să aplaudăm?",
+  "Ridică-te și aplaudă",
+  "în care ești astăzi.",
+  "Sper că nu ai scris",
+  "un poem,",
+  "a trecut vremea",
+  "în care scriam poezii.",
+  "după summit-ul ăsta",
+  "Mircea scrie o carte.",
+  "Cel puțin una.",
+  "Voi chiar vreți",
+  "cu 15 minute mai devreme?",
+  "Dacă e majoritatea",
+  "să terminăm, terminăm.",
+  "Cine vrea să terminăm",
+  "mai repede?",
+  "o să termin mai repede",
+  "de data asta,",
+  "împotriva curentului.",
+  "Și un lucru,",
+  "un sfat și închei,",
+  "știu că ai avea",
+  "multe lucruri de spus",
+  "la adresa respectării timpului",
+  "de către mine.",
+  "dacă ești dintr-un alt oraș",
+  "decât în cel"
+ ],
+ "joinCuts": [
+  6,
+  8,
+  13,
+  15,
+  16
+ ],
+ "cta": {
+  "lines": [
+   {
+    "text": "Etichetează pe cine",
+    "bg": "#FFFFFF",
+    "fg": "#8016E2"
+   },
+   {
+    "text": "ar fi votat *„da”*.",
+    "bg": "#FCE651",
+    "fg": "#E05CD7",
+    "shift": 24
+   }
+  ],
+  "sub": "Să terminăm cu 15 minute mai devreme?",
+  "handle": "@summitul.tinerilor"
+ },
+ "broll": [],
+ "cues": {
+  "impact": {
+   "t": 0,
+   "sfx": "hit"
+  },
+  "ch1": {
+   "t": 0.3
+  },
+  "ch2": {
+   "seg": 4
+  },
+  "ch3": {
+   "seg": 9
+  },
+  "ch4": {
+   "seg": 14
+  },
+  "stand": {
+   "seg": 2,
+   "offset": 0.15,
+   "sfx": "pop"
+  },
+  "clap": {
+   "word": "aplaudă",
+   "sfx": "pop"
+  },
+  "city": {
+   "word": "oraș",
+   "sfx": "whoosh"
+  },
+  "p1Out": {
+   "seg": 3
+  },
+  "claps": {
+   "seg": 3,
+   "offset": 0.1,
+   "sfx": "pop"
+  },
+  "note": {
+   "seg": 4,
+   "offset": 0.05,
+   "sfx": "pop"
+  },
+  "poem": {
+   "word": "poem,",
+   "sfx": "shine"
+  },
+  "nopoem": {
+   "seg": 5
+  },
+  "book": {
+   "word": "carte",
+   "sfx": "hit"
+  },
+  "more": {
+   "word": "una",
+   "sfx": "pop"
+  },
+  "min15": {
+   "word": "15",
+   "sfx": "pop"
+  },
+  "major": {
+   "word": "majoritatea",
+   "sfx": "pop"
+  },
+  "hands": {
+   "seg": 11,
+   "offset": 0.1,
+   "sfx": "pop"
+  },
+  "p3Out": {
+   "seg": 12
+  },
+  "current": {
+   "seg": 12,
+   "offset": 0.05,
+   "sfx": "whoosh"
+  },
+  "against": {
+   "word": "împotriva",
+   "sfx": "pop"
+  },
+  "talk": {
+   "word": "Andreea,",
+   "sfx": "pop"
+  },
+  "time": {
+   "word": "timpului",
+   "sfx": "shine"
+  },
+  "end": {
+   "t": -2.5
+  },
+  "outro": {
+   "t": -2.5,
+   "sfx": "whoosh"
+  }
+ },
+ "extra_words": {
+  "c1": [
+   {
+    "w": "Nu,",
+    "s": 1057.77,
+    "e": 1057.86
+   },
+   {
+    "w": "a",
+    "s": 1057.86,
+    "e": 1057.98
+   },
+   {
+    "w": "trecut",
+    "s": 1057.98,
+    "e": 1058.22
+   },
+   {
+    "w": "vremea",
+    "s": 1058.22,
+    "e": 1058.56
+   },
+   {
+    "w": "în",
+    "s": 1058.56,
+    "e": 1058.72
+   },
+   {
+    "w": "care",
+    "s": 1059.24,
+    "e": 1059.54
+   },
+   {
+    "w": "scriam",
+    "s": 1059.56,
+    "e": 1059.88
+   },
+   {
+    "w": "poezii.",
+    "s": 1059.9,
+    "e": 1060.58
+   }
+  ]
+ }
+}

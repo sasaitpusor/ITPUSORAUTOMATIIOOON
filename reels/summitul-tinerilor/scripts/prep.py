@@ -313,6 +313,9 @@ def main():
         xc = load_wav_mono(os.path.join(work, c, "audio48.wav"))
         clips[c] = {"src": os.path.join(work, "src", f"{c}.mp4"), "x": xc, "env": Env(xc),
                     "words": words_of(json.load(open(os.path.join(work, c, "transcript.json"), encoding="utf-8")))}
+        # cuvinte pe care transcrierea inițială le-a omis, luate din ascultările separate (probe_words.py)
+        extra = [dict(w, p=w.get("p", 0.9), unsure=False) for w in spec.get("extra_words", {}).get(c, [])]
+        clips[c]["words"] = sorted(clips[c]["words"] + extra, key=lambda w: w["s"])
     segs = []
     for s in spec["segments"]:
         c = clips[s.get("clip", spec["clip"])]
