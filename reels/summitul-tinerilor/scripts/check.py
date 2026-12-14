@@ -208,11 +208,21 @@ def main():
 
     # ---- 1. fețe și zone sigure
     sp = prep['speechFrames']
+    fps_ = prep['fps']
+    # b-roll animat pe tot ecranul: vorbitorul nu se vede intenționat, deci nu căutăm fețe și nu numărăm pixelii decorului
+    broll = [(int(round(resolve_cue(b['from'], prep) * fps_)), int(round(resolve_cue(b['to'], prep) * fps_)))
+             for b in spec.get('broll', [])]
+    in_broll = lambda f: any(a <= f < b for a, b in broll)
     face_rows, debug_boxes = {}, {}
     for f in frames:
         v = cv2.imread(str(stills / f'v{f:05d}.png'))
         alpha = cv2.resize(overlay_alpha(stills, f), (W, H), interpolation=cv2.INTER_NEAREST)
         mask = alpha > ALPHA_MIN
+        if in_broll(f):
+            notes.append(f'cadrul {f}: b-roll animat (fără vorbitor), verificat vizual')
+            face_rows[f] = {'faces': [], 'face_cover': 0, 'broll': True}
+            debug_boxes[f] = []
+            continue
         faces = merge_boxes(detect_faces(v)) if f < sp else []  # pe cardul final fața e acoperită intenționat
         debug_boxes[f] = faces
         worst = 0.0

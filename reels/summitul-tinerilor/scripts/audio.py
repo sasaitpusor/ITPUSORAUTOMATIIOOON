@@ -176,6 +176,29 @@ def sfx_whoosh():
     return (out * np.sin(np.pi * t) ** 2).astype(np.float32)
 
 
+def sfx_hit():
+    # impact pe hook: „bum” jos (sinus 70→42 Hz) + clic scurt de zgomot
+    m = int(0.32 * SR)
+    t = np.arange(m) / SR
+    f = 42 + 28 * np.exp(-t / 0.04)
+    body = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.09)
+    rng = np.random.default_rng(3)
+    click = rng.standard_normal(m) * np.exp(-t / 0.006) * 0.5
+    return (body + click).astype(np.float32)
+
+
+def sfx_shine():
+    # sclipire de oglindă: trei tonuri sus, decalate cu 45 ms
+    m = int(0.5 * SR)
+    t = np.arange(m) / SR
+    out = np.zeros(m)
+    for k, fq in enumerate((1568.0, 2093.0, 2637.0)):
+        d = int(k * 0.045 * SR)
+        tt = t[: m - d]
+        out[d:] += np.sin(2 * np.pi * fq * tt) * np.exp(-tt / 0.12) * (1 - 0.2 * k)
+    return out.astype(np.float32)
+
+
 def rms_db(x):
     return 20 * np.log10(np.sqrt(np.mean(x.astype(np.float64) ** 2)) + 1e-12)
 
@@ -223,7 +246,7 @@ def main():
 
     # 3) efecte sonore pe repere
     sfx = np.zeros(n, np.float32)
-    lib = {"pop": (sfx_pop(), -20), "whoosh": (sfx_whoosh(), -22)}
+    lib = {"pop": (sfx_pop(), -20), "whoosh": (sfx_whoosh(), -22), "hit": (sfx_hit(), -14), "shine": (sfx_shine(), -24)}
     placed = []
     for name, c in spec.get("cues", {}).items():
         kind = c.get("sfx")

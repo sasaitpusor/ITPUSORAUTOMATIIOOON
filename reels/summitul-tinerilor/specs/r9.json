@@ -1,0 +1,404 @@
+{
+ "id": "r9",
+ "title": "Comunitatea e o oglindă",
+ "clip": "c2",
+ "tail_frames": 75,
+ "segments": [
+  {
+   "from": 272.62,
+   "to": 274.5,
+   "cut_in": 272.56,
+   "cut_out": 274.2,
+   "side": "auto",
+   "zoom": 1.2,
+   "speaker": "Mircea"
+  },
+  {
+   "from": 275.0,
+   "to": 276.7,
+   "cut_in": 275.0,
+   "cut_out": 276.6,
+   "side": "auto",
+   "zoom": 1.35,
+   "speaker": "Mircea"
+  },
+  {
+   "from": 278.55,
+   "to": 281.5,
+   "cut_in": 278.33,
+   "cut_out": 281.35,
+   "side": "auto",
+   "zoom": 1.2,
+   "speaker": "Mircea"
+  },
+  {
+   "from": 281.6,
+   "to": 284.6,
+   "cut_in": 281.82,
+   "cut_out": 284.72,
+   "side": "auto",
+   "zoom": 1.35,
+   "speaker": "Mircea"
+  },
+  {
+   "from": 285.15,
+   "to": 287.3,
+   "cut_in": 285.4,
+   "cut_out": 287.25,
+   "side": "auto",
+   "zoom": 1.2,
+   "speaker": "Mircea"
+  },
+  {
+   "from": 287.45,
+   "to": 289.0,
+   "cut_in": 287.75,
+   "cut_out": 288.82,
+   "side": "auto",
+   "zoom": 1.35,
+   "speaker": "Mircea"
+  },
+  {
+   "from": 289.6,
+   "to": 297.1,
+   "cut_in": 289.26,
+   "cut_out": 297.05,
+   "side": "auto",
+   "zoom": 1.35,
+   "speaker": "Mircea"
+  },
+  {
+   "from": 298.3,
+   "to": 304.4,
+   "cut_in": 297.5,
+   "cut_out": 304.33,
+   "side": "auto",
+   "zoom": 1.2,
+   "speaker": "Mircea"
+  },
+  {
+   "from": 305.15,
+   "to": 315.1,
+   "cut_in": 305.25,
+   "cut_out": 315.05,
+   "side": "auto",
+   "zoom": 1.35,
+   "speaker": "Mircea"
+  },
+  {
+   "from": 315.25,
+   "to": 318.45,
+   "cut_in": 315.25,
+   "cut_out": 318.58,
+   "side": "auto",
+   "zoom": 1.5,
+   "speaker": "Mircea"
+  },
+  {
+   "from": 319.8,
+   "to": 321.9,
+   "cut_in": 319.12,
+   "cut_out": 321.75,
+   "side": "auto",
+   "zoom": 1.2,
+   "speaker": "Mircea"
+  }
+ ],
+ "hook": {
+  "kicker": "Mircea, despre ce te învață o comunitate",
+  "impact": true,
+  "until": {
+   "word": "recunosc",
+   "offset": 0.6
+  },
+  "lines": [
+   {
+    "text": "Comunitatea",
+    "bg": "#FFFFFF",
+    "fg": "#8016E2"
+   },
+   {
+    "text": "e o *oglindă*",
+    "bg": "#FCE651",
+    "fg": "#E05CD7",
+    "shift": 24,
+    "size": 120
+   },
+   {
+    "text": "în care mă uit",
+    "bg": "#8016E2",
+    "fg": "#FFFFFF",
+    "font": "fun",
+    "size": 68,
+    "shift": 8
+   }
+  ]
+ },
+ "name": {
+  "text": "Mircea",
+  "who": "Mircea",
+  "sub": "la Summitul Tinerilor 11",
+  "from": {
+   "seg": 3,
+   "offset": 0.15
+  },
+  "to": {
+   "seg": 3,
+   "offset": 2.8
+  }
+ },
+ "accents": [
+  "greșit.",
+  "celălalt.",
+  "oglindă"
+ ],
+ "fixes": [
+  {
+   "near": 0.04,
+   "from": "o",
+   "to": "O"
+  },
+  {
+   "near": 8.51,
+   "from": "afectează.",
+   "to": "afectează,"
+  },
+  {
+   "near": 9.09,
+   "from": "Că",
+   "to": "că"
+  },
+  {
+   "near": 26.26,
+   "from": "există",
+   "to": "există."
+  },
+  {
+   "near": 30.16,
+   "from": "fac",
+   "to": "fac."
+  },
+  {
+   "near": 31.88,
+   "from": "băi",
+   "to": "băi,"
+  },
+  {
+   "near": 33.46,
+   "from": "asta",
+   "to": "asta."
+  },
+  {
+   "near": 34.86,
+   "from": "fac",
+   "to": "fac,"
+  },
+  {
+   "near": 35.86,
+   "from": "lumea",
+   "to": "lumea."
+  },
+  {
+   "near": 38.04,
+   "from": "uit",
+   "to": "uit."
+  },
+  {
+   "near": 38.2,
+   "from": "Ori",
+   "to": "Ori",
+   "s": 38.65
+  },
+  {
+   "near": 39.81,
+   "from": "ajute",
+   "to": "să mă ajute"
+  },
+  {
+   "near": 42.17,
+   "from": "asta",
+   "to": "asta."
+  },
+  {
+   "near": 30.42,
+   "from": "Și",
+   "to": "Și",
+   "s": 30.92
+  },
+  {
+   "near": 32.18,
+   "from": "eu",
+   "to": "eu",
+   "s": 32.4
+  },
+  {
+   "near": 35.14,
+   "from": "că",
+   "to": "că",
+   "s": 35.38
+  }
+ ],
+ "glue": [
+  "unii pe alții",
+  "de sine prin celălalt",
+  "cei față de care am greșit",
+  "am făcut ceva"
+ ],
+ "cta": {
+  "lines": [
+   {
+    "text": "Trimite-l cuiva",
+    "bg": "#FFFFFF",
+    "fg": "#8016E2"
+   },
+   {
+    "text": "care e *oglinda ta*.",
+    "bg": "#FCE651",
+    "fg": "#E05CD7",
+    "shift": 24
+   }
+  ],
+  "sub": "",
+  "handle": "@summitul.tinerilor"
+ },
+ "broll": [
+  {
+   "from": {
+    "seg": 1
+   },
+   "to": {
+    "seg": 3
+   }
+  },
+  {
+   "from": {
+    "seg": 5
+   },
+   "to": {
+    "word": "la",
+    "n": 2
+   }
+  },
+  {
+   "from": {
+    "seg": 9
+   },
+   "to": {
+    "seg": 10
+   }
+  }
+ ],
+ "cues": {
+  "impact": {
+   "t": 0,
+   "sfx": "hit"
+  },
+  "b1In": {
+   "seg": 1,
+   "sfx": "whoosh"
+  },
+  "wrong": {
+   "word": "greșit",
+   "n": 1,
+   "sfx": "pop"
+  },
+  "others": {
+   "seg": 2
+  },
+  "sorry": {
+   "word": "iertare",
+   "sfx": "pop"
+  },
+  "b1Out": {
+   "seg": 3
+  },
+  "b2In": {
+   "seg": 5,
+   "sfx": "whoosh"
+  },
+  "build": {
+   "word": "construi",
+   "sfx": "pop"
+  },
+  "pers": {
+   "word": "personalitățile"
+  },
+  "b2Out": {
+   "word": "la",
+   "n": 2
+  },
+  "soc": {
+   "word": "sociologie",
+   "sfx": "pop"
+  },
+  "know": {
+   "word": "cunoașterii"
+  },
+  "other": {
+   "word": "celălalt"
+  },
+  "socOut": {
+   "seg": 7,
+   "offset": -0.05
+  },
+  "interact": {
+   "word": "interacționez"
+  },
+  "ugly": {
+   "word": "urâte",
+   "sfx": "pop"
+  },
+  "uglyOut": {
+   "seg": 8,
+   "offset": -0.05
+  },
+  "appr": {
+   "word": "aprecierea",
+   "sfx": "pop"
+  },
+  "can": {
+   "word": "pot",
+   "sfx": "pop"
+  },
+  "know2": {
+   "word": "știu"
+  },
+  "shouldnt": {
+   "word": "trebui",
+   "sfx": "pop"
+  },
+  "listOut": {
+   "seg": 9,
+   "offset": -0.05
+  },
+  "b3In": {
+   "seg": 9,
+   "sfx": "whoosh"
+  },
+  "mirror": {
+   "word": "oglindă",
+   "sfx": "shine"
+  },
+  "tech": {
+   "word": "tehnologia"
+  },
+  "techX": {
+   "word": "poate",
+   "sfx": "pop"
+  },
+  "b3Out": {
+   "seg": 10
+  },
+  "end": {
+   "t": -2.5
+  },
+  "outro": {
+   "t": -2.5,
+   "sfx": "whoosh"
+  },
+  "afterHook": {
+   "word": "recunosc",
+   "offset": 0.6
+  }
+ }
+}

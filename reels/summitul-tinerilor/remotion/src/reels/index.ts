@@ -8,5 +8,6 @@ import {R5} from './r5';
 import {R6} from './r6';
 import {R7} from './r7';
 import {R8} from './r8';
+import {R9} from './r9';
 
-export const OVERLAYS: Record<string, React.FC<OverlayProps>> = {r1: R1, r2: R2, r3: R3, r4: R4, r5: R5, r6: R6, r7: R7, r8: R8};
+export const OVERLAYS: Record<string, React.FC<OverlayProps>> = {r1: R1, r2: R2, r3: R3, r4: R4, r5: R5, r6: R6, r7: R7, r8: R8, r9: R9};

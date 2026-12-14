@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from 'react';
-import {AbsoluteFill, cancelRender, continueRender, delayRender, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Easing, cancelRender, continueRender, delayRender, interpolate, useCurrentFrame} from 'remotion';
 import {Captions, buildPages} from './components/Captions';
 import {EndCard} from './components/EndCard';
 import {NameTag} from './components/NameTag';
@@ -34,10 +34,19 @@ export const Reel: React.FC<ReelProps> = ({spec, prep, layers = {}}) => {
   const hookEnd = fr(resolveCue(spec.hook.until, prep));
   const Overlay = OVERLAYS[spec.id];
   const pages = buildPages(prep, spec);
+  const impact = Boolean((spec.hook as {impact?: boolean}).impact);
 
   return (
     <AbsoluteFill style={{backgroundColor: showVideo ? T.color.ink : (layers.bg ?? 'transparent')}}>
-      {showVideo && <SpeakerVideo prep={prep} />}
+      {showVideo && (
+        // impact pe hook: scuturare scurtă a imaginii în primele cadre
+        <AbsoluteFill style={{transform: impact && f < 9 ? `translate(${Math.round(16 * Math.sin(f * 2.6) * (1 - f / 9))}px, ${Math.round(10 * Math.cos(f * 3.1) * (1 - f / 9))}px) scale(1.03)` : undefined}}>
+          <SpeakerVideo prep={prep} />
+        </AbsoluteFill>
+      )}
+      {showVideo && impact && f < 7 && (
+        <div style={{position: 'absolute', inset: 0, background: T.color.white, opacity: 0.32 * (1 - f / 7)}} />
+      )}
       {showOver && (
         <>
           {/* voal discret în spatele subtitrărilor (omis în modul „bare” al verificării) */}
@@ -45,7 +54,8 @@ export const Reel: React.FC<ReelProps> = ({spec, prep, layers = {}}) => {
             background: 'linear-gradient(180deg, rgba(12,8,24,0) 0%, rgba(12,8,24,0.42) 40%, rgba(12,8,24,0.42) 75%, rgba(12,8,24,0) 100%)'}} />}
           {Overlay && <Overlay spec={spec} prep={prep} cue={cue} />}
           {f < hookEnd && (
-            <div style={{position: 'absolute', left: T.hook.left, top: T.hook.top}}>
+            <div style={{position: 'absolute', left: T.hook.left, top: T.hook.top, transformOrigin: '35% 50%',
+              transform: impact ? `scale(${interpolate(f, [0, 4, 8], [1.14, 0.98, 1], {extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)})})` : undefined}}>
               {spec.hook.kicker && (
                 <div style={{display: 'inline-block', marginBottom: 12, marginLeft: 4, background: T.color.pink, color: T.color.white,
                   fontFamily: T.font.body, fontWeight: 700, fontSize: T.hook.kickerSize, padding: '2px 16px', borderRadius: 999,
