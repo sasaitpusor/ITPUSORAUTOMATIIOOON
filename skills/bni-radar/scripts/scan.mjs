@@ -39,6 +39,10 @@ const PARALEL = Math.max(1, +opt("--paralel", 3));
 const KEY = process.env.GOOGLE_API_KEY || "";
 const CAPITOL = (opt("--semnez", process.env.RADAR_CAPITOL || "") || "").toLowerCase();
 const ORAS = (opt("--oras", process.env.RADAR_ORAS || "") || "").toLowerCase();
+// Localitățile din jurul orașului se socotesc „același oraș” la acces (rubrica din references/nevoi.md).
+const ZONA = {
+  "cluj-napoca": ["florești", "floresti", "apahida", "baciu", "gilău", "gilau", "feleacu", "jucu", "chinteni", "ciurila", "aiton", "vultureni", "sânpaul", "gârbău", "tureni", "județul cluj", "judetul cluj"],
+};
 const UA = "Mozilla/5.0 (compatible; RadarScan/1.0; verificare publica a prezentei online)";
 
 // ---------- citirea membrilor ----------
@@ -80,7 +84,8 @@ const all = (re, s) => [...s.matchAll(re)];
 // ---------- ce căutăm în pagină ----------
 const TAGS = {
   meta_pixel: /fbq\(\s*['"]init|connect\.facebook\.net\/[^"']*fbevents/i,
-  ga4: /gtag\(\s*['"]config['"]\s*,\s*['"]G-|googletagmanager\.com\/gtag\/js\?id=G-/i,
+  // G- e Google Analytics; GT- e eticheta Google pusă de pluginul Site Kit, care încarcă tot Analytics.
+  ga4: /gtag\(\s*['"]config['"]\s*,\s*['"]GT?-|googletagmanager\.com\/gtag\/js\?id=GT?-/i,
   gtm: /googletagmanager\.com\/gtm\.js|GTM-[A-Z0-9]{4,}/,
   google_ads: /gtag\(\s*['"]config['"]\s*,\s*['"]AW-|googleadservices\.com/i,
   tiktok_pixel: /analytics\.tiktok\.com|ttq\.load\(/i,
@@ -307,7 +312,8 @@ function scor(m, nevoi, s) {
   const ind = m.industrie || "altele";
   const portofoliu = ind === "auto" ? 20 : ind === "turism" ? 12 : [...PROGRAMARI, "evenimente"].includes(ind) ? 8 : 4;
   const oras = String(m.oras || "").toLowerCase(), cap = String(m.capitol || "").toLowerCase();
-  let acces = CAPITOL && cap && cap === CAPITOL ? 15 : ORAS && oras && (oras.includes(ORAS) || ORAS.includes(oras)) ? 12 : (m.tara || "RO") === "RO" ? 8 : 5;
+  const inZona = ORAS && oras && (oras.includes(ORAS) || ORAS.includes(oras) || (ZONA[ORAS] || []).some((z) => oras.includes(z)));
+  let acces = CAPITOL && cap && cap === CAPITOL ? 15 : inZona ? 12 : (m.tara || "RO") === "RO" ? 8 : 5;
   if (main === "video" && acces <= 8) acces -= 3;
   let semn = 0;
   if (m.reclame_active) semn++;

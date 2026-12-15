@@ -233,7 +233,10 @@ async function analizeaza(browser, url) {
   await page.waitForLoadState("networkidle", { timeout: 15000 }).catch(() => {});
   r.incarcare_ms = Date.now() - t0;
   await page.waitForTimeout(1500);
-  const p = await citestePagina(page);
+  // Unele site-uri (de ex. verificarea Cloudflare) se reîncarcă singure: mai încercăm o dată după ce se așază.
+  let p;
+  try { p = await citestePagina(page); }
+  catch { await page.waitForLoadState("load", { timeout: 15000 }).catch(() => {}); await page.waitForTimeout(3000); r.url_final = page.url(); p = await citestePagina(page); }
   const firstBeacon = log.beacons.find((b) => b.tip === "meta");
   r.pagina = { titlu: p.titlu, descriere: p.descriere, cuvinte_cheie: p.cuvinte_cheie, lang: p.lang, og: p.og, h1: p.h1 };
   r.legal = { privacy: p.privacy, termeni: p.termeni, banner_cookie: p.banner_cookie, bifa_consimtamant: p.bifa_consimtamant,
@@ -315,14 +318,21 @@ async function analizeaza(browser, url) {
   }
 
   // rute interne
-  const rute = [...new Set([...p.interne, ...r.cod.rute])].filter((x) => x !== "/" && !x.includes(":") && !/\.(png|jpe?g|webp|svg|pdf)$/i.test(x) && x !== new URL(r.url_final).pathname).slice(0, MAX_PAGINI);
+  // Paginile de contact și programare întâi: acolo stă de obicei formularul.
+  const CONTACT = /contact|programar|rezerv|booking|appointment|oferta|cere|solicit/i;
+  const rute = [...new Set([...p.interne, ...r.cod.rute])]
+    .filter((x) => x !== "/" && !x.includes(":") && !x.includes("@") && !/\.(png|jpe?g|webp|svg|pdf|css|js)$/i.test(x) && !/\/wp-(content|includes|json|admin)\//i.test(x) && x !== new URL(r.url_final).pathname)
+    .sort((a, b) => CONTACT.test(b) - CONTACT.test(a)).slice(0, MAX_PAGINI);
   r.pagini = [];
   if (rute.length) {
     const l3 = freshLog(); const c3 = await newCtx(browser, l3); const pg = await c3.newPage();
     for (const ruta of rute) {
       try {
         const rs = await pg.goto(new URL(ruta, r.url_final).href, { waitUntil: "domcontentloaded", timeout: 20000 }); await pg.waitForTimeout(1800);
-        const info = await pg.evaluate(() => ({ titlu: document.title, h1: document.querySelector("h1")?.innerText?.trim(), text: document.body.innerText.trim().replace(/\s+/g, " ").slice(0, 220) }));
+        const info = await pg.evaluate(() => ({ titlu: document.title, h1: document.querySelector("h1")?.innerText?.trim(), text: document.body.innerText.trim().replace(/\s+/g, " ").slice(0, 220),
+          // formulare reale: fără căutarea din site; câmpurile după nume, fără valori
+          formulare: [...document.querySelectorAll("form")].map((f) => [...f.querySelectorAll("input,select,textarea")].filter((i) => !["hidden", "submit", "button"].includes(i.type)).map((i) => i.name || i.type))
+            .filter((c) => c.length && !c.every((n) => /^(s|q|search|post_type|lang)$/i.test(n))).length }));
         r.pagini.push({ ruta, status: rs?.status(), ...info });
       } catch (e) { r.pagini.push({ ruta, eroare: e.message.split("\n")[0].slice(0, 80) }); }
     }
@@ -350,7 +360,7 @@ function semnale(r) {
   if (r.cod?.plati?.length) s.push(`Plată/programare online: ${[...new Set(r.cod.plati.map((u) => new URL(u).hostname))].join(", ")}`);
   if (r.cod?.functii?.length) s.push(`Funcții de server: ${r.cod.functii.join(", ")}`);
   for (const d of r.domenii || []) if (d.ok === false) s.push(`${d.host}: certificat invalid (${d.eroare}${d.emis_pentru ? `, emis pentru ${d.emis_pentru}` : ""})`);
-  if (r.pagina?.lang && r.pagina.lang !== "ro" && /[ăâîșț]/i.test(r.pagina.titlu + (r.pagina.h1 || []).join(" "))) s.push(`Pagina e marcată în limba „${r.pagina.lang}”, dar textul e în română`);
+  if (r.pagina?.lang && !/^ro\b/i.test(r.pagina.lang) && /[ăâîșț]/i.test(r.pagina.titlu + (r.pagina.h1 || []).join(" "))) s.push(`Pagina e marcată în limba „${r.pagina.lang}”, dar textul e în română`);
   if (r.greutate?.kb > 3000) s.push(`Pagină grea: ${(r.greutate.kb / 1024).toFixed(1)} MB pe telefon; cele mai mari: ${r.greutate.cele_mai_mari.slice(0, 3).map((f) => `${f.fisier} ${(f.kb / 1024).toFixed(1)} MB`).join(", ")}`);
   return s;
 }
@@ -359,7 +369,9 @@ const browser = await chromium.launch();
 const rezultate = [];
 for (const u of urls) {
   console.error(`→ ${u}`);
-  const r = await analizeaza(browser, u.startsWith("http") ? u : "https://" + u);
+  // O pagină care cade nu oprește restul listei.
+  const r = await analizeaza(browser, u.startsWith("http") ? u : "https://" + u)
+    .catch((e) => ({ url: u, la: new Date().toISOString().slice(0, 10), eroare: "nu s-a putut citi: " + e.message.split("\n")[0].slice(0, 120) }));
   rezultate.push(r);
   for (const s of r.semnale || [r.eroare]) console.error("   · " + s);
 }
