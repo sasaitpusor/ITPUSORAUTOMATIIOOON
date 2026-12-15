@@ -35,12 +35,14 @@
 | `portofoliu` | text | ce putem arăta, sau „de construit” |
 | `mesaj_121` | text | ciorna de mesaj; gol pentru concurenți |
 | `limba` | text | `ro`, `es` sau `en` |
-| `etapa` | text | `colectat` (doar din BNI Connect), `analizat` (scanare scurtă și scor) sau `audit` (audit în detaliu, cu rapoarte) |
-| `status` | text | doar la creare: `nou`. După aceea îl schimbă echipa din panou |
+| `etapa` | text | `colectat` (doar din BNI Connect), `analizat` (scanare scurtă și scor), `propunere` (propunere scurtă, locurile 51–150) sau `audit` (audit în detaliu, cu rapoarte) |
+| `status` | text | doar la creare: `nou`. După aceea îl schimbă echipa din panou (`de contactat`, `trimis` după ce a plecat linkul, `1-2-1 cerut`…) |
 | `note` | text | doar la creare: gol. După aceea îl scrie echipa |
 | `colectat_la`, `analizat_la` | text | data, `AAAA-LL-ZZ` |
 | `scan` | obiect | rezumatul scanării automate, vezi mai jos |
 | `audit` | obiect | auditul în detaliu și cele două rapoarte, vezi `audit.md` |
+| `propunere` | obiect | propunerea scurtă pentru membru, vezi `propunere.md` |
+| `pagina` | obiect | pagina personală: `url`, `slug`, `tip` (`audit` sau `propunere`), `la`; o scrie `scripts/pagina.mjs` |
 | `date_firma` | obiect | date publice despre firmă, din audit, vezi `audit.md` |
 
 La etapa `colectat` completezi ce ai din BNI Connect; restul câmpurilor lipsesc până la analiză.

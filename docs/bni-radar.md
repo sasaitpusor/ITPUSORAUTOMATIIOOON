@@ -8,7 +8,7 @@ din BNI Connect și din prezența lor online. Are două părți:
 | Skill-ul `bni-radar` | [`skills/bni-radar/`](../skills/bni-radar/) | caută în BNI Connect, scanează site-ul, Google, rețelele și reclamele, dă nivel de nevoie pe fiecare dintre cele șase servicii, scor și ciornă de mesaj pentru 1-2-1; pentru primii 50 face auditul și cele două rapoarte; scrie totul în bază |
 | Panoul „Radar BNI” | [claude.ai/artifact/2ouNa8MRL2JYEt6ZrwR7uB](https://claude.ai/artifact/2ouNa8MRL2JYEt6ZrwR7uB), sursa în [`panouri/radar-bni/`](../panouri/radar-bni/) | arată matricea industrie × serviciu, ce portofolii să faceți întâi, tabelul filtrabil, statusul și notele fiecărui contact, raportul pentru membru și fișa internă |
 
-## Pâlnia: 1000 pe scurt, 50 în detaliu
+## Pâlnia: 1000 pe scurt, 100 cu propunere, 50 în detaliu
 
 | Etapă | Pentru cine | Cum | Ritm |
 |---|---|---|---|
@@ -16,6 +16,8 @@ din BNI Connect și din prezența lor online. Are două părți:
 | 2. Scanare scurtă | toți | scanerul [`skills/bni-radar/scripts/scan.mjs`](../skills/bni-radar/scripts/scan.mjs) (site, formular, programare, pixeli, viteză pe mobil, Google Maps), apoi Claude dă nevoile, scorul și ciorna | câteva minute la 100 de membri |
 | 3. Audit | primii 50 după scor | Claude in Chrome cu [promptul de audit](bni-radar-prompt-chrome-audit.md): Google Maps, rețele, Meta Ad Library (inclusiv domeniul pe care trimite fiecare reclamă), presă, aplicația voastră de date despre firme (deschisă de voi într-un tab); apoi [`funnel.mjs`](../skills/bni-radar/scripts/funnel.mjs) pe pagina pe care aterizează reclamele | 5 membri pe conversație |
 | 4. Rapoarte | primii 50 | Claude scrie, din faptele auditului, raportul pentru membru și fișa internă; în panou se printează sau se salvează ca PDF | – |
+| 5. Propunere scurtă | locurile 51–150 | [`fapte.mjs`](../skills/bni-radar/scripts/fapte.mjs) parcurge site-ul în browser și ia cifrele din ANAF, apoi Claude scrie „Trei idei pentru prezența online” ([regulile](../skills/bni-radar/references/propunere.md)) | zeci pe zi |
+| 6. Pagina personală | cei cu audit sau propunere | [`pagina.mjs`](../skills/bni-radar/scripts/pagina.mjs): raportul plus calendarul GoHighLevel, la un link pe care îl trimiteți din BNI Connect ([ghidul GHL](bni-radar-ghl.md)) | – |
 
 Cu 100 de profiluri pe zi, 1000 de membri înseamnă cam două săptămâni de colectare. Scanarea și
 rapoartele nu depind de BNI Connect și merg în paralel.

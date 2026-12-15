@@ -174,3 +174,7 @@ Mărimea din `date_firma` intră și în scor: vezi „Mărimea” în `nevoi.md
 Rescrie `mesaj_121` ca să pomenească auditul ca pe un dar, nu ca pe o vânzare: „Am pregătit un
 audit scurt al prezenței XbodY online, cu ce merge bine și trei lucruri pe care le-aș schimba. Ți-l
 aduc la un 1-2-1?”. Restul regulilor din `nevoi.md` rămân.
+
+Când membrul are pagina personală (`pagina.url`, vezi pasul 5d din `SKILL.md`), linkul intră în mesaj:
+„L-am pus aici: <link>. Dacă vrei să-l discutăm, îți alegi direct o oră pentru un 1-2-1, la finalul
+paginii.”

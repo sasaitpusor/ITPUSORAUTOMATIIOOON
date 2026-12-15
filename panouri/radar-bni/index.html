@@ -75,6 +75,7 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 @media(prefers-reduced-motion:reduce){#tip{transition:none}}
 pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 </style><style id="repcss">
+/* Aceleași reguli în skills/bni-radar/assets/raport.css, pentru pagina personală: schimbați-le împreună. */
 .rep{--k:#0b0b0b;--m:#545a56;--l:#dfe3e0;--a:#b8f5d0;color-scheme:light;background:#fff;color:var(--k);font:15px/1.55 Inter,system-ui,sans-serif;max-width:794px;margin:0 auto;padding:0 0 36px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .rep *{box-sizing:border-box;min-width:0}
 .rep h1,.rep h2,.rep .n{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;letter-spacing:-.01em}
@@ -143,7 +144,7 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
     <label>Rol<select id="f-rol"></select></label>
     <label>Status<select id="f-st"></select></label>
     <label>Oraș<select id="f-oras"></select></label>
-    <label>Etapă<select id="f-et"><option value="">oricare</option><option value="colectat">colectat</option><option value="analizat">analizat</option><option value="audit">cu audit</option></select></label>
+    <label>Etapă<select id="f-et"><option value="">oricare</option><option value="colectat">colectat</option><option value="analizat">analizat</option><option value="propunere">cu propunere scurtă</option><option value="audit">cu audit</option></select></label>
     <label>Scor minim<select id="f-min"><option value="0">oricare</option><option value="50">50+</option><option value="65">65+</option><option value="75">75+</option></select></label>
     <button class="b g" type="button" id="reset">Resetează</button>
   </form>
@@ -178,7 +179,7 @@ const SVT={crm:"CRM și automatizări",funnel:"site sau funnel",video:"clipuri v
 const IND={auto:"Auto",sanatate:"Sănătate",frumusete:"Frumusețe",imobiliare:"Imobiliare",constructii:"Construcții",turism:"Turism",horeca:"Horeca",educatie:"Educație",fitness:"Fitness",evenimente:"Evenimente",comert:"Comerț",b2b:"B2B",servicii_profesionale:"Servicii profesionale",financiar:"Financiar",it:"IT",marketing:"Marketing",altele:"Altele"};
 const PORT={auto:"avem dovezi: ITP Ușor și service-urile auto",turism:"în lucru: agenții de turism"};
 const ROL={client:"Client",partener:"Partener","client+partener":"Client și partener",concurent:"Concurent"};
-const STATUS=["nou","de contactat","1-2-1 cerut","1-2-1 făcut","ofertă","client","nepotrivit"];
+const STATUS=["nou","de contactat","trimis","1-2-1 cerut","1-2-1 făcut","ofertă","client","nepotrivit"];
 const SRC={profil:"profil BNI",site:"site",google:"Google",social:"rețele",ads:"Ad Library",presa:"presă",firma:"date firmă"};
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -186,11 +187,14 @@ const num=v=>Number.isFinite(+v)?+v:0;
 const lvl=(r,k)=>Math.max(0,Math.min(3,Math.round(num(r.nevoi&&r.nevoi[k]))));
 const isClient=r=>r.rol==="client"||r.rol==="client+partener";
 const isPart=r=>r.rol==="partener"||r.rol==="client+partener";
-const done=r=>r.etapa==="analizat"||r.etapa==="audit";
+const done=r=>r.etapa==="analizat"||r.etapa==="propunere"||r.etapa==="audit";
 const hasAud=r=>!!(r.audit&&typeof r.audit==="object"&&r.audit.canale);
+const hasProp=r=>!!(r.propunere&&typeof r.propunere==="object"&&Array.isArray(r.propunere.propuneri)&&r.propunere.propuneri.length);
 const hasNeed=r=>done(r)&&isClient(r)&&SV.some(([k])=>lvl(r,k)>=2);
 const https=u=>typeof u==="string"&&/^https:\/\/\S+$/i.test(u.trim());
 const indName=k=>IND[k]||String(k||"necunoscută");
+// Câte zile au trecut de când s-a trimis linkul, de la 7 în sus: atunci se revine în BNI Connect.
+const stale=r=>{if(r.status!=="trimis"||!/^\d{4}-\d{2}-\d{2}$/.test(r.status_la||""))return 0;const d=Math.floor((Date.now()-new Date(r.status_la+"T12:00:00"))/864e5);return d>=7?d:0};
 const today=()=>{const d=new Date(),p=n=>String(n).padStart(2,"0");return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())};
 let rows=[],open=null,limit=100,db=null,user=null,me=null,names={};
 const F={q:"",sv:"",ind:"",rol:"",st:"",oras:"",et:"",min:"0"};
@@ -208,9 +212,9 @@ function matrix(){
 
 function renderTop(){
   const an=rows.filter(done),need=rows.filter(hasNeed),m=matrix();
-  const wait=rows.length-an.length,part=an.filter(isPart).length,aud=rows.filter(hasAud).length,met=rows.filter(r=>["1-2-1 cerut","1-2-1 făcut","ofertă","client"].includes(r.status)).length;
+  const wait=rows.length-an.length,part=an.filter(isPart).length,aud=rows.filter(hasAud).length,prp=rows.filter(r=>hasProp(r)&&!hasAud(r)).length,met=rows.filter(r=>["1-2-1 cerut","1-2-1 făcut","ofertă","client"].includes(r.status)).length;
   $("#big").textContent=need.length;
-  $("#facts").innerHTML=[`din ${an.length} membri analizați`,`${wait} colectați, încă neanalizați`,`${part} parteneri de recomandare posibili`,`${aud} cu audit și rapoarte gata`,`${met} cu 1-2-1 cerut, făcut sau mai departe`].map(t=>`<li>${esc(t)}</li>`).join("");
+  $("#facts").innerHTML=[`din ${an.length} membri analizați`,`${wait} colectați, încă neanalizați`,`${part} parteneri de recomandare posibili`,`${aud} cu audit, ${prp} cu propunere scurtă`,`${met} cu 1-2-1 cerut, făcut sau mai departe`].map(t=>`<li>${esc(t)}</li>`).join("");
   const cells=[];for(const [i,v] of Object.entries(m))for(const [k] of SV)if(v.c[k])cells.push({i,k,n:v.c[k],avg:Math.round(v.s[k]/v.c[k])});
   cells.sort((a,b)=>b.n-a.n||b.avg-a.avg);
   if(!rows.length){$("#title").textContent="Baza e goală deocamdată";}
@@ -235,7 +239,7 @@ function filtered(){
   const q=F.q.trim().toLowerCase(),min=num(F.min);
   return rows.filter(r=>(!q||[r.nume,r.firma,r.clasificare,r.oras,r.capitol].join(" ").toLowerCase().includes(q))
     &&(!F.sv||lvl(r,F.sv)>=2)&&(!F.ind||(r.industrie||"altele")===F.ind)&&(!F.rol||r.rol===F.rol)
-    &&(!F.st||(r.status||"nou")===F.st)&&(!F.oras||r.oras===F.oras)&&(!F.et||(F.et==="audit"?hasAud(r):r.etapa===F.et&&!hasAud(r)))&&(!min||num(r.scor)>=min))
+    &&(!F.st||(r.status||"nou")===F.st)&&(!F.oras||r.oras===F.oras)&&(!F.et||(F.et==="audit"?hasAud(r):F.et==="propunere"?hasProp(r)&&!hasAud(r):r.etapa===F.et&&!hasAud(r)&&!hasProp(r)))&&(!min||num(r.scor)>=min))
     .sort((a,b)=>(done(b)-done(a))||num(b.scor)-num(a.scor)||String(a.nume).localeCompare(String(b.nume),"ro"));
 }
 
@@ -256,6 +260,8 @@ function detail(r){
   const who=r.status_de?(names[r.status_de]||"cineva"):"",when=r.status_la?` · schimbat ${who?"de "+who+" ":""}la ${r.status_la}`:"";
   return `<div class="dg"><div>
     ${hasAud(r)?`<h3>Audit din ${esc(r.audit.la||"–")}</h3><p class="aud"><button class="b" type="button" data-rep="cl">Raport pentru membru</button><button class="b g" type="button" data-rep="in">Fișă internă</button></p>`:""}
+    ${hasProp(r)&&!hasAud(r)?`<h3>Propunere scurtă din ${esc(r.propunere.la||"–")}</h3><p class="aud"><button class="b" type="button" data-rep="pr">Propunere pentru membru</button></p>`:""}
+    ${r.pagina&&https(r.pagina.url)?`<h3>Pagina personală</h3><p class="links" style="margin:0"><a href="${esc(r.pagina.url)}" target="_blank" rel="noopener">${esc(r.pagina.url.replace(/^https:\/\//,""))}</a><button class="b g" type="button" data-copylink>Copiază linkul</button><span class="ok" data-copiedlink></span></p>`:""}
     ${r.motiv?`<h3>De ce</h3><p style="margin:0">${esc(r.motiv)}</p>`:""}
     ${r.rezumat?`<h3>Ce face</h3><p style="margin:0">${esc(r.rezumat)}</p>`:""}
     <h3>Semnale</h3>${sig}
@@ -281,7 +287,7 @@ function renderTable(){
       <td>${esc(indName(r.industrie))}<br><span class="mu">${esc(r.clasificare||"")}</span></td>
       <td>${esc(r.oras||"–")}<br><span class="mu">${esc(r.capitol||"")}</span></td>
       <td>${needs(r)}${r.rol&&r.rol!=="client"?`${r.rol==="concurent"?"":"<br>"}<span class="tag">${esc(ROL[r.rol]||r.rol)}</span>`:""}</td>
-      <td><span class="tag">${esc(r.status||"nou")}</span></td></tr>`+(o?`<tr class="det" data-id="${id}"><td colspan="6" class="full" data-l="">${detail(r)}</td></tr>`:"")}).join("")
+      <td><span class="tag">${esc(r.status||"nou")}${stale(r)?` · ${stale(r)} zile`:""}</span></td></tr>`+(o?`<tr class="det" data-id="${id}"><td colspan="6" class="full" data-l="">${detail(r)}</td></tr>`:"")}).join("")
     ||`<tr><td colspan="6" class="full mu" data-l="">${rows.length?"Niciun membru nu se potrivește cu filtrele.":"Nimic de arătat încă."}</td></tr>`;
   $("#more").hidden=list.length<=limit;
 }
@@ -316,6 +322,7 @@ $("#tb").addEventListener("click",async e=>{
   if(!det){const tr=e.target.closest("tr.row");if(tr)toggle(tr);return}
   const r=rows.find(x=>x.id===det.dataset.id);if(!r)return;
   const rb=e.target.closest("[data-rep]");if(rb){openRep(r.id,rb.dataset.rep,rb);return}
+  if(e.target.closest("[data-copylink]")){const out=det.querySelector("[data-copiedlink]");try{await navigator.clipboard.writeText(r.pagina.url);out.textContent="Copiat"}catch(err){out.textContent=r.pagina.url}}
   if(e.target.closest("[data-copy]")){const out=det.querySelector("[data-copied]");try{await navigator.clipboard.writeText(r.mesaj_121||"");out.textContent="Copiat"}catch(err){const s=getSelection(),rg=document.createRange();rg.selectNodeContents(det.querySelector(".msg"));s.removeAllRanges();s.addRange(rg);out.textContent="Textul e selectat: copiați-l cu Ctrl+C"}}
   if(e.target.closest("[data-save]")){const out=det.querySelector("[data-saved]");
     if(!db){out.textContent="Nu pot salva: baza nu e disponibilă aici.";return}
@@ -330,41 +337,49 @@ const BRAND="Romicat Marketing";
 const CH=["google","site","social","video","reclame","automatizare"];
 const FILL={bine:3,mediu:2,slab:1,lipsa:0};
 const L={
-  ro:{t:"Audit de prezență online",ver:"verificat la",ch:"Pe scurt, canal cu canal",bine:"Ce merge bine",prob:"Unde pierzi clienți",why:"De ce contează: ",prop:"Ce am face, în ordine",ex:"Ce am făcut deja",next:"Pasul următor",by:"Pregătit de",
+  ro:{t:"Audit de prezență online",tp:"Trei idei pentru prezența online",ver:"verificat la",ch:"Pe scurt, canal cu canal",bine:"Ce merge bine",prob:"Unde pierzi clienți",why:"De ce contează: ",prop:"Ce am face, în ordine",ex:"Ce am făcut deja",next:"Pasul următor",by:"Pregătit de",
     st:{bine:"Bine",mediu:"De îmbunătățit",slab:"Slab",lipsa:"Lipsește",neverificat:"Neverificat"},
     cn:{google:"Google",site:"Site",social:"Rețele sociale",video:"Video",reclame:"Reclame",automatizare:"Cereri și follow-up"},
     cta:"Hai să vorbim 20 de minute la un 1-2-1 despre ce ai vrea să schimbi întâi.",
-    met:d=>`Am folosit doar informații publice: site-ul, Google Maps, paginile firmei pe rețele și Meta Ad Library, verificate la ${d}. Nu am completat formulare și nu am contactat pe nimeni.`},
-  en:{t:"Online presence audit",ver:"checked on",ch:"At a glance, channel by channel",bine:"What works well",prob:"Where you lose customers",why:"Why it matters: ",prop:"What we would do, in order",ex:"What we have already done",next:"Next step",by:"Prepared by",
+    met:(d,s)=>`Am folosit doar informații publice: ${s}, verificate la ${d}. Nu am completat formulare și nu am contactat pe nimeni.`,
+    src:{site:"site-ul",google:"Google Maps",social:"paginile firmei pe rețele",ads:"Meta Ad Library",si:" și "}},
+  en:{t:"Online presence audit",tp:"Three ideas for your online presence",ver:"checked on",ch:"At a glance, channel by channel",bine:"What works well",prob:"Where you lose customers",why:"Why it matters: ",prop:"What we would do, in order",ex:"What we have already done",next:"Next step",by:"Prepared by",
     st:{bine:"Good",mediu:"Could be better",slab:"Weak",lipsa:"Missing",neverificat:"Not checked"},
     cn:{google:"Google",site:"Website",social:"Social media",video:"Video",reclame:"Ads",automatizare:"Enquiries and follow-up"},
     cta:"Let’s talk for 20 minutes at a 1-2-1 about what you would change first.",
-    met:d=>`We used public information only: the website, Google Maps, the company’s social pages and the Meta Ad Library, checked on ${d}. We did not fill in any form or contact anyone.`},
-  es:{t:"Auditoría de presencia online",ver:"revisado el",ch:"En resumen, canal por canal",bine:"Lo que funciona bien",prob:"Dónde pierdes clientes",why:"Por qué importa: ",prop:"Lo que haríamos, en orden",ex:"Lo que ya hemos hecho",next:"Siguiente paso",by:"Preparado por",
+    met:(d,s)=>`We used public information only: ${s}, checked on ${d}. We did not fill in any form or contact anyone.`,
+    src:{site:"the website",google:"Google Maps",social:"the company’s social pages",ads:"the Meta Ad Library",si:" and "}},
+  es:{t:"Auditoría de presencia online",tp:"Tres ideas para tu presencia online",ver:"revisado el",ch:"En resumen, canal por canal",bine:"Lo que funciona bien",prob:"Dónde pierdes clientes",why:"Por qué importa: ",prop:"Lo que haríamos, en orden",ex:"Lo que ya hemos hecho",next:"Siguiente paso",by:"Preparado por",
     st:{bine:"Bien",mediu:"Mejorable",slab:"Débil",lipsa:"No existe",neverificat:"Sin revisar"},
     cn:{google:"Google",site:"Web",social:"Redes sociales",video:"Vídeo",reclame:"Anuncios",automatizare:"Solicitudes y seguimiento"},
     cta:"Hablemos 20 minutos en un 1-2-1 sobre lo que cambiarías primero.",
-    met:d=>`Solo usamos información pública: la web, Google Maps, las páginas de la empresa en redes y la Biblioteca de anuncios de Meta, revisadas el ${d}. No rellenamos formularios ni contactamos a nadie.`}};
+    met:(d,s)=>`Solo usamos información pública: ${s}, revisadas el ${d}. No rellenamos formularios ni contactamos a nadie.`,
+    src:{site:"la web",google:"Google Maps",social:"las páginas de la empresa en redes",ads:"la Biblioteca de anuncios de Meta",si:" y "}}};
+// Sursele din nota de metodă, după ce s-a verificat. Aceeași regulă ca în skills/bni-radar/scripts/pagina.mjs.
+const surse=(v,lg)=>{const S=lg.src,l=arr(v).filter(k=>S[k]&&k!=="si").map(k=>S[k]),u=l.length?l:[S.site,S.google];return u.length<2?u[0]:u.slice(0,-1).join(", ")+S.si+u[u.length-1]};
+// Ce se dă membrului: auditul, dacă există, altfel propunerea scurtă.
+const docOf=r=>hasAud(r)?r.audit:r.propunere;
 const arr=v=>Array.isArray(v)?v:[];
 const fdate=(iso,lang)=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso||""));if(!m)return String(iso||"");try{return new Intl.DateTimeFormat(lang==="en"?"en-GB":lang==="es"?"es-ES":"ro-RO",{day:"numeric",month:"long",year:"numeric"}).format(new Date(+m[1],m[2]-1,+m[3]))}catch(e){return iso}};
 const lei=v=>v==null||v===""||!Number.isFinite(+v)?"–":new Intl.NumberFormat("ro-RO").format(+v)+" lei";
 const SIGK="radar-bni-semnatura";
 const sigLocal=()=>{try{return localStorage.getItem(SIGK)||""}catch(e){return ""}};
-const signer=r=>sigLocal()||String((r.audit&&r.audit.semnat)||"");
+const signer=r=>sigLocal()||String((docOf(r)&&docOf(r).semnat)||"");
 const sigBad=v=>!v.trim()||/\[|\]/.test(v);
 function meter(st,lg){const f=FILL[st];if(f==null)return `<span class="mt nv"><b>${esc(lg.st.neverificat)}</b></span>`;return `<span class="mt">${[0,1,2].map(i=>`<i class="${i<f?"f":""}"></i>`).join("")}<b>${esc(lg.st[st])}</b></span>`}
 function channels(a,lg){const c=a.canale||{};return `<div class="cg">${CH.filter(k=>c[k]).map(k=>`<div class="c"><div><strong>${esc(lg.cn[k])}</strong>${meter(c[k].stare,lg)}</div>${c[k].nota?`<p>${esc(c[k].nota)}</p>`:""}</div>`).join("")}</div>`}
+// Păstrați la fel cu raport() din skills/bni-radar/scripts/pagina.mjs, care face pagina personală.
 function repClient(r){
-  const a=r.audit,lg=L[r.limba]||L.ro,d=fdate(a.la,r.limba),sig=signer(r);
-  return `<article class="rep cl" lang="${esc(L[r.limba]?r.limba:"ro")}"><div class="rh"><p class="br"><span>${esc(BRAND)}</span><span>${esc(lg.t)} · ${esc(lg.ver)} ${esc(d)}</span></p>
+  const au=hasAud(r),a=docOf(r),lg=L[r.limba]||L.ro,d=fdate(a.la,r.limba),sig=signer(r);
+  return `<article class="rep cl" lang="${esc(L[r.limba]?r.limba:"ro")}"><div class="rh"><p class="br"><span>${esc(BRAND)}</span><span>${esc(au?lg.t:lg.tp)} · ${esc(lg.ver)} ${esc(d)}</span></p>
     <h1>${esc(a.titlu||r.firma||r.nume)}</h1>${a.rezumat?`<p class="ld">${esc(a.rezumat)}</p>`:""}</div>
-    <section><h2>${esc(lg.ch)}</h2>${channels(a,lg)}</section>
+    ${au?`<section><h2>${esc(lg.ch)}</h2>${channels(a,lg)}</section>`:""}
     ${arr(a.bine).length?`<section><h2>${esc(lg.bine)}</h2><ul>${arr(a.bine).map(x=>`<li><strong>${esc(x.titlu)}</strong>${x.dovada?`<p>${esc(x.dovada)}</p>`:""}</li>`).join("")}</ul></section>`:""}
     ${arr(a.probleme).length?`<section><h2>${esc(lg.prob)}</h2><ol>${arr(a.probleme).map(x=>`<li><strong>${esc(x.titlu)}</strong>${x.dovada?`<p>${esc(x.dovada)}</p>`:""}${x.de_ce?`<p class="why">${esc(lg.why+x.de_ce)}</p>`:""}</li>`).join("")}</ol></section>`:""}
     ${arr(a.propuneri).length?`<section><h2>${esc(lg.prop)}</h2><ol class="st">${arr(a.propuneri).map(x=>`<li><strong>${esc(x.pas)}</strong><p>${esc(x.ce_schimba||"")}</p></li>`).join("")}</ol></section>`:""}
     ${a.exemplu?`<section><h2>${esc(lg.ex)}</h2><p>${esc(a.exemplu)}</p></section>`:""}
     <div class="cta"><h2>${esc(lg.next)}</h2><p>${esc(a.pas_urmator||lg.cta)}</p>${sig?`<p class="sig">${esc(lg.by)}: ${esc(sig)}</p>`:""}</div>
-    <footer>${esc(lg.met(d))}</footer></article>`;
+    <footer>${esc(lg.met(d,surse(a.verificat,lg)))}</footer></article>`;
 }
 function repIntern(r){
   const a=r.audit,i=a.intern||{},df=r.date_firma||{},sd=r.scor_detaliu||{},lg=L.ro;
@@ -387,16 +402,19 @@ function repIntern(r){
 }
 let rv={id:null,kind:"cl",back:null};
 function drawRep(){
-  const r=rows.find(x=>x.id===rv.id);if(!r||!hasAud(r)){closeRep();return}
+  const r=rows.find(x=>x.id===rv.id);if(!r||!(hasAud(r)||hasProp(r))){closeRep();return}
+  if(!hasAud(r))rv.kind="cl";
   $("#rv-page").innerHTML=rv.kind==="in"?repIntern(r):repClient(r);
+  $("#rv-in").hidden=!hasAud(r);$("#rv-cl").textContent=hasAud(r)?"Raport pentru membru":"Propunere pentru membru";
   $("#rv-cl").setAttribute("aria-pressed",rv.kind==="cl");$("#rv-in").setAttribute("aria-pressed",rv.kind==="in");
   $("#rv-cl").className="b"+(rv.kind==="cl"?"":" g");$("#rv-in").className="b"+(rv.kind==="in"?"":" g");
   const sg=signer(r),inp=$("#rv-sig");if(document.activeElement!==inp)inp.value=sg;
   $("#rv-sigl").hidden=rv.kind!=="cl";$("#rv-sigl").classList.toggle("warn",sigBad(inp.value));
 }
-function openRep(id,kind,btn){rv={id,kind,back:btn||null};$("#rv").hidden=false;document.body.style.overflow="hidden";$("#rv-ok").textContent="";drawRep();$("#rv").scrollTop=0;$("#rv-back").focus()}
+function openRep(id,kind,btn){rv={id,kind:kind==="in"?"in":"cl",back:btn||null};$("#rv").hidden=false;document.body.style.overflow="hidden";$("#rv-ok").textContent="";drawRep();$("#rv").scrollTop=0;$("#rv-back").focus()}
 function closeRep(){if($("#rv").hidden)return;$("#rv").hidden=true;document.body.style.overflow="";const b=rv.back;rv.id=null;if(b&&b.isConnected)b.focus()}
-function repDoc(r){const t=(rv.kind==="in"?"Fișă internă ":"Audit ")+((r.audit&&r.audit.titlu)||r.firma||r.nume||"");
+const kindName=r=>rv.kind==="in"?"Fișă internă ":hasAud(r)?"Audit ":"Propunere ";
+function repDoc(r){const t=kindName(r)+((docOf(r)&&docOf(r).titlu)||r.firma||r.nume||"");
   return `<!DOCTYPE html><html lang="${esc(rv.kind==="in"?"ro":(L[r.limba]?r.limba:"ro"))}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(t)}</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet"><style>body{margin:0;background:#f4f6f5}@media screen{.rep{margin:24px auto}}${$("#repcss").textContent}</style></head><body>${$("#rv-page").innerHTML}</body></html>`}
 $("#rv-back").addEventListener("click",closeRep);
 $("#rv-cl").addEventListener("click",()=>{rv.kind="cl";drawRep()});
@@ -407,7 +425,7 @@ $("#rv-copy").addEventListener("click",async()=>{const el=$("#rv-page .rep"),out
 $("#rv-dl").addEventListener("click",async()=>{const r=rows.find(x=>x.id===rv.id),out=$("#rv-ok");if(!r)return;
   if(rv.kind==="cl"&&sigBad(signer(r))){out.textContent="Completați întâi cine semnează.";$("#rv-sig").focus();return}
   const dl=await downloadsP;if(!dl){out.textContent="Descărcarea nu merge aici. Folosiți „Copiază textul”.";return}
-  const name=((rv.kind==="in"?"Fisa interna ":"Audit ")+((r.audit&&r.audit.titlu)||r.firma||r.nume||r.id)).normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^\w .-]+/g,"").replace(/\s+/g," ").trim().slice(0,80)+".html";
+  const name=(kindName(r)+((docOf(r)&&docOf(r).titlu)||r.firma||r.nume||r.id)).normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^\w .-]+/g,"").replace(/\s+/g," ").trim().slice(0,80)+".html";
   try{await dl.save({filename:name,data:repDoc(r)});out.textContent="Descărcat. Deschideți fișierul și salvați-l ca PDF din Printare."}catch(err){out.textContent=err&&err.code==="declined"?"Descărcarea a fost anulată.":"Nu s-a putut descărca. Folosiți „Copiază textul”."}});
 let downloadsP=Promise.resolve(null);
 

@@ -1,6 +1,6 @@
 ---
 name: bni-radar
-description: Caută membri în BNI Connect, le scanează prezența online și îi salvează în baza „Radar BNI” cu nevoile de marketing pe care le au (CRM și automatizări GoHighLevel, funnel sau site, clipuri video pentru reclame, Google Business Profile și SEO local, rulare reclame, social media management), cu scor, motiv și ciornă de mesaj pentru 1-2-1; pentru primii 50 face audit în detaliu (Google, site, Facebook, Instagram, TikTok, reclame, presă, date despre firmă) cu raport pentru membru și fișă internă. Folosește-l ori de câte ori utilizatorul vrea să caute, să analizeze, să scaneze sau să prioritizeze membri BNI, să găsească clienți sau parteneri de recomandare în BNI (România, Spania, țări vorbitoare de engleză), să facă un audit sau un raport pentru un membru, să importe un lot JSON din BNI Connect, să vadă ce portofolii să facă, sau spune „rulează radarul”, „continuă cu Clujul”, „fă auditul pentru primii 50”, chiar dacă nu numește skill-ul.
+description: Caută membri în BNI Connect, le scanează prezența online și îi salvează în baza „Radar BNI” cu nevoile de marketing (CRM și automatizări GoHighLevel, funnel sau site, video pentru reclame, Google Business Profile și SEO local, reclame, social media), cu scor, motiv și ciornă de mesaj pentru 1-2-1. Pentru primii 50 face audit în detaliu (Google, site, rețele, reclame, presă, date despre firmă) cu raport pentru membru și fișă internă, pentru locurile 51–150 o propunere scurtă cu trei idei, iar pentru toți aceștia o pagină personală cu calendarul de programare din GoHighLevel. Folosește-l ori de câte ori utilizatorul vrea să caute, să analizeze, să scaneze sau să prioritizeze membri BNI, să găsească clienți sau parteneri de recomandare în BNI, să facă un audit, o propunere sau paginile cu calendar, să importe un lot din BNI Connect, să vadă ce portofolii să facă, sau spune „rulează radarul”, „fă auditul pentru primii 50”, chiar dacă nu numește skill-ul.
 ---
 
 # Radar BNI
@@ -12,7 +12,7 @@ Construiește, membru cu membru, o bază de date cu oamenii din BNI care au nevo
 Oferta și portofoliul: `references/oferta.md`. Cum se judecă nevoile și scorul: `references/nevoi.md`.
 Cum se navighează în BNI Connect: `references/bni-connect.md`. Cum se scrie în bază: `references/baza.md`.
 Citește-le pe toate patru la prima rulare din conversație; sunt scurte. Pentru auditul primilor 50
-citește și `references/audit.md`.
+citește și `references/audit.md`, iar pentru propunerea scurtă (locurile 51–150) `references/propunere.md`.
 
 ## Pâlnia, pe scurt
 
@@ -21,8 +21,10 @@ citește și `references/audit.md`.
 | 1. Colectare | toți (ținta: 1000+) | Claude in Chrome în BNI Connect, 50–100 de profiluri pe zi | `etapa: "colectat"` |
 | 2. Scanare scurtă | toți | scanerul `scripts/scan.mjs` + tu | `scan`, nevoi, scor, mesaj; `etapa: "analizat"` |
 | 3. Audit | primii 50 | Claude in Chrome pe Google, rețele, Ad Library, presă și aplicația de date despre firme, apoi tu | `audit`, `date_firma`, cele două rapoarte; `etapa: "audit"` |
+| 4. Propunere scurtă | locurile 51–150 | `scripts/fapte.mjs` pe site, apoi tu | `propunere` („Trei idei pentru prezența online”); `etapa: "propunere"` |
+| 5. Pagina personală | cei cu audit sau propunere | `scripts/pagina.mjs`, cu calendarul GoHighLevel | `pagina` (linkul), de trimis din BNI Connect |
 
-Fluxul de mai jos acoperă toate trei. Utilizatorul poate cere doar una dintre ele („scanează lotul”,
+Restul membrilor rămân la scanarea scurtă. Fluxul de mai jos acoperă toate etapele. Utilizatorul poate cere doar una dintre ele („scanează lotul”,
 „fă auditul pentru primii 50”).
 
 ## Ce trebuie să existe înainte
@@ -135,6 +137,30 @@ plată) și verifică certificatul și confidențialitatea. Nu lași niciodată 
 Datele despre firmă (cifră de afaceri, profit, angajați) le iei din bilanțul public ANAF, după CUI:
 `node scripts/firma.mjs 33688888`. Firmele legate vin din aplicația de date a utilizatorului: o
 deschide el, logat, într-un tab nou, iar tu doar citești pagina firmei.
+
+### 5c. Propunerea scurtă pentru locurile 51–150
+
+Urmezi `references/propunere.md`: `scripts/fapte.mjs` pe lot, 5 minute de privit site-ul pe telefon,
+apoi trei probleme cu dovezi și trei pași. Scrii `propunere` și analiza membrului și treci membrul la
+`etapa: "propunere"`. În panou apare butonul „Propunere pentru membru”.
+
+### 5d. Pagina personală, cu calendarul
+
+Când utilizatorul are calendarul din GoHighLevel și un loc unde urcă paginile, generezi pentru cei cu
+audit sau propunere câte o pagină cu raportul și calendarul de programare:
+
+```bash
+node scripts/pagina.mjs export.jsonl --calendar "https://api.leadconnectorhq.com/widget/booking/ID" --baza https://audit.domeniu.ro
+```
+
+Exportul e `db_list` cu `as_file`. Scriptul scrie folderul `site/` de urcat pe hosting, linkurile
+(`linkuri.csv`) și câte un fișier `db/<bni_id>.json` cu câmpul `pagina`, pe care îl scrii în bază cu
+`merge`. Apoi rescrii `mesaj_121` cu linkul. Pagina nu se scrie dacă raportul conține ceva intern (un ID
+de etichetă Google, cifra de afaceri, „fișa internă”) sau dacă lipsește semnătura. Pașii din GoHighLevel
+(calendar, pipeline, workflow) și notificarea la deschidere: `docs/bni-radar-ghl.md` din repository.
+
+Nu copiezi în GoHighLevel telefoane sau emailuri din BNI Connect. Contactul apare acolo doar când membrul
+se programează singur, iar revenirea la cine n-a răspuns o face omul, din BNI Connect.
 
 ### 6. Raportează în chat
 
