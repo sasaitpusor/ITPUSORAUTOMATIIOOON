@@ -132,8 +132,9 @@ Scriptul (are nevoie de Playwright) parcurge pagina pe telefon, apasă butoanele
 formulare, citește din cod pașii de după formular (plată, evenimente de pixel, ce se întâmplă după
 plată) și verifică certificatul și confidențialitatea. Nu lași niciodată un lead de test și nu plătești.
 
-Datele despre firmă (cifră de afaceri, angajați, firme legate) vin din aplicația de date a
-utilizatorului. O deschide el, logat, într-un tab nou, iar tu doar citești pagina firmei.
+Datele despre firmă (cifră de afaceri, profit, angajați) le iei din bilanțul public ANAF, după CUI:
+`node scripts/firma.mjs 33688888`. Firmele legate vin din aplicația de date a utilizatorului: o
+deschide el, logat, într-un tab nou, iar tu doar citești pagina firmei.
 
 ### 6. Raportează în chat
 

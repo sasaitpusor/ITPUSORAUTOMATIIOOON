@@ -28,7 +28,16 @@ nu dai like și nu urmărești conturi: orice acțiune de felul ăsta îl contac
 | funnel | pagina pe care aterizează reclamele, parcursă cu `scripts/funnel.mjs`: pixeli și evenimente, butoane, pașii formularului, plata, ce urmează după, cronometre, confidențialitate, certificat, greutate | destinația reclamelor |
 | `automatizare` | cum ajunge o cerere la ei și ce se întâmplă după: formular, programare online, chat, confirmare, remindere | site, funnel, reclame |
 | presă | articole despre firmă din ultimii 2 ani: titlul, publicația, data, linkul; cel mult 5 | căutare Google și Google News |
-| date firmă | CUI, anul înființării, CAEN, cifra de afaceri și profitul pe ultimul an, angajați, câte firme legate | aplicația de date despre firme, într-un tab deschis de utilizator; altfel mfinante.gov.ro |
+| date firmă | CUI, anul înființării, CAEN, cifra de afaceri și profitul pe ultimul an, angajați, câte firme legate | `scripts/firma.mjs <CUI>` (bilanțul public ANAF; CUI-ul e de obicei în subsolul site-ului sau în politica de confidențialitate); firmele legate, din aplicația de date despre firme, într-un tab deschis de utilizator |
+
+## Ce se vede de unde
+
+Dintr-o sesiune din cloud (terminal fără cont Google sau Facebook) merg site-ul, `funnel.mjs`,
+`firma.mjs` și căutarea de presă. Google Maps arată acolo doar vederea limitată: nota, categoria,
+programul și linkurile din fișă, dar nu numărul de recenzii, pozele sau postările. Meta Ad Library
+nu întoarce reclamele. Pe acestea le aduce Claude in Chrome sau Cowork, în browserul utilizatorului,
+cu promptul `docs/bni-radar-prompt-chrome-audit.md`, iar până atunci rămân `neverificat`. Nu accepta
+cookie-urile Google în locul utilizatorului ca să vezi mai mult.
 
 ## Funnelul din reclame
 
@@ -82,6 +91,7 @@ trebuie să vadă de ce s-a schimbat scorul.
 {
   "audit": {
     "la": "AAAA-LL-ZZ",
+    "titlu": "Numele de marcă, cum îl știu clienții (de exemplu „Grădini Cluj”); gol = numele firmei din BNI",
     "semnat": "Nume Prenume, BNI Capitol",
     "verificat": ["site", "google", "social", "ads", "presa", "firma"],
     "canale": {

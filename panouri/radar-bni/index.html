@@ -357,7 +357,7 @@ function channels(a,lg){const c=a.canale||{};return `<div class="cg">${CH.filter
 function repClient(r){
   const a=r.audit,lg=L[r.limba]||L.ro,d=fdate(a.la,r.limba),sig=signer(r);
   return `<article class="rep cl" lang="${esc(L[r.limba]?r.limba:"ro")}"><div class="rh"><p class="br"><span>${esc(BRAND)}</span><span>${esc(lg.t)} · ${esc(lg.ver)} ${esc(d)}</span></p>
-    <h1>${esc(r.firma||r.nume)}</h1>${a.rezumat?`<p class="ld">${esc(a.rezumat)}</p>`:""}</div>
+    <h1>${esc(a.titlu||r.firma||r.nume)}</h1>${a.rezumat?`<p class="ld">${esc(a.rezumat)}</p>`:""}</div>
     <section><h2>${esc(lg.ch)}</h2>${channels(a,lg)}</section>
     ${arr(a.bine).length?`<section><h2>${esc(lg.bine)}</h2><ul>${arr(a.bine).map(x=>`<li><strong>${esc(x.titlu)}</strong>${x.dovada?`<p>${esc(x.dovada)}</p>`:""}</li>`).join("")}</ul></section>`:""}
     ${arr(a.probleme).length?`<section><h2>${esc(lg.prob)}</h2><ol>${arr(a.probleme).map(x=>`<li><strong>${esc(x.titlu)}</strong>${x.dovada?`<p>${esc(x.dovada)}</p>`:""}${x.de_ce?`<p class="why">${esc(lg.why+x.de_ce)}</p>`:""}</li>`).join("")}</ol></section>`:""}
@@ -396,7 +396,7 @@ function drawRep(){
 }
 function openRep(id,kind,btn){rv={id,kind,back:btn||null};$("#rv").hidden=false;document.body.style.overflow="hidden";$("#rv-ok").textContent="";drawRep();$("#rv").scrollTop=0;$("#rv-back").focus()}
 function closeRep(){if($("#rv").hidden)return;$("#rv").hidden=true;document.body.style.overflow="";const b=rv.back;rv.id=null;if(b&&b.isConnected)b.focus()}
-function repDoc(r){const t=(rv.kind==="in"?"Fișă internă ":"Audit ")+(r.firma||r.nume||"");
+function repDoc(r){const t=(rv.kind==="in"?"Fișă internă ":"Audit ")+((r.audit&&r.audit.titlu)||r.firma||r.nume||"");
   return `<!DOCTYPE html><html lang="${esc(rv.kind==="in"?"ro":(L[r.limba]?r.limba:"ro"))}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(t)}</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet"><style>body{margin:0;background:#f4f6f5}@media screen{.rep{margin:24px auto}}${$("#repcss").textContent}</style></head><body>${$("#rv-page").innerHTML}</body></html>`}
 $("#rv-back").addEventListener("click",closeRep);
 $("#rv-cl").addEventListener("click",()=>{rv.kind="cl";drawRep()});
@@ -407,7 +407,7 @@ $("#rv-copy").addEventListener("click",async()=>{const el=$("#rv-page .rep"),out
 $("#rv-dl").addEventListener("click",async()=>{const r=rows.find(x=>x.id===rv.id),out=$("#rv-ok");if(!r)return;
   if(rv.kind==="cl"&&sigBad(signer(r))){out.textContent="Completați întâi cine semnează.";$("#rv-sig").focus();return}
   const dl=await downloadsP;if(!dl){out.textContent="Descărcarea nu merge aici. Folosiți „Copiază textul”.";return}
-  const name=((rv.kind==="in"?"Fisa interna ":"Audit ")+(r.firma||r.nume||r.id)).normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^\w .-]+/g,"").replace(/\s+/g," ").trim().slice(0,80)+".html";
+  const name=((rv.kind==="in"?"Fisa interna ":"Audit ")+((r.audit&&r.audit.titlu)||r.firma||r.nume||r.id)).normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^\w .-]+/g,"").replace(/\s+/g," ").trim().slice(0,80)+".html";
   try{await dl.save({filename:name,data:repDoc(r)});out.textContent="Descărcat. Deschideți fișierul și salvați-l ca PDF din Printare."}catch(err){out.textContent=err&&err.code==="declined"?"Descărcarea a fost anulată.":"Nu s-a putut descărca. Folosiți „Copiază textul”."}});
 let downloadsP=Promise.resolve(null);
 
