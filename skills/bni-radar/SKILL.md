@@ -196,7 +196,11 @@ Când lipește blocurile JSON sau aduce fișierele:
 2. pentru faptele de audit, scrii tu rapoartele după `audit.md`;
 3. salvezi în bază cum scrie în `baza.md` și spui pe scurt ce ai importat și ce ai corectat;
 4. după o rulare peste noapte, citești și raportul ei: de ce s-a oprit și unde a rămas. Dacă s-a oprit la
-   un captcha sau la o delogare, următoarea rulare așteaptă o zi.
+   un captcha sau la o delogare, următoarea rulare așteaptă o zi;
+5. fișierele `fapte-*.json` din varianta lungă a rulării de noapte le pui pe membrii lor: nota și recenziile
+   în `google`, reclamele în `reclame_active`, iar fiecare constatare ca semnal cu sursa ei (`google`,
+   `social`, `ads`). Ce scrie „neverificat” rămâne neverificat. Domeniile de sub reclame sunt destinațiile
+   pentru `scripts/funnel.mjs`.
 
 Fișierele cu date despre membri nu intră în git: țin-le în `content/exports/`, care e ignorat.
 

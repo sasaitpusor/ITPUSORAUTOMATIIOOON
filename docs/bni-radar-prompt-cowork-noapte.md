@@ -41,3 +41,26 @@ Fiecare membru e un obiect cu exact câmpurile astea:
 ## La final
 Salvezi raport-AAAA-LL-ZZ.md în același folder și îl scrii și în conversație: câți membri ai colectat pe fiecare industrie și pe fiecare capitol, ce clasificări ai terminat, unde ai rămas, de ce te-ai oprit (100 atinși, captcha, delogare, eroare) și orice ți s-a părut ciudat. Următoarea rulare continuă de acolo.
 ```
+
+## Varianta lungă: colectare și fapte publice în aceeași noapte
+
+Colectarea din BNI Connect se oprește la 100 de membri, ca să nu riscați contul. Restul nopții poate
+aduna faptele pe care sesiunea din cloud nu le vede: Google Maps complet, rețelele firmei și Meta Ad
+Library. Adăugați în prompt, după secțiunea „La final”, blocul de mai jos. Pentru calculator: Chrome
+logat și în Google și în Facebook (contul vostru; promptul se oprește la orice avertisment Meta).
+
+```text
+## B. După colectare: fapte publice pentru membrii colectați (în afara BNI Connect)
+Iei membrii colectați, fără concurenți, întâi clienții din auto, sănătate, frumusețe, imobiliare, construcții, turism, horeca, educație, fitness și evenimente.
+Ritm: 20–40 de secunde între căutările pe Google; 40–90 de secunde între paginile de Facebook, Instagram și Ad Library și cel mult 150 de pagini Meta pe noapte. La orice „mergi prea repede”, verificare de securitate sau cerere de login pe Facebook te oprești din tot ce ține de Meta; la un captcha pe Google te oprești din Google. Nu accepți cookie-uri: „Respinge tot”.
+La fiecare membru:
+1. Google Maps, „firmă + oraș”, doar dacă fișa se potrivește clar: numele fișei, categoria, nota, numărul de recenzii, câte din ultimele 10 au răspuns, dacă are program, site-ul sau linkul de programare din fișă, linkul fișei.
+2. Facebook, Instagram, TikTok, doar paginile firmei: urmăritori, data ultimei postări, postări în ultimele 30 de zile, video în ultimele 90.
+3. Meta Ad Library (România, toate reclamele, pagina firmei): reclame active, de când rulează cea mai veche, formatele, domeniul scris sub reclamele care trimit pe un site și câte trimit acolo. Nu dai click pe reclamă.
+Salvezi câte 10 membri în fapte-AAAA-LL-ZZ-01.json, -02…, fiecare:
+{"bni_id":"","la":"AAAA-LL-ZZ","google":{"gasit":true,"nume_fisa":"","categorie":"","link":"","rating":null,"recenzii":null,"raspunsuri_din_ultimele_10":null,"program":null,"site_fisa":""},"site_gasit":"","social":{"facebook":{"link":"","urmaritori":null,"ultima_postare":"AAAA-LL-ZZ","postari_30z":null,"video_90z":null},"instagram":{},"tiktok":{}},"ads":{"verificat":true,"active":null,"cea_mai_veche":"AAAA-LL-ZZ","formate":[],"destinatii":[{"domeniu":"","reclame":null}],"formular_meta":null,"whatsapp_messenger":null},"neverificat":[],"observatii":""}
+```
+
+Dimineața, fișierele `fapte-*.json` intră în bază la importul de mai sus: nota și recenziile în
+`google`, reclamele în `reclame_active` și în semnale (`sursa` `google`, `social` sau `ads`), iar
+`site_gasit` în `site` dacă profilul n-avea unul.
