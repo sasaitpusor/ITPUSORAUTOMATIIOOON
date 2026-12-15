@@ -16,6 +16,14 @@
 
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
+import { spawnSync } from "node:child_process";
+
+// fetch-ul din Node nu citește HTTPS_PROXY decât cu NODE_USE_ENV_PROXY=1 (Node 22.21+).
+// În spatele unui proxy (de ex. sesiunile din cloud) ne repornim o dată cu setarea pusă.
+if ((process.env.HTTPS_PROXY || process.env.https_proxy) && !process.env.NODE_USE_ENV_PROXY) {
+  const r = spawnSync(process.execPath, ["--no-warnings", ...process.argv.slice(1)], { stdio: "inherit", env: { ...process.env, NODE_USE_ENV_PROXY: "1" } });
+  process.exit(r.status ?? 1);
+}
 
 const args = process.argv.slice(2);
 const flag = (n) => args.includes(n);
@@ -61,6 +69,8 @@ async function get(url, { timeout = 15000, headers = {}, method = "GET", body } 
     const text = await r.text();
     return { ok: r.ok, status: r.status, url: r.url, text, ms: Date.now() - t0, headers: r.headers };
   } catch (e) {
+    // Unele rețele (proxy doar pentru HTTPS) nu ajung la http://. Încercăm o dată aceeași adresă pe https://.
+    if (/^http:\/\//i.test(url) && !ctl.signal.aborted) return get(url.replace(/^http:/i, "https:"), { timeout, headers, method, body });
     return { ok: false, status: 0, error: (e.cause && (e.cause.code || e.cause.message)) || e.message, ms: Date.now() - t0 };
   } finally { clearTimeout(t); }
 }
@@ -109,7 +119,10 @@ function readPage(html, base) {
   const types = [...new Set(ld.flatMap((j) => all(/"@type"\s*:\s*(\[[^\]]*\]|"[^"]+")/g, j).flatMap((m) => m[1].replace(/[\[\]"]/g, "").split(",").map((s) => s.trim()))))];
   const links = all(/href\s*=\s*["']([^"'#]+)["']/gi, html).map((m) => m[1]);
   const abs = (h) => { try { return new URL(h, base).toString(); } catch { return ""; } };
-  const sameHost = links.map(abs).filter((u) => u && host(u) === host(base));
+  // Doar pagini: fără fișiere (css, js, imagini) și fără căile interne ale WordPress, unde pluginul de formular
+  // de contact are și el „contact” în nume.
+  const pagina = (u) => { const p = new URL(u).pathname; return !/\.(css|js|mjs|json|xml|png|jpe?g|gif|svg|webp|avif|ico|woff2?|ttf|eot|pdf|zip|mp4)$/i.test(p) && !/\/wp-(content|includes|json|admin)\/|\/feed\/?$/i.test(p); };
+  const sameHost = links.map(abs).filter((u) => u && host(u) === host(base) && pagina(u));
   const contact = sameHost.find((u) => /contact|programar|rezerv|booking|appointment|cita|reserv/i.test(new URL(u).pathname)) || "";
   const text = strip(html);
   const years = all(/(?:©|&copy;|copyright)\s*(?:[^<]{0,40}?)(20\d\d)/gi, html).map((m) => +m[1]);
