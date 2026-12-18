@@ -67,3 +67,7 @@ Fișierele finale sunt `Synaptica_R{n}_<titlu>_9x16.mp4` (organic), `…_AD.mp4`
 | R9 | 93,7 s | 28,8 s | „La fiecare clip nou.” |
 
 Duratele includ cardul final de 3,6 s. Compozițiile `R1`…`R9` și `R1Ad`…`R9Ad` sunt în `src/index.tsx`. Ca să randezi un singur reel, mai repede, folosește `src/entry_RN.tsx`: `ENTRY=src/entry_R4.tsx COMP=R4 node render.mjs …`.
+
+## Descrieri Instagram + Facebook
+
+Textele pentru postare (identice pe IG și FB, gândite să treacă și ca text de reclamă Meta) sunt în `docs/Descrieri_Meta_reels.md`.
