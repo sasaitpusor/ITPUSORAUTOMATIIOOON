@@ -166,7 +166,8 @@ export const MiniIcon: React.FC<{ kind: number; color?: string }> = ({ kind, col
 
 // ─── subtitles: Inter Semibold, white on semi-transparent navy, word-synced ────
 export type Word = { t: string; s: number; e: number; a: boolean };
-export const Subtitles: React.FC<{ phrases: Word[][]; navy?: Array<[number, number]>; hideFrom?: number }> = ({ phrases, navy = [], hideFrom = 1e9 }) => {
+/** `bg` / `dim` default to the reel look; the animated series passes a denser band (0.85) and lighter dimming (0.6). */
+export const Subtitles: React.FC<{ phrases: Word[][]; navy?: Array<[number, number]>; hideFrom?: number; bg?: string; dim?: number }> = ({ phrases, navy = [], hideFrom = 1e9, bg = B.c.subBg, dim = 0.45 }) => {
   const t = useT();
   if (t >= hideFrom) return null;
   const i = phrases.findIndex((ph, j) => {
@@ -182,11 +183,11 @@ export const Subtitles: React.FC<{ phrases: Word[][]; navy?: Array<[number, numb
     <div style={{ position: 'absolute', left: B.x.left + 8, width: B.x.safeRight - B.x.left - 8, bottom: H - B.y.subBottom, textAlign: 'center',
       opacity: o, textWrap: 'balance' } as React.CSSProperties}>
       <span style={{ fontFamily: B.f.sans, fontWeight: 600, fontSize: 46, lineHeight: 1.42, color: B.c.white,
-        background: onNavy ? 'transparent' : B.c.subBg, padding: '6px 16px', borderRadius: B.r.sub,
+        background: onNavy ? 'transparent' : bg, padding: '6px 16px', borderRadius: B.r.sub,
         boxDecorationBreak: 'clone', WebkitBoxDecorationBreak: 'clone' } as React.CSSProperties}>
         {ph.map((w, j) => (
           <React.Fragment key={j}>
-            <span style={{ whiteSpace: 'nowrap', color: w.a ? B.c.gold : B.c.white, opacity: t >= w.s - 0.04 ? 1 : 0.45 }}>{w.t}</span>
+            <span style={{ whiteSpace: 'nowrap', color: w.a ? B.c.gold : B.c.white, opacity: t >= w.s - 0.04 ? 1 : dim }}>{w.t}</span>
             {j < ph.length - 1 ? ' ' : ''}
           </React.Fragment>
         ))}

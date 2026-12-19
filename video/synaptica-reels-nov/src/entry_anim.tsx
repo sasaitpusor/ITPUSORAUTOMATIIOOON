@@ -3,9 +3,14 @@
 import React from 'react';
 import { Composition, registerRoot } from 'remotion';
 import { FPS, H, W } from './brand';
-import { TEST_END, TestStil } from './anim/TestStil';
+import { QUOTE_CAUTIOUS, TEST_END, TestStil } from './anim/TestStil';
 
+// TestStilVariantaPrudenta: same test with the cautious quote line, until the client settles which one is used.
 const Root: React.FC = () => (
-  <Composition id="TestStil" component={TestStil} durationInFrames={Math.round(TEST_END * FPS)} fps={FPS} width={W} height={H} />
+  <>
+    <Composition id="TestStil" component={TestStil} durationInFrames={Math.round(TEST_END * FPS)} fps={FPS} width={W} height={H} />
+    <Composition id="TestStilVariantaPrudenta" component={TestStil} defaultProps={{ quote: QUOTE_CAUTIOUS }}
+      durationInFrames={Math.round(TEST_END * FPS)} fps={FPS} width={W} height={H} />
+  </>
 );
 registerRoot(Root);
