@@ -7,7 +7,10 @@ nesupravegheată: nu pune întrebări, merge în ritm de om, salvează pe parcur
 Înainte să pornești:
 - calculatorul rămâne pornit, fără sleep, cu Chrome deschis și logat în BNI Connect;
 - în Cowork alegi un folder de lucru (de exemplu `Documente/radar-bni`), unde se salvează loturile;
-- completezi rândul LOT și lista de id-uri deja colectate.
+- completezi rândul LOT și lista de id-uri deja colectate;
+- lași în folder loturile nopților trecute: Cowork le poate citi, ca să nu deschidă de două ori același profil.
+  Dacă folderul de lucru e într-un folder sincronizat cu Google Drive, fișierele ajung dimineața în sesiunea
+  de lucru fără să le muți.
 
 Dimineața aduci fișierele `lot-*.json` (sau blocurile JSON din conversație) în sesiunea de lucru,
 unde sunt scanate și încărcate în panoul Radar BNI.
@@ -48,19 +51,23 @@ Colectarea din BNI Connect se oprește la 100 de membri, ca să nu riscați cont
 aduna faptele pe care sesiunea din cloud nu le vede: Google Maps complet, rețelele firmei și Meta Ad
 Library. Adăugați în prompt, după secțiunea „La final”, blocul de mai jos. Pentru calculator: Chrome
 logat și în Google și în Facebook (contul vostru; promptul se oprește la orice avertisment Meta).
+Instagram cere logare chiar și pentru paginile publice, așa că promptul nu-l deschide: ia doar numărul de
+urmăritori, unde se vede în Ad Library.
 
 ```text
 ## B. După colectare: fapte publice pentru membrii colectați (în afara BNI Connect)
 Iei membrii colectați, fără concurenți, întâi clienții din auto, sănătate, frumusețe, imobiliare, construcții, turism, horeca, educație, fitness și evenimente.
 Ritm: 20–40 de secunde între căutările pe Google; 40–90 de secunde între paginile de Facebook, Instagram și Ad Library și cel mult 150 de pagini Meta pe noapte. La orice „mergi prea repede”, verificare de securitate sau cerere de login pe Facebook te oprești din tot ce ține de Meta; la un captcha pe Google te oprești din Google. Nu accepți cookie-uri: „Respinge tot”.
 La fiecare membru:
-1. Google Maps, „firmă + oraș”, doar dacă fișa se potrivește clar: numele fișei, categoria, nota, numărul de recenzii, câte din ultimele 10 au răspuns, dacă are program, site-ul sau linkul de programare din fișă, linkul fișei.
-2. Facebook, Instagram, TikTok, doar paginile firmei: urmăritori, data ultimei postări, postări în ultimele 30 de zile, video în ultimele 90.
-3. Meta Ad Library (România, toate reclamele, pagina firmei): reclame active, de când rulează cea mai veche, formatele, domeniul scris sub reclamele care trimit pe un site și câte trimit acolo. Nu dai click pe reclamă.
+1. Google Maps, „firmă + oraș”, doar dacă fișa se potrivește clar: numele fișei, categoria, nota, numărul de recenzii, câte din ultimele 5 au răspuns (fără cont, Maps arată doar 5), dacă are program, site-ul sau linkul de programare din fișă, linkul fișei. O fișă din alt oraș decât firma nu se ia: "gasit": false și o notezi în observații.
+2. Facebook și TikTok, doar paginile firmei: urmăritori, data ultimei postări, postări în ultimele 30 de zile, video în ultimele 90; dacă feedul nu se încarcă până la 90 de zile, "video_90z_minim": true. Nu deschizi instagram.com (cere logare): de pe Instagram iei doar urmăritorii, dacă se văd în Ad Library.
+3. Meta Ad Library (România, toate reclamele, pagina firmei): reclame active, de când rulează cea mai veche, formatele, ce scrie exact sub reclame (un domeniu, „FB.ME” sau nimic), câte reclame trimit în fiecare loc și ce butoane au. Nu dai click pe reclamă.
 Salvezi câte 10 membri în fapte-AAAA-LL-ZZ-01.json, -02…, fiecare:
-{"bni_id":"","la":"AAAA-LL-ZZ","google":{"gasit":true,"nume_fisa":"","categorie":"","link":"","rating":null,"recenzii":null,"raspunsuri_din_ultimele_10":null,"program":null,"site_fisa":""},"site_gasit":"","social":{"facebook":{"link":"","urmaritori":null,"ultima_postare":"AAAA-LL-ZZ","postari_30z":null,"video_90z":null},"instagram":{},"tiktok":{}},"ads":{"verificat":true,"active":null,"cea_mai_veche":"AAAA-LL-ZZ","formate":[],"destinatii":[{"domeniu":"","reclame":null}],"formular_meta":null,"whatsapp_messenger":null},"neverificat":[],"observatii":""}
+{"bni_id":"","la":"AAAA-LL-ZZ","google":{"gasit":true,"nume_fisa":"","categorie":"","link":"","rating":null,"recenzii":null,"raspunsuri_din_ultimele_5":null,"program":null,"site_fisa":""},"site_gasit":"","social":{"facebook":{"link":"","urmaritori":null,"ultima_postare":"AAAA-LL-ZZ","postari_30z":null,"video_90z":null,"video_90z_minim":false},"instagram":{"link":"","urmaritori":null},"tiktok":{}},"ads":{"verificat":true,"active":null,"cea_mai_veche":"AAAA-LL-ZZ","formate":[],"destinatii":[{"sub_reclama":"","reclame":null,"butoane":[]}],"formular_meta":null,"whatsapp_messenger":null},"neverificat":[],"observatii":""}
 ```
 
 Dimineața, fișierele `fapte-*.json` intră în bază la importul de mai sus: nota și recenziile în
 `google`, reclamele în `reclame_active` și în semnale (`sursa` `google`, `social` sau `ads`), iar
-`site_gasit` în `site` dacă profilul n-avea unul.
+`site_gasit` în `site` dacă profilul n-avea unul. Reclamele cu „FB.ME” sau fără nimic sub ele rămân pe
+Facebook: sunt reclame fără pagină de destinație (semnal pentru `funnel` și `reclame` în `nevoi.md`), iar
+lipsa pixelului de pe site nu se mai socotește pentru ele.

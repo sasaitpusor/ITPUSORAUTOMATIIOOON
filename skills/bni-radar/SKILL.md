@@ -200,7 +200,8 @@ Când lipește blocurile JSON sau aduce fișierele:
 5. fișierele `fapte-*.json` din varianta lungă a rulării de noapte le pui pe membrii lor: nota și recenziile
    în `google`, reclamele în `reclame_active`, iar fiecare constatare ca semnal cu sursa ei (`google`,
    `social`, `ads`). Ce scrie „neverificat” rămâne neverificat. Domeniile de sub reclame sunt destinațiile
-   pentru `scripts/funnel.mjs`.
+   pentru `scripts/funnel.mjs`; reclamele cu „FB.ME” sau fără nimic sub ele rămân pe Facebook, deci nu
+   au pagină de destinație, iar pixelul site-ului nu se judecă pentru ele.
 
 Fișierele cu date despre membri nu intră în git: țin-le în `content/exports/`, care e ignorat.
 
