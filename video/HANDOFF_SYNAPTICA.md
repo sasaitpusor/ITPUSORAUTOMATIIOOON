@@ -174,6 +174,18 @@ Encode pentru Remotion: `-c:v libx264 -crf 14 -g 15 -pix_fmt yuv420p -color_prim
   - `-ac 2` coboară fiecare canal cu 3 dB: folosește `pan=stereo|c0=c0|c1=c0`;
   - loudnorm „linear” cade pe modul dinamic și iese cu ~1 LU sub țintă.
 
+### 5.4 Serie animată „Drumuri de zi cu zi” (propunere, 19 dec.), neaprobată de client
+- **Pornire:** un reel de referință trimis de utilizator, cu o serie animată din imagini AI tip papercraft de pe un cont de Instagram. Numele contului nu se caută și nu se notează.
+- **Direcția completă:** `video/synaptica-anim/docs/Directie_serie_animata.md`. Conține conceptul, pilotul cadru cu cadru, vocea, etichetarea AI, conformitatea, poarta de lansare (site-ul), cele 24 de întrebări pentru client și anexele de producție.
+- **Pe scurt:**
+  - machetă de hârtie fără fețe, cu Mărgeaua (o bilă aurie, fără chip);
+  - narator AI bărbat;
+  - 10 episoade de cel mult 57 s, organic;
+  - 05–07 fără buton;
+  - 04 (brainmapping) are porți proprii.
+- **Nimic generat încă.** Testul de stil (~820 de credite pentru 4 imagini, după estimarea din 19 dec.) și testul de voce (~1.000–3.000 de credite, calculul nostru) cer acordul utilizatorului.
+- **Episodul 02 e „Același drum”**, nu „Ochelarii de pe nas” sau „Pe pilot automat”. Motivul e în doc, §3.
+
 ## 6. Reconstruirea asset-urilor VSL într-o sesiune nouă (nu sunt în repo)
 
 1. **Sursa VSL:** Drive ID `1nNdJDe2DwaCASx_4l-6sz3TWM_pP4k3L` („Vsl synaptica tăiat”, 1920×1078, HDR HLG, 250,57 s). Descarcă → tone-mapping (secțiunea 4) → `scale=1920:1080` → `vsl.mp4` SDR (7517 cadre).
