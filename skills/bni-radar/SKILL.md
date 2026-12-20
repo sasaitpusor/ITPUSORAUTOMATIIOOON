@@ -207,6 +207,8 @@ Când lipește blocurile JSON sau aduce fișierele:
    „WWW.…” sau cu majuscule sunt tot domenii. `"ads": {"verificat": false}` înseamnă că Ad Library nu a
    fost deschis: nu pui „fără reclame” și nu dai semnal din lipsa lor. `"gasit": null` la Google la fel.
    `judet` și `oras` le scrii cu ș și ț cu virgulă, oricum au venit, ca filtrele din panou să-i prindă.
+   `teme_recenzii`, `raspunde_de_obicei` și `angajari` dau semnale după `nevoi.md`; `noutati` merge în
+   `motiv`. `"angajari": {"cautat": false}` nu înseamnă că nu angajează.
    Un fișier de reverificare (`fapte-*-reverificare.json`) înlocuiește reclamele vechi ale membrului doar
    unde a fost citit; ce scrie în `fata_de_inainte` merge în corecțiile auditului, dacă membrul are unul.
 

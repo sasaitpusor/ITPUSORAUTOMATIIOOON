@@ -24,6 +24,11 @@ un semnal cu `sursa` unde ai încercat și textul începând cu „neverificat: 
 - Are formular simplu de contact, fără confirmare sau pas următor: semnal.
 - În profilul BNI vorbește de clienți noi, fidelizare, timp pierdut, organizare, programări: semnal.
 - Are mai multe locații sau o echipă mare (mai multe cereri de gestionat): semnal.
+- În recenziile Google, clienții se plâng că nu răspund la telefon sau la mesaje, că e greu de programat
+  sau că au așteptat o ofertă (`google.teme_recenzii.plangeri`): semnal, cu `sursa` `google`.
+- Pagina de Facebook arată că răspunde de obicei într-o zi sau mai rar (`raspunde_de_obicei`): semnal.
+- Angajează pe posturi care preiau cereri și programări (recepție, call center, vânzări, asistent):
+  semnal.
 - Are deja programare online integrată, chat sau aplicație proprie: scazi un nivel.
 
 ### `funnel` (funnel, landing page, site)
@@ -73,6 +78,13 @@ povești, răspunsuri la comentarii.
 - Comentarii și mesaje publice fără răspuns: semnal.
 - Postează des, dar doar oferte, fără nimic despre oameni, rezultate sau culise: semnal.
 - Postează regulat, cu video și răspunde la comentarii: 0–1.
+
+### Momentul (nu schimbă scorul)
+
+Noutățile din postări (`noutati`: o locație nouă, un serviciu nou, o aniversare) și angajările arată de ce
+merită scris acum. Nu urcă niciun nivel: le pui în `motiv` și pot deschide mesajul („am văzut că ați
+deschis a doua locație”). Ce laudă clienții în recenzii (`teme_recenzii.laude`) e materie pentru ideile de
+video și de reclame din audit. Din recenzii nu citezi niciodată nume.
 
 ## Rolul
 
