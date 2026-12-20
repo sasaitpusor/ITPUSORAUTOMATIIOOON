@@ -91,6 +91,7 @@ Verificarea scripturilor (lege, știință, limbă) a schimbat:
 
 1. „Data trecută: …” vine după ce se ridică capacul, pe placa-master, nu înainte. Așa, hook-ul trece direct în capac, iar recapitularea stă pe machetă, unde se desenează drumul de data trecută. Am actualizat Anexa G.
 2. Detaliul ascuns stă într-un cadru larg, dar nu în cadrul pilonului (02: L9; 03: R). Cadrul cu „Nu ține doar de voință.” rămâne fără nimic de căutat. În 01, pantofii stăteau în cadrul pilonului; acolo rămâne cum a fost aprobat.
+3. Luna ascunsă din 03 trimite discret la episodul despre somn, într-un episod cu sting și buton. Clientul a ales pe 21 decembrie 2026 să rămână. Descrierea din 03 spune „un obiect dintr-un episod viitor”, nu „din episodul următor”.
 
 ## 6. Voce, imagini, cost
 
