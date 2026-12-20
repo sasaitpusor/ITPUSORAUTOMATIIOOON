@@ -1,6 +1,6 @@
 # Episodul 01 · pachet de publicare
 
-Ciornă pentru verificarea clinicii, 20 decembrie 2026. Se publică doar după aprobarea ei și după poarta de lansare (§8 din documentul de direcție).
+Ciornă pentru verificarea clinicii, 20 decembrie 2026. Clipul de verificat e v3 (hook-ul A), aprobat de client în aceeași zi. Se publică doar după aprobarea ei și după poarta de lansare (§8 din documentul de direcție).
 
 ## 1. Descrierea (aceeași pe Instagram și Facebook)
 
