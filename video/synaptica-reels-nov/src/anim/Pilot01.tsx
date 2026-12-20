@@ -5,11 +5,14 @@
 //  - sting: plain navy card instead of the clinic footage, as the doc asks until Rebeca's consent for an AI-voiced
 //    series is confirmed (the fixed sting take also runs ~4.1 s, over the 3.2 s footage limit);
 //  - no SFX yet; the EU AI pictogram is a provisional stand-in; the URL on the end card waits for the launch gate.
+// Interaction layer (research report „Serii animate și engagement pentru clinici”, approved 20 Dec 2026): a silent
+// dedication card after L12 (the sharing gesture without an ask) and the Episode 02 shoes hidden on the right-hand tip
+// of the model, seen only in the wide pillar shot (next-day Story quiz). Nothing asks for likes, comments or shares.
 // Assets: public/anim_test/ (M1, book, lid) and public/anim_pilot/ (cut-outs), both gitignored.
 import React from 'react';
 import { AbsoluteFill, Easing, Img, staticFile } from 'remotion';
 import { B, H, W } from '../brand';
-import { GoldBar, Subtitles, Word, display, label, mix, p, useFonts, useT } from '../lib';
+import { GoldBar, Subtitles, Word, display, label, lin, mix, p, useFonts, useT } from '../lib';
 import TIMING from './pilot01_timing.json';
 
 const sine = Easing.inOut(Easing.sin);
@@ -35,6 +38,7 @@ const LID_UP = W1 + 1.2, M_IN = W1 + 1.5;                  // lid lifts, the mod
 const C4 = st('L3'), C5 = st('L4'), C6 = st('L5'), C7 = st('L6'), C8 = st('L7'), C9 = st('L8'), C10 = st('L9');
 const C11 = wd('L9', 'merge'), C12 = st('L10'), Q = en('L10') + 0.05, C14 = st('L12'), C15 = st('L13'), C16 = st('L14');
 const LID_DOWN = C16 + 1.25;
+const DED = en('L12');                                     // dedication card: the quote fades under „tuturor.”, then a silent beat
 const CHIP1 = wd('L4', 'Mărgeaua'), PUSH5 = wd('L4', 'un'), SIDE_AT = wd('L5', 'intersecții');
 const CIRC = [wd('L6', 'mesaj'), wd('L6', 'notificare'), wd('L6', 'gând')];
 const UP8 = wd('L7', 'Mărgeaua'), CHIP2 = wd('L10', 'bătut'), LIFT = wd('L13', 'același') - 0.1;
@@ -89,6 +93,19 @@ const PROPS = [
   { src: 'anim_pilot/calendar.png', x: 400, y: 1366, w: 80, h: 82 },
 ];
 const TISSUE: Pt = [348, 1286];                             // the tissue-covered place on the left (teaser)
+// hidden detail: the Episode 02 shoes, small, on the white tip of the right-hand peninsula (on screen only in the
+// whole-plate pillar shot); they leave during the cut to the teaser, where the same shoes are revealed under the tissue
+const SHOES = { w: 44, h: 52 };                            // one size for both placements (the same pair)
+const HIDDEN_SHOES = { x: 954, y: 903, ...SHOES };
+const TEASER_SHOES = { x: TISSUE[0] + 0.25, y: TISSUE[1] + 4, ...SHOES };
+/** The shoes cut-out with its soft contact shadow, centred on (x, y) in plate px. */
+const Shoes: React.FC<{ x: number; y: number; w: number; h: number; o: number }> = ({ x, y, w, h, o }) => (
+  <>
+    <div style={{ position: 'absolute', left: x - w * 0.48, top: y + h * 0.17, width: w * 1.07, height: h * 0.37, borderRadius: '50%',
+      background: 'radial-gradient(closest-side, rgba(59,54,49,0.30), rgba(59,54,49,0))', opacity: o }} />
+    <Img src={staticFile('anim_pilot/shoes.png')} style={{ position: 'absolute', left: x - w / 2, top: y - h / 2, width: w, height: h, opacity: o }} />
+  </>
+);
 
 // ─── camera: anchor A (image) lands on screen point C at scale s ─────────────────
 type Cam = { ax: number; ay: number; cx: number; cy: number; s: number };
@@ -130,7 +147,9 @@ const cam13 = (t: number, punchAt: number): Cam => {
   const c = camMix(cam12(Q), FULLP, p(t, Q, Q + 1.0, sine));
   return { ...c, s: c.s * (1 + 0.04 * p(t, punchAt, punchAt + 0.3)) };   // the one punch-in, on „voință”
 };
-const cam14 = (t: number): Cam => ({ ax: 548, ay: 1292, cx: 540, cy: 1080, s: 1.95 * (1 + 0.02 * p(t, C14, C15, sine)) });
+// cam14 spans the silent dedication beat: a constant-speed push (≤ 1.04) plus a slow drift toward the tissue place, so
+// the frame never settles into a freeze before the teaser
+const cam14 = (t: number): Cam => ({ ax: 548 - 12 * lin(t, DED, C15 + 0.3), ay: 1292, cx: 540, cy: 1080, s: 1.95 * (1 + 0.035 * lin(t, C14, C15 + 0.3)) });
 const cam15 = (t: number): Cam => ({ ax: TISSUE[0] + 2, ay: TISSUE[1] + 2, cx: 540, cy: 1130, s: 2.1 * (1 + 0.02 * p(t, C15, C16, sine)) });
 const cam16 = (t: number): Cam => ({ ...FULLP, s: FULLP.s * mix(1, 0.96, p(t, C16, C16 + 1.3, sine)) });   // the hinge
 
@@ -219,13 +238,29 @@ const Hud: React.FC<{ t: number }> = ({ t }) => {
 };
 
 const QuoteCard: React.FC<{ t: number; text: string }> = ({ t, text }) => {
-  const i = p(t, Q, Q + 0.35), o = p(t, C15 - 0.3, C15);
+  const i = p(t, Q, Q + 0.35), o = p(t, DED - 0.3, DED);
   if (i <= 0 || o >= 1) return null;
   return (
     <div style={{ position: 'absolute', left: B.x.left, top: 352, background: B.c.navy, borderRadius: B.r.card, padding: '26px 40px 34px',
       opacity: Math.min(i, 1 - o), transform: `translateY(${(1 - i) * 24}px)` }}>
       <GoldBar />
       <div style={{ ...display(64), fontWeight: 600, fontVariationSettings: B.f.text, marginTop: 18, whiteSpace: 'nowrap' }}>{text}</div>
+    </div>
+  );
+};
+
+/** Dedication, no voice: names who the episode is for without asking anyone to send it. Same slot as the quote and
+ *  teaser cards, Fraunces regular (the pillar stays the only semibold line). */
+export const DEDICATION = ['Pentru cine a citit și el', 'de trei ori același paragraf.'];
+const DedicationCard: React.FC<{ t: number }> = ({ t }) => {
+  const i = p(t, DED, DED + 0.35), o = p(t, C15 - 0.3, C15);
+  if (i <= 0 || o >= 1) return null;
+  return (
+    <div style={{ position: 'absolute', left: B.x.left, top: 352, background: B.c.navy, borderRadius: B.r.card, padding: '26px 40px 34px',
+      opacity: Math.min(i, 1 - o), transform: `translateY(${(1 - i) * 24}px)` }}>
+      <GoldBar />
+      <div style={{ ...display(54), fontVariationSettings: B.f.text, lineHeight: 1.18, marginTop: 18, whiteSpace: 'nowrap' }}>
+        {DEDICATION[0]}<br />{DEDICATION[1]}</div>
     </div>
   );
 };
@@ -400,12 +435,11 @@ const ModelView: React.FC<{ t: number; L: Layer; chips: boolean }> = ({ t, L, ch
               transform={`rotate(-90 ${PROPS[j].x + par} ${PROPS[j].y})`} />
           ))}
         </svg>
+        {/* hidden pair: fades in only as the pull-back settles (never seen right of x 944), leaves during the cut to the teaser */}
+        {t > Q + 0.6 && t < C15 + 0.3 && <Shoes {...HIDDEN_SHOES} o={Math.min(p(t, Q + 0.6, Q + 1.0, sine), 1 - p(t, C15, C15 + 0.3))} />}
         {t >= C15 && (
           <>
-            <div style={{ position: 'absolute', left: TISSUE[0] - 24, top: TISSUE[1] + 14, width: 54, height: 22, borderRadius: '50%',
-              background: 'radial-gradient(closest-side, rgba(59,54,49,0.30), rgba(59,54,49,0))', opacity: p(t, LIFT, LIFT + 0.15) }} />
-            <Img src={staticFile('anim_pilot/shoes.png')} style={{ position: 'absolute', left: TISSUE[0] - 25, top: TISSUE[1] - 26, width: 50.5, height: 60,
-              opacity: p(t, LIFT, LIFT + 0.15) }} />
+            <Shoes {...TEASER_SHOES} o={p(t, LIFT, LIFT + 0.15)} />
             <Img src={staticFile('anim_pilot/tissue.png')} style={{ position: 'absolute', left: TISSUE[0] - 70 - 14 * px * lift, top: TISSUE[1] - 56 - 19 * px * lift,
               width: 140, height: 112, opacity: tissueIn * mix(1, 0.4, lift) }} />
           </>
@@ -470,8 +504,16 @@ export const EndCardSeries: React.FC<{ s: number; cta: string; url: string; addr
   if (t < s) return null;
   const wipe = p(t, s, s + 0.36);
   const e = (dl: number): React.CSSProperties => { const k = p(t, s + dl, s + dl + 0.45); return { opacity: k, transform: `translateY(${(1 - k) * 16}px)` }; };
+  const edge = (1 - wipe) * H;                              // curtain top, on screen
+  const aiRow = (ink: string) => (
+    <div style={{ position: 'absolute', left: 0, width: W, top: 1370, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 16 }}>
+      <AiIcon size={40} color={ink} />
+      <span style={{ fontFamily: B.f.sans, fontWeight: 600, fontSize: 28, color: ink }}>{aiLine}</span>
+    </div>
+  );
   return (
-    <AbsoluteFill style={{ background: B.c.cream, transform: `translateY(${(1 - wipe) * H}px)` }}>
+    <>
+    <AbsoluteFill style={{ background: B.c.cream, transform: `translateY(${edge}px)` }}>
       <Img src={staticFile('logo_full.png')} style={{ position: 'absolute', left: (W - 520) / 2, top: 470, width: 520, height: 'auto', ...e(0.3) }} />
       <div style={{ position: 'absolute', left: 0, width: W, top: 770, display: 'flex', justifyContent: 'center', ...e(0.5) }}>
         <div style={{ padding: '26px 60px', borderRadius: 999, background: B.c.terracotta, fontFamily: B.f.sans, fontWeight: 600,
@@ -483,11 +525,13 @@ export const EndCardSeries: React.FC<{ s: number; cta: string; url: string; addr
       </div>
       <div style={{ position: 'absolute', left: 136, width: 808, top: 1150, textAlign: 'center', fontFamily: B.f.sans, fontSize: 28, lineHeight: 1.45,
         color: B.c.charcoal, textWrap: 'balance', ...e(0.9) } as React.CSSProperties}>{rule}</div>
-      <div style={{ position: 'absolute', left: 0, width: W, top: 1370, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 16, ...e(1.1) }}>
-        <AiIcon size={40} color={B.c.charcoal} />
-        <span style={{ fontFamily: B.f.sans, fontWeight: 600, fontSize: 28, color: B.c.charcoal }}>{aiLine}</span>
-      </div>
     </AbsoluteFill>
+    {/* AI line pinned at full opacity from the curtain's first frame: cream over the navy sting above the curtain edge,
+        charcoal on the curtain below it. The edge passes this row before it covers the sting's own AI row, so a
+        disclosure is on screen at every frame of the hand-off. */}
+    <AbsoluteFill style={{ clipPath: `inset(0 0 ${H - edge}px 0)` }}>{aiRow(B.c.cream)}</AbsoluteFill>
+    <AbsoluteFill style={{ clipPath: `inset(${edge}px 0 0 0)` }}>{aiRow(B.c.charcoal)}</AbsoluteFill>
+    </>
   );
 };
 
@@ -509,7 +553,7 @@ const PHRASES: Word[][] = [
   phrase('L8', 0),
   phrase('L9', 0, 4, [3]), phrase('L9', 4),
   phrase('L10', 0, undefined, [], Q),
-  phrase('L12', 0, undefined, [], C15),
+  phrase('L12', 0, undefined, [], DED),
   phrase('L14', 0),
   phrase('STING', 0, 1), phrase('STING', 1, 3), phrase('STING', 3, undefined, [], CARD, true),
 ];
@@ -539,6 +583,7 @@ export const Pilot01: React.FC<{ variant?: 'prudent' | 'categoric' }> = ({ varia
       <HookCard t={t} />
       <Hud t={t} />
       <QuoteCard t={t} text={quote} />
+      <DedicationCard t={t} />
       <TeaserCard t={t} />
       <Subtitles phrases={PHRASES} hideFrom={CARD} bg="rgba(14,29,51,0.85)" dim={0.6} />
       <EndCardSeries s={CARD} cta="Detalii și programări" url="synaptica-cluj.ro" address="Str. Robert Koch nr. 7, Cluj-Napoca"
