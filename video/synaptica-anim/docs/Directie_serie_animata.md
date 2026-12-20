@@ -93,7 +93,7 @@ Pornește de la reel-ul trimis ca referință: o serie animată din imagini AI, 
 
 | # | Titlu | Situația / ideea | Final |
 |---|---|---|---|
-| 01 | Același paragraf, de trei ori | Atenția e un drum cu multe intersecții (mesaj, notificare, gând la mâine). Obiceiul bătătorește drumul. „Nu e lipsă de voință.” | cu buton |
+| 01 | Același paragraf, de trei ori | Atenția e un drum cu multe intersecții (mesaj, notificare, gând la mâine). Obiceiul bătătorește drumul. „Nu ține doar de voință.” | cu buton |
 | 02 | Același drum | „Același drum, în fiecare zi. Și nici nu-l mai observăm.” Traseele repetate devin drumuri pe care mergem fără să le mai vedem, iar atenția pleacă în altă parte. | cu buton |
 | 03 | O zi pe scaun | Corpul stă, creierul lucrează. Deciziile mici se adună, iar atenția are o limită. | cu buton |
 | 04 | Ce arată brainmapping-ul și ce nu arată | Episodul care construiește încredere, după articolele din presă din decembrie. Macheta apare doar la început. Restul se face pe filmare reală nouă (doar mâini și un raport-model; casca iSyncMe, aparatura și logo-urile nu apar), cu „nu are rol de diagnostic”. Se publică doar după răspunsurile la întrebările 8 și 12–14 din §11 și după aprobarea Rebecăi și a unui jurist. | cu buton, 6 s |
@@ -121,7 +121,7 @@ Episodul 02 l-am schimbat de două ori față de analiză. „Ochelarii de pe na
 | 22,4–25,4 | Și luăm paragraful de la capăt. | Înapoi la carte: sublinierea se șterge și se redesenează de la început (zâmbetul episodului). |
 | 25,4–29,6 | Mărgeaua are un obicei: merge pe unde a mai mers. | Mărgeaua mai face același drum de câteva ori și lasă o urmă punctată. E refrenul seriei. |
 | 29,6–32,0 | Iar drumul bătut se lărgește. | Urma devine o linie de creion care se îngroașă, cu eticheta „DRUM BĂTĂTORIT”. Nu e aurie: e un obicei, nu un rezultat. |
-| 32,0–34,1 | Nu e lipsă de voință. | Camera se retrage până se vede toată macheta. Apare cardul-citat și singurul punch-in din episod. |
+| 32,0–34,1 | Nu ține doar de voință. | Camera se retrage până se vede toată macheta. Apare cardul-citat și singurul punch-in din episod. |
 | 34,1–36,2 | Ni se întâmplă tuturor. | Răscrucea cu toate obiectele, iar Mărgeaua așteaptă. |
 | 36,2–38,8 | Urmează: același drum. | Foița de mătase se ridică de pe un loc nou și lasă să se vadă o pereche de pantofi de hârtie. Se umple punctul 01 din cele 10. |
 | 38,8–41,7 | Macheta e doar o metaforă. | Capacul se închide peste machetă: aici se desparte metafora de realitate. Eticheta de sus rămâne până intră eticheta filmării, ca vocea AI să aibă mereu mențiunea pe ecran. |
@@ -130,7 +130,7 @@ Episodul 02 l-am schimbat de două ori față de analiză. „Ochelarii de pe na
 
 Detaliile complete (text pe ecran, mișcare, prompturi de imagine) sunt în Anexa A.
 
-**Opțiune mai prudentă pentru fraza-pilon:** „Nu ține doar de voință.” (același ritm). „Nu e lipsă de voință.” e pilonul 1 din manual și singura afirmație categorică din pilot.
+**Fraza-pilon, decisă pe 20 decembrie 2026:** „Nu ține doar de voință.”, varianta prudentă, cu același ritm (8 silabe). Formularea din manual, „Nu e lipsă de voință.” (pilonul 1), era singura afirmație categorică din pilot. După declarația Asociației Psihologilor din România din 17 decembrie 2026, o afirmație categorică e mai greu de susținut (vezi raportul „Serii animate și engagement pentru clinici”). Varianta categorică rămâne doar ca arhivă, în compoziția Pilot01Categoric.
 
 ## 5. Descrierea pilotului (Instagram + Facebook)
 
@@ -141,7 +141,7 @@ Același paragraf, de trei ori, și tot nu știm ce scria. Astfel de momente pot
 
 În „Drumuri de zi cu zi”, atenția seamănă cu un drum. Pe el trece Mărgeaua, un punct mic de aur. Mesajele, notificările și gândurile la ziua de mâine sunt intersecții la care Mărgeaua o ia o clipă pe alt drum. Mărgeaua are un obicei: merge pe unde a mai mers. Iar drumul bătut se lărgește.
 
-Nu e lipsă de voință. Ni se întâmplă tuturor.
+Nu ține doar de voință. Ni se întâmplă tuturor.
 
 Episodul următor: „Același drum”.
 
@@ -231,7 +231,7 @@ Contul ElevenLabs are 1.500.000 de credite pe lună, iar pe 19 decembrie erau fo
 12. Ne puteți da un raport-model de brainmapping, exact în formatul pe care îl primesc clienții: de preferat al unui membru al echipei, cu acordul lui scris, sau un exemplu demonstrativ de la producătorul software-ului? Dacă e raportul unui client, ne trebuie acordul lui scris pentru acest scop, iar raportul nu apare pe ecran. Episodul 04 („Ce arată brainmapping-ul și ce nu arată”) se scrie după el și îl aprobă Rebeca și un jurist înainte de producție.
 13. Cine face înregistrarea EEG la brainmapping și cine o interpretează, cu ce pregătire sau autorizare? Avem nevoie de răspuns înainte ca episodul 04 să spună că brainmapping-ul „înregistrează activitatea electrică a creierului”.
 14. Rezultatul brainmapping-ului schimbă ceva în ședințele de neurofeedback NeurOptimal? Dacă nu, episoadele nu leagă cele două servicii (fără „apoi”, fără „pornind de la rezultat”).
-15. „Nu e lipsă de voință.” (pilonul 1 din manual) rămâne așa în pilot, sau preferați varianta mai prudentă, cu același ritm, „Nu ține doar de voință.”?
+15. „Nu e lipsă de voință.” (pilonul 1 din manual) rămâne așa în pilot, sau preferați varianta mai prudentă, cu același ritm, „Nu ține doar de voință.”? **Răspuns (20 decembrie 2026): varianta prudentă, „Nu ține doar de voință.”**
 16. Ritmul: un episod pe săptămână, un sezon de 10, alternând cu reel-urile Rebecăi? În ce zi și de la ce dată (propunem după sărbători, după poarta de lansare)?
 17. Cine verifică științific fiecare script: Rebeca sau altcineva din echipă?
 18. Cine aprobă scriptul împreună cu tabelul de cadre și cine aprobă finalul?
@@ -334,8 +334,8 @@ Contul ElevenLabs are 1.500.000 de credite pe lună, iar pe 19 decembrie erau fo
 
 ### Cadrul 13 · 32,0–34,1 s
 
-- **Voce:** Nu e lipsă de voință.
-- **Text pe ecran:** Card-citat bleumarin cu bara aurie, sub HUD: „Nu e lipsă de voință.” (Fraunces Semibold, crem). Subtitrarea e ascunsă pe această frază. Ritm: 8 silabe. E pilonul 1 din manual, păstrat ca linie de brand acceptată și singura afirmație categorică din pilot; varianta prudentă, cu același ritm, e „Nu ține doar de voință.” (pe card și în descriere).
+- **Voce:** Nu ține doar de voință.
+- **Text pe ecran:** Card-citat bleumarin cu bara aurie, sub HUD: „Nu ține doar de voință.” (Fraunces Semibold, crem). Subtitrarea e ascunsă pe această frază. Ritm: 8 silabe. E varianta prudentă a pilonului 1 din manual („Nu e lipsă de voință.”), aleasă pe 20 decembrie 2026; aceeași frază apare pe card și în descriere.
 - **Mișcare și sunet:** Pull-back MasterCam de la crop-ul ramurii la placa întreagă, 32,0–33,0 s, cu Easing.inOut(sin). Cardul intră cu fade + slide de 24 px în 350 ms, la 32,0 s. Pe „voință” (~33,3 s), după ce camera s-a oprit: punch-in discret 1,00→1,04 în 300 ms, ease-out, singurul din episod.
 - **Imagine (prompt, în engleză):** NO NEW GENERATION: the full M1 master plate, uncropped, with the lines drawn so far: one dark-gold main road and the charcoal pencil side roads.
 
@@ -432,7 +432,7 @@ Tot textul se compune în Remotion, cu Fraunces și Inter și cu ș/ț cu virgul
 - Subtitrările arată forma scrisă (Synaptica, neurofeedback), nu pe cea trimisă la TTS.
 - Se ascund sub citat, pe capacul mut și sub cardul de teaser.
 5. Etichete (LabelChip): 1–3 cuvinte („MĂRGEAUA”, „DRUM BĂTĂTORIT”), câte una pe ecran. Nu numesc locuri ale machetei și nu conțin funcții ale creierului.
-6. Citatul-pilon: card bleumarin sub HUD, cu o singură propoziție în Fraunces Semibold („Nu e lipsă de voință.”).
+6. Citatul-pilon: card bleumarin sub HUD, cu o singură propoziție în Fraunces Semibold („Nu ține doar de voință.”).
 7. Inserturile cu unde (doar în 04 și 09): „Unde stilizate, reprezentare ilustrativă · voce generată cu AI” (Inter Semibold 26 px). În 04, cât timp vocea vorbește despre brainmapping, apare și „Brainmapping-ul de la Synaptica nu are rol de diagnostic.” (cu opțiunea „eeg”: „Evaluarea EEG de la Synaptica nu are rol de diagnostic.”), până când clientul aprobă disclaimerul extins.
 8. Filmarea reală (sting-ul): ClinicPill bleumarin pe două rânduri, cu text crem la opacitate plină: „Synaptica · Cluj-Napoca” și „Filmare reală · voce generată cu AI”. Nimic nu stă peste mâini.
 9. Teaser (înaintea balamalei): card bleumarin cu SeriesTrack (10 puncte; cel curent plin, iar linia spre următorul se desenează), „EPISODUL URMĂTOR · 02” și titlul în Fraunces. HUD-ul rămâne deasupra. Replica rostită, cu tot cu „Urmează:”, are cel mult 10 silabe (titlul, cel mult 7); un titlu mai lung stă doar pe card (de exemplu, pentru 07: „Urmează: gândurile de seară.”). În 03, cardul spune „EPISODUL URMĂTOR · 04” și „Fără machetă”, nu titlul despre brainmapping. În 04, după partea despre serviciu: „EPISODUL URMĂTOR · 05” și „Înapoi la machetă”.
@@ -564,7 +564,7 @@ Dacă clientul vrea totuși text liber, întrebarea devine „Ce situație de zi
 | 4,5–6,1 s | CreamWipe, apoi capacul cutiei cu „Drumuri de zi cu zi”, fără voce (1,6 s în pilot, 1,2 s de la episodul 02). Capacul se ridică și dezvăluie macheta. |
 | 6,1–25,4 s | Mecanismul spus prin metaforă (drumul curent auriu, Mărgeaua, intersecțiile ca linii de creion), pe crop-uri din placa-master și obiecte decupate. O idee pe cadru; adnotările se desenează. Callback la obiectul din hook. |
 | 25,4–32,0 s | Refrenul („Mărgeaua are un obicei: merge pe unde a mai mers.”) și drumul bătătorit („Iar drumul bătut se lărgește.”): pe ramura obișnuinței, urma punctată devine o linie continuă în cărbune cald, care se îngroașă o singură dată. Un obicei, nu un rezultat, și niciodată în auriu. |
-| 32,0–36,2 s | Pilonul, ca ultim rând al metaforei: pull-back la placa întreagă, cardul-citat („Nu e lipsă de voință.”) și singurul punch-in din episod. Urmează o propoziție care universalizează („Ni se întâmplă tuturor.”), pe un alt cadru. |
+| 32,0–36,2 s | Pilonul, ca ultim rând al metaforei: pull-back la placa întreagă, cardul-citat („Nu ține doar de voință.”) și singurul punch-in din episod. Urmează o propoziție care universalizează („Ni se întâmplă tuturor.”), pe un alt cadru. |
 | 36,2–38,8 s | Teaser calm, înaintea balamalei, cu HUD-ul încă pe ecran: foaia de mătase se ridică de pe locul următor, SeriesTrack-ul se umple, „Urmează: …” (cel mult 10 silabe rostite; un titlu mai lung stă doar pe card). Excepție: în 03, teaserul pentru 04 e un card bleumarin doar cu SeriesTrack („Urmează: fără machetă.”), fără foaie de mătase și fără vreun loc de pe machetă. |
 | 38,8–41,7 s | Balamaua: capacul se închide peste machetă. „Macheta e doar o metaforă.” HUD-ul iese. În ultimele 0,4 s ale cadrului începe deja vocea sting-ului (J-cut). În 04, balamaua e „Macheta e doar o metaforă, nu o măsurătoare.” și închide macheta imediat după hook. |
 | 41,7–44,9 s | Sting-ul „despre noi”, identic în fiecare episod și fără nicio legătură cu tema: 3,2 s de filmare reală (mâini și senzori), eticheta „Filmare reală · voce generată cu AI” și replica fixă „Synaptica: antrenament cerebral cu neurofeedback.”, începută cu 0,4 s mai devreme, sub capacul închis; pauza de după punct cade sub cortina cardului final. Fără brainmapping, fără „primul pas”, fără beneficiu și fără verbe de schimbare. Lipsește în 04, 05, 06 și 07: acolo, după balama (în 04, după partea despre serviciu și teaser), urmează direct cardul final. |
@@ -600,7 +600,7 @@ Dacă clientul vrea totuși text liber, întrebarea devine „Ce situație de zi
   Orice potrivire pică lotul până când e trecută manual pe o listă albă, cu motivul scris. Pentru că meniul fiecărei pagini pică poarta, varianta realistă e o pagină dedicată, curată, fără meniul site-ului, scrisă cu aceeași listă de cuvinte și pusă peste tot.
 - „Personalizat” nu apare lângă brainmapping și nici peste filmările cu senzorii NeurOptimal până când clientul nu arată concret ce se personalizează. Altfel ar fi o informație înșelătoare despre serviciu (Legea 363/2007, art. 6).
 - Limbaj: situațiile le spunem la persoana I plural („noi”). Nu folosim „tu” cu o stare și nu punem întrebări despre starea privitorului; hook-urile aprobate care sunt întrebări se rescriu ca enunțuri. Despre Synaptica, naratorul vorbește la persoana a treia, ca să nu pară angajat al clinicii. În voce și în textul de pe ecran nu apar: vindecă, tratează, terapie, diagnostic, boală, tulburare, anxietate, ADHD, insomnie, depresie, dependență, detox, stres, scanare, simptom, pacient, nici „clinică”, „garantat”, „definitiv” sau „miracol”. În episodul 02 nu apar nici „memorie”, nici „uităm”, nici „pilot automat”. Excepții, doar scrise pe ecran: regula de aur de pe cardul final și, în episodul 04, rândul „Brainmapping-ul de la Synaptica nu are rol de diagnostic.” (de confirmat cu clientul; precedent în VSL: „Exemplu ilustrativ, nu diagnostic”).
-- Fără înainte/după. Drumul bătătorit e același drum pe care tocmai a mers Mărgeaua, îngroșat o singură dată, continuu, pe aceeași placă, în cărbune cald și fără schimbare de culoare: un obicei, nu un rezultat. Drumurile episoadelor trecute redevin linii de creion, deci macheta nu „se aprinde” de-a lungul sezonului, iar episodul 10 nu arată o imagine aurie completă. Mărgeaua nu se transformă. Fără morph roșu→verde și fără contoare de rezultate. „Nu e lipsă de voință.” e singura afirmație categorică din pilot; o păstrăm ca pilonul 1 din manual și o notăm ca linie de brand acceptată, iar varianta prudentă „Nu ține doar de voință.” rămâne la alegerea clientului. Folosim doar cifre confirmate: 5 senzori, ~33 de minute, ~20 de ședințe cu nota „Numărul diferă de la o persoană la alta”, aproximativ 86 de miliarde de neuroni.
+- Fără înainte/după. Drumul bătătorit e același drum pe care tocmai a mers Mărgeaua, îngroșat o singură dată, continuu, pe aceeași placă, în cărbune cald și fără schimbare de culoare: un obicei, nu un rezultat. Drumurile episoadelor trecute redevin linii de creion, deci macheta nu „se aprinde” de-a lungul sezonului, iar episodul 10 nu arată o imagine aurie completă. Mărgeaua nu se transformă. Fără morph roșu→verde și fără contoare de rezultate. Fraza-pilon e varianta prudentă „Nu ține doar de voință.”, aleasă de client pe 20 decembrie 2026 în locul afirmației categorice din manual („Nu e lipsă de voință.”, pilonul 1). Folosim doar cifre confirmate: 5 senzori, ~33 de minute, ~20 de ședințe cu nota „Numărul diferă de la o persoană la alta”, aproximativ 86 de miliarde de neuroni.
 - Fără engagement bait. Nu cerem like, follow, share, tag sau comentarii, nu legăm povestea de voturi și nu oferim nimic în schimbul interacțiunii (regula Meta anti-spam). Participarea se face doar prin stickere native de Story, cu variante scrise de noi, iar niciun episod nu pomenește rezultatele unui sondaj.
 - Confidențialitate:
   - stickerul de sondaj are 2–3 situații de zi cu zi scrise de noi, fără text liber, și evită uitarea, ecranul și orice obicei apropiat de sănătate sau de dependențe;
