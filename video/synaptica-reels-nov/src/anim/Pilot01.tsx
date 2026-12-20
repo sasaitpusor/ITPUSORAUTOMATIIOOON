@@ -61,7 +61,7 @@ const SIDES: Pt[][] = [
 const UR_STOP = 0.72;                                      // the bead stops beside the envelope, not on it
 // shot 8 („La fiecare, Mărgeaua pleacă o clipă pe alt drum.”): one short detour toward each object in the order the voice
 // named them (envelope, bell, calendar leaf), each stopping beside its object, so the picture says „la fiecare” too
-const DETOUR_STOP = [0.6, 0.62, 0.42];
+const DETOUR_STOP = [0.6, 0.73, 0.42];
 
 /** Catmull-Rom through the points, sampled densely, with cumulative arc length. */
 const sample = (pts: Pt[], n = 24) => {
