@@ -192,7 +192,9 @@ Utilizatorul poate lucra și fără skill, cu prompturile din `docs/`: `bni-rada
 Când lipește blocurile JSON sau aduce fișierele:
 
 1. verifici fiecare membru: câmpurile din `baza.md`, scorul egal cu suma părților, nicio nevoie de nivel
-   2 fără semnal și niciun telefon, email sau adresă;
+   2 fără semnal și niciun telefon, email sau adresă. Cauți fiecare firmă și în
+   `content/exports/excluderi.json` și pe cei cu `staff_bni: true`: intră cu statusul din `baza.md`
+   („client” sau „nepotrivit”), nu primesc audit, propunere sau mesaj și îi spui utilizatorului;
 2. pentru faptele de audit, scrii tu rapoartele după `audit.md`;
 3. salvezi în bază cum scrie în `baza.md` și spui pe scurt ce ai importat și ce ai corectat;
 4. după o rulare peste noapte, citești și raportul ei: de ce s-a oprit și unde a rămas. Dacă s-a oprit la

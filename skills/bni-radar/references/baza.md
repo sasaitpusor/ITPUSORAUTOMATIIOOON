@@ -72,7 +72,11 @@ diacritice, cu cratime în loc de spații (de exemplu `bni-ana-pop-clinica-denta
 1. **La începutul rulării** citești ce există: `db_list` pe colecția `membri`, cu `limit` 1000, și
    treci prin toate paginile cu `cursor`. Păstrezi pentru fiecare id versiunea lui (`version`).
 2. **Membru nou** (id-ul nu e în bază): operația `set`, fără `ifVersion`, cu tot documentul, inclusiv
-   `status: "nou"` și `note: ""`.
+   `status: "nou"` și `note: ""`. Excepție: un membru exclus din outreach intră direct cu `status`
+   „client” (e deja client) sau „nepotrivit” (staff BNI, exclus de utilizator) și cu motivul în `note`.
+   Cine e exclus pe nume scrie în `content/exports/excluderi.json` (ignorat de git); membrii cu
+   `staff_bni: true` sunt „nepotrivit” cu `note` „Staff BNI (<rol>): fără outreach”, până spune
+   utilizatorul altfel. Echipa poate schimba statusul din panou.
 3. **Membru existent**: operația `merge`, cu `ifVersion` egal cu ultima versiune pe care o știi, și
    doar cu câmpurile analizei. Nu trimiți `status` și nici `note`: sunt ale echipei.
 4. Fiecare scriere întoarce versiunea nouă a documentului; o folosești la următoarea scriere pe
