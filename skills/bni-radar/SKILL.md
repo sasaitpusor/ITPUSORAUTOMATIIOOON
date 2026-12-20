@@ -201,7 +201,12 @@ Când lipește blocurile JSON sau aduce fișierele:
    în `google`, reclamele în `reclame_active`, iar fiecare constatare ca semnal cu sursa ei (`google`,
    `social`, `ads`). Ce scrie „neverificat” rămâne neverificat. Domeniile de sub reclame sunt destinațiile
    pentru `scripts/funnel.mjs`; reclamele cu „FB.ME” sau fără nimic sub ele rămân pe Facebook, deci nu
-   au pagină de destinație, iar pixelul site-ului nu se judecă pentru ele.
+   au pagină de destinație, iar pixelul site-ului nu se judecă pentru ele. Adresele scrise „HTTPS://…”,
+   „WWW.…” sau cu majuscule sunt tot domenii. `"ads": {"verificat": false}` înseamnă că Ad Library nu a
+   fost deschis: nu pui „fără reclame” și nu dai semnal din lipsa lor. `"gasit": null` la Google la fel.
+   `judet` și `oras` le scrii cu ș și ț cu virgulă, oricum au venit, ca filtrele din panou să-i prindă.
+   Un fișier de reverificare (`fapte-*-reverificare.json`) înlocuiește reclamele vechi ale membrului doar
+   unde a fost citit; ce scrie în `fata_de_inainte` merge în corecțiile auditului, dacă membrul are unul.
 
 Fișierele cu date despre membri nu intră în git: țin-le în `content/exports/`, care e ignorat.
 

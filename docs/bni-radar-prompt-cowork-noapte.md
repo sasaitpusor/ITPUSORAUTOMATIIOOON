@@ -23,10 +23,11 @@ SARI PESTE id-urile astea, sunt deja colectate: [lipește aici id-urile deja col
 
 ## Reguli
 1. Doar citești. Nu trimiți mesaje, nu ceri 1-2-1, nu apeși butoane de contact sau de recomandare și nu folosești exportul.
-2. Cel mult 100 de membri în noaptea asta. La 100 te oprești, chiar dacă mai e timp.
-3. Ritm de om: un profil o dată, în același tab, și aștepți 30–60 de secunde între profiluri, nu mereu același număr de secunde.
+2. Cel mult 100 de profiluri deschise în noaptea asta, socotind și pe cele pe care le deschizi și apoi le sari (alt oraș, altă clasă, deja colectat). Ții o listă cu id-urile deschise și nu deschizi de două ori același profil. Înainte să deschizi un profil, verifici după id (numărul din link) că nu e deja colectat. La 100 te oprești, chiar dacă mai e timp.
+3. Ritm de om: un profil o dată, în același tab, și aștepți 30–60 de secunde între profiluri, nu mereu același număr de secunde. Căutările și paginile de rezultate le deschizi în același ritm, cel mult 100 de căutări pe noapte.
 4. Te oprești imediat, fără să mai încerci, dacă apare un captcha, un avertisment, o pagină de login, un mesaj despre prea multe cereri sau aceeași eroare de 3 ori la rând. Nu introduci niciodată parola și nu te loghezi tu.
-5. Nu notezi telefoane, emailuri, adrese și nici date personale din „My Bio” (familie, hobby-uri). Doar date despre firmă.
+5. Nu notezi telefoane, emailuri, adrese și nici date personale din „My Bio” (familie, hobby-uri, profiluri personale). Doar date despre firmă. La LinkedIn iei doar pagina firmei (linkedin.com/company/…), nu linkedin.com/in/….
+6. Orașele pot fi scrise în BNI Connect cu ș/ț (virgulă), cu ş/ţ (sedilă) sau fără diacritice: cauți în toate scrierile, dar în fișier scrii numele corect, cu ș și ț cu virgulă.
 
 ## Pași
 1. Caută membri în orașele din LOT, câte o clasificare o dată. Ordinea: auto, sănătate, frumusețe, imobiliare, construcții și amenajări, turism, horeca, educație, fitness, evenimente, comerț, apoi restul.
@@ -57,11 +58,11 @@ urmăritori, unde se vede în Ad Library.
 ```text
 ## B. După colectare: fapte publice pentru membrii colectați (în afara BNI Connect)
 Iei membrii colectați, fără concurenți, întâi clienții din auto, sănătate, frumusețe, imobiliare, construcții, turism, horeca, educație, fitness și evenimente.
-Ritm: 20–40 de secunde între căutările pe Google; 40–90 de secunde între paginile de Facebook, Instagram și Ad Library și cel mult 150 de pagini Meta pe noapte. La orice „mergi prea repede”, verificare de securitate sau cerere de login pe Facebook te oprești din tot ce ține de Meta; la un captcha pe Google te oprești din Google. Nu accepți cookie-uri: „Respinge tot”.
+Ritm: 20–40 de secunde între căutările pe Google; 40–90 de secunde între paginile de Facebook, Instagram și Ad Library și cel mult 150 de pagini Meta pe noapte (orice pagină deschisă pe Facebook sau în Ad Library, inclusiv o căutare). La orice „mergi prea repede”, verificare de securitate, delogare sau cerere de login pe Facebook te oprești din tot ce ține de Meta până dimineață și continui doar cu Google; la un captcha pe Google te oprești din Google. Nu dai click pe nicio reclamă și pe niciun rezultat „Sponsorizat”. Nu accepți cookie-uri: „Respinge tot”. Pe Google Maps pui mereu orașul în căutare (Maps pornește din orașul calculatorului); la firmele din Ilfov pui „București”.
 La fiecare membru:
 1. Google Maps, „firmă + oraș”, doar dacă fișa se potrivește clar: numele fișei, categoria, nota, numărul de recenzii, câte din ultimele 5 au răspuns (fără cont, Maps arată doar 5), dacă are program, site-ul sau linkul de programare din fișă, linkul fișei. O fișă din alt oraș decât firma nu se ia: "gasit": false și o notezi în observații.
 2. Facebook și TikTok, doar paginile firmei: urmăritori, data ultimei postări, postări în ultimele 30 de zile, video în ultimele 90; dacă feedul nu se încarcă până la 90 de zile, "video_90z_minim": true. Nu deschizi instagram.com (cere logare): de pe Instagram iei doar urmăritorii, dacă se văd în Ad Library.
-3. Meta Ad Library (România, toate reclamele, pagina firmei): reclame active, de când rulează cea mai veche, formatele, ce scrie exact sub reclame (un domeniu, „FB.ME” sau nimic), câte reclame trimit în fiecare loc și ce butoane au. Nu dai click pe reclamă.
+3. Meta Ad Library (România, toate reclamele, pagina firmei): reclame active, de când rulează cea mai veche, formatele, ce scrie exact sub reclame, câte reclame trimit în fiecare loc și ce butoane au. Adresa poate apărea ca OFERTA.EXEMPLU.RO, HTTPS://OFERTA.EXEMPLU.RO/…, WWW.EXEMPLU.RO, FB.ME, API.WHATSAPP.COM sau M.ME: o notezi exact cum apare; „fără domeniu” doar dacă sub reclamă nu e nimic. Dacă n-ai deschis Ad Library (oprire Meta sau limita de pagini), pui la ads "verificat": false; dacă n-ai căutat fișa Google, pui "gasit": null. Nu dai click pe reclamă.
 Salvezi câte 10 membri în fapte-AAAA-LL-ZZ-01.json, -02…, fiecare:
 {"bni_id":"","la":"AAAA-LL-ZZ","google":{"gasit":true,"nume_fisa":"","categorie":"","link":"","rating":null,"recenzii":null,"raspunsuri_din_ultimele_5":null,"program":null,"site_fisa":""},"site_gasit":"","social":{"facebook":{"link":"","urmaritori":null,"ultima_postare":"AAAA-LL-ZZ","postari_30z":null,"video_90z":null,"video_90z_minim":false},"instagram":{"link":"","urmaritori":null},"tiktok":{}},"ads":{"verificat":true,"active":null,"cea_mai_veche":"AAAA-LL-ZZ","formate":[],"destinatii":[{"sub_reclama":"","reclame":null,"butoane":[]}],"formular_meta":null,"whatsapp_messenger":null},"neverificat":[],"observatii":""}
 ```
