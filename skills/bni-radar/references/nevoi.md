@@ -13,6 +13,12 @@ Sunt șase servicii: `crm`, `funnel`, `video`, `google`, `reclame`, `social`. Re
 dau nivelul pentru un semnal. Două sau mai multe semnale diferite pe același serviciu urcă nivelul la 3. Un serviciu care nu se potrivește domeniului rămâne la 0 dacă n-ai văzut
 un semnal concret.
 
+Ce n-ai găsit după nume (site, fișă Google, pagină de Facebook) dă cel mult 2, nu 3: firma poate lucra sub
+alt brand. Nivelul 3 pentru „fără site” sau „fără fișă” cere o urmă care confirmă lipsa (o pagină de Facebook
+fără site, o fișă goală). O fișă găsită în alt oraș decât cel din BNI e a membrului dacă are același site.
+La Google, „sub 20 de recenzii, rating sub 4,3 sau fără răspuns” e un singur semnal; puține poze (sub 20),
+program lipsă sau cea mai nouă recenzie mai veche de 3 luni e al doilea.
+
 Un serviciu pe care nu l-ai putut verifica deloc rămâne la nivelul dat de domeniu (de obicei 1). Adaugi
 un semnal cu `sursa` unde ai încercat și textul începând cu „neverificat: ”. Nu urca la 2 fără o dovadă.
 
