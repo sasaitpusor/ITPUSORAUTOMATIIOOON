@@ -83,10 +83,10 @@ Pornește de la reel-ul trimis ca referință: o serie animată din imagini AI, 
 
 ### Formatul serialului
 
-- **Elemente recurente:** hook-situația (~2 s), apoi eticheta fixă de sus („Drumuri de zi cu zi · Episodul NN”, cu rândul „Imagini și voce generate cu AI · reprezentare ilustrativă”) și capacul cutiei cu „Drumuri de zi cu zi”. Urmează Mărgeaua cu refrenul ei și fraza-pilon. Apoi vin un teaser calm („Urmează: …”) și fraza de trecere „Macheta e doar o metaforă.”, cu capacul care se închide.
+- **Elemente recurente:** hook-situația (~2 s), apoi eticheta fixă de sus („Drumuri de zi cu zi · Episodul NN”, cu rândul „Imagini și voce generate cu AI · reprezentare ilustrativă”) și capacul cutiei cu „Drumuri de zi cu zi”. Urmează Mărgeaua cu refrenul ei, fraza-pilon și un singur gest pe episod, fără nicio cerere (§12). Apoi vin un teaser calm („Urmează: …”) și fraza de trecere „Macheta e doar o metaforă.”, cu capacul care se închide.
 - **Finalul „despre noi”**, mereu identic, doar în episoadele 01–03 și 08–10: „Synaptica: antrenament cerebral cu neurofeedback.” Episoadele 04–07 nu îl au. În 04 ar sugera că brainmapping-ul duce la neurofeedback. În 05–07 ar lega tema (somn, clipuri, gânduri de seară) de serviciu.
 - **Memoria serialului:** de la episodul 02 apare „Data trecută: …” cu drumul vechi ca linie de creion, iar un șir de 10 puncte arată unde suntem în sezon. Fără like-uri, urmăritori sau „rezultate”.
-- **Participarea fără momeli:** reel-ul nu cere nimic. După fiecare episod, în Story, punem un sondaj cu 2–3 situații de zi cu zi scrise de noi, fără text liber, cu rândul „Fără detalii personale sau legate de sănătate.” Rezultatele nu se anunță.
+- **Participarea fără momeli:** reel-ul nu cere nimic. După fiecare episod, în Story, punem un sondaj cu 2–3 situații de zi cu zi scrise de noi, fără text liber, cu rândul „Fără detalii personale sau legate de sănătate.” Rezultatele nu se anunță. Regulile complete: §12.
 - **Episoadele despre somn, clipuri și gândurile de seară (05–07) se încheie fără buton de programare și fără neurofeedback.** Altfel, tema plus butonul ar fi o promisiune implicită („insomnie”, „anxietate”).
 
 ## 3. Sezonul 1
@@ -106,7 +106,7 @@ Pornește de la reel-ul trimis ca referință: o serie animată din imagini AI, 
 
 Episodul 02 l-am schimbat de două ori față de analiză. „Ochelarii de pe nas” trimitea, de la o clinică a creierului, la clișeul declinului cognitiv legat de vârstă (directiva iMediSync numește explicit Alzheimer și demența). „Pe pilot automat” („Am ajuns la birou. Nu știm cum.”) descria o pierdere de memorie și semăna cu o întrebare din chestionarele clinice pentru disociere; în plus, în VSL, „pilotul automat” e argumentul pentru cele 20 de ședințe. „Același drum” păstrează ideea (obișnuința), fără aceste riscuri.
 
-## 4. Pilotul: Episodul 01 · „Același paragraf, de trei ori” (~49 s)
+## 4. Pilotul: Episodul 01 · „Același paragraf, de trei ori” (~55 s)
 
 | Timp | Voce | Ce vedem |
 |---|---|---|
@@ -121,20 +121,25 @@ Episodul 02 l-am schimbat de două ori față de analiză. „Ochelarii de pe na
 | 22,4–25,4 | Și luăm paragraful de la capăt. | Înapoi la carte: sublinierea se șterge și se redesenează de la început (zâmbetul episodului). |
 | 25,4–29,6 | Mărgeaua are un obicei: merge pe unde a mai mers. | Mărgeaua mai face același drum de câteva ori și lasă o urmă punctată. E refrenul seriei. |
 | 29,6–32,0 | Iar drumul bătut se lărgește. | Urma devine o linie de creion care se îngroașă, cu eticheta „DRUM BĂTĂTORIT”. Nu e aurie: e un obicei, nu un rezultat. |
-| 32,0–34,1 | Nu ține doar de voință. | Camera se retrage până se vede toată macheta. Apare cardul-citat și singurul punch-in din episod. |
-| 34,1–36,2 | Ni se întâmplă tuturor. | Răscrucea cu toate obiectele, iar Mărgeaua așteaptă. |
-| 36,2–38,8 | Urmează: același drum. | Foița de mătase se ridică de pe un loc nou și lasă să se vadă o pereche de pantofi de hârtie. Se umple punctul 01 din cele 10. |
+| 32,0–34,1 | Nu ține doar de voință. | Camera se retrage până se vede toată macheta. Apare cardul-citat și singurul punch-in din episod. Detaliul ascuns: pe vârful peninsulei lungi și înguste din dreapta stă o pereche mică de pantofi de hârtie, cei din episodul 02. Se vede doar în acest cadru larg. |
+| 34,1–36,2 | Ni se întâmplă tuturor. | Răscrucea cu toate obiectele, iar Mărgeaua așteaptă. Pantofii ascunși nu mai sunt în cadru. Cardul-citat iese odată cu replica. |
+| +3,6 s | (fără voce) | Pe același cadru, sub eticheta de sus, în locul citatului: card bleumarin cu bara aurie și „Pentru cine a citit și el / de trei ori același paragraf.” (Fraunces Regular, două rânduri). Fraza-dedicație numește omul căruia i-am trimite episodul, fără verbul „trimite” și fără nicio cerere (§12). |
+| 36,2–38,8 | Urmează: același drum. | Foița de mătase se ridică de pe un loc nou, în stânga machetei, și lasă să se vadă aceiași pantofi de hârtie. Se umple punctul 01 din cele 10. |
 | 38,8–41,7 | Macheta e doar o metaforă. | Capacul se închide peste machetă: aici se desparte metafora de realitate. Eticheta de sus rămâne până intră eticheta filmării, ca vocea AI să aibă mereu mențiunea pe ecran. |
 | 41,7–44,9 | Synaptica: antrenament cerebral cu neurofeedback. | Filmare reală: mâinile Rebecăi cu senzorii; jos, eticheta „Filmare reală · voce generată cu AI”. |
 | 44,9–49,4 | (fără voce) | Card final: logo, butonul „Detalii și programări”, site, adresă, regula de aur și „Imagini și voce generate cu AI.” |
 
 Detaliile complete (text pe ecran, mișcare, prompturi de imagine) sunt în Anexa A.
 
-**Fraza-pilon, decisă pe 20 decembrie 2026:** „Nu ține doar de voință.”, varianta prudentă, cu același ritm (8 silabe). Formularea din manual, „Nu e lipsă de voință.” (pilonul 1), era singura afirmație categorică din pilot. După declarația Asociației Psihologilor din România din 17 decembrie 2026, o afirmație categorică e mai greu de susținut (vezi raportul „Serii animate și engagement pentru clinici”). Varianta categorică rămâne doar ca arhivă, în compoziția Pilot01Categoric.
+**Pilotul randat, 20 decembrie 2026 (versiunea v2):** tabelul păstrează timpii planificați. Fraza-dedicație adaugă 3,6 s fără voce, iar rândurile de după ea se decalează. Randarea are acum 55,67 s (înainte, 52,08 s). Timpii reali: „Ni se întâmplă tuturor.” 36,32–37,92 s; cardul-dedicație 37,92–41,92 s (complet vizibil 38,27–41,62 s), deci ~4 s fără voce între „tuturor.” și teaser; teaserul de la 41,92 s; „Macheta e doar o metaforă.” de la 44,52 s; vocea sting-ului de la 46,91 s, pe cardul bleumarin fără persoane, cu „Synaptica · Cluj-Napoca” și „Voce generată cu AI” (filmarea așteaptă acordul Rebecăi, Anexa J; dacă intră, durata se schimbă și timpii se recitesc); cardul final de la 51,18 s; finalul la 55,67 s. Pantofii ascunși se văd în cadrul larg cu citatul, ~33,8–36,3 s (complet vizibili de la 34,2 s), și ies înainte de teaser; în teaser, aceiași pantofi apar de la ~42,8 s sub foița din stânga machetei și rămân în cadrul larg al balamalei (~44,5–45,7 s). Sub pauză rămâne un zgomot de fond al camerei (room tone) foarte discret (−57 dBFS înainte de mastering, pe tot episodul), ca sunetul să nu cadă în liniște digitală; se poate scoate dintr-o singură valoare din scriptul vocii. Înainte de publicare, recitim timpii din randarea finală și, dacă diferă, îi actualizăm aici, în §12 („Bugetul de timp”), în Anexa A (cadrul 13), în anexele F și J și în pachetul de publicare (§3, §5 și §6).
+
+**Fraza-pilon, decisă pe 20 decembrie 2026:** „Nu ține doar de voință.”, varianta prudentă, cu același ritm (8 silabe). Formularea din manual, „Nu e lipsă de voință.” (pilonul 1), era singura afirmație categorică din pilot. După declarația Asociației Psihologilor din România din 17 decembrie 2026, o afirmație categorică e mai greu de susținut. Raportul „Serii animate și engagement pentru clinici” cere prudență în general, nu discută fraza-pilon. Varianta categorică rămâne doar ca arhivă, în compoziția Pilot01Categoric.
 
 ## 5. Descrierea pilotului (Instagram + Facebook)
 
-Aceeași descriere pe ambele platforme. Până trece poarta de lansare (§8), în locul lui synaptica-cluj.ro punem adresa paginii dedicate. Nu am pus hashtag de situație (de exemplu #concentrare): lângă numele serviciului ar recrea legătura „neurofeedback → concentrare”.
+Aceeași descriere pe ambele platforme. Dacă la lansare site-ul nu a trecut poarta (§8), în locul lui synaptica-cluj.ro punem adresa paginii dedicate, în descriere și pe cardul final. Nu am pus hashtag de situație (de exemplu #concentrare): lângă numele serviciului ar recrea legătura „neurofeedback → concentrare”.
+
+**Versiunea finală a descrierii, care o înlocuiește pe cea de mai jos:** video/synaptica-anim/docs/Episod01_pachet_publicare.md, §1.
 
 ```text
 Același paragraf, de trei ori, și tot nu știm ce scria. Astfel de momente pot apărea mai ales în zilele pline.
@@ -162,8 +167,8 @@ Neurofeedback-ul este antrenament cerebral non-invaziv și nu înlocuiește cons
 O tratăm ca obligație, nu ca alegere de stil:
 
 1. **Meta:** la fiecare postare, pe Instagram și pe Facebook, activăm „Etichetă AI”. Vocea e generată și sună realist. Din 2 decembrie 2026, Meta nu mai recomandă celor care nu urmăresc contul (în Reels, Explore și sugestii) conținutul realist generat cu AI și neetichetat, iar uneori nici profilurile care îl postează.
-2. **Pe ecran, tot clipul:** „Imagini și voce generate cu AI” pe cardul de hook, apoi în eticheta fixă de sus, pe filmarea reală („Filmare reală · voce generată cu AI”) și pe cardul final. Un reel se redă în buclă, iar cine intră la secunda 10 trebuie să vadă și el mențiunea. Ghidul Comisiei pentru art. 50 din AI Act spune explicit că o etichetă pusă doar la început nu ajunge.
-3. **În descriere:** „Imagini și voce generate cu inteligență artificială (AI). Reprezentare ilustrativă.”
+2. **Pe ecran, tot clipul:** „Imagini și voce generate cu AI” pe cardul de hook, apoi în eticheta fixă de sus, pe filmarea reală („Filmare reală · voce generată cu AI”) și pe cardul final. Un reel se redă în buclă, iar cine intră la secunda 10 trebuie să vadă și el mențiunea. Ghidul Comisiei pentru art. 50 (C/2026/6005, ¶143) recomandă ca, atunci când oamenii pot intra în conținut după început, dezvăluirea să fie repetată mai târziu, unde e posibil.
+3. **În descriere:** „Imagini și voce generate cu AI (inteligență artificială). Reprezentare ilustrativă.”
 4. **Intern:** un jurnal AI pe episod (unelte, ce e generat, acorduri) și o decizie scrisă despre cine e „implementatorul” (deployer) după AI Act.
 
 Nimic din acest document nu e consultanță juridică. Pentru episodul 04 și înainte de orice buget mare de promovare recomandăm o verificare cu un jurist.
@@ -242,11 +247,106 @@ Contul ElevenLabs are 1.500.000 de credite pe lună, iar pe 19 decembrie erau fo
 23. Episoadele rămân strict organice, iar reclamele se fac în continuare cu Rebeca?
 24. Vreți ca la finalul sezonului macheta să devină un afiș sau o machetă reală pentru recepția clinicii?
 
+## 12. Interacțiune și comunitate
+
+Regulile de mai jos traduc pentru fiecare episod raportul „Serii animate și engagement pentru clinici”. Clientul a aprobat pe 20 decembrie 2026 aplicarea lor în Episodul 01. Ideea raportului: episoade pe care oamenii aleg să le dea mai departe, nu episoade care le cer ceva. Textele gata pentru Episodul 01 (descrierea finală, comentariul fixat, Story-ul, răspunsurile-tip, checklist-ul de postare și tabelul de măsurare) sunt în video/synaptica-anim/docs/Episod01_pachet_publicare.md.
+
+### De ce nu cerem nimic
+
+- **Regula Meta:** Meta numește momeală pentru interacțiune (engagement bait) orice postare care cere explicit voturi, distribuiri, comentarii, etichetări sau aprecieri. Pe Facebook, o astfel de postare apare mai rar. Din 30 ianuarie 2019, Facebook retrogradează și clipurile cu momeala în audio, deci și o replică a naratorului. Pe Instagram, postarea nu mai e recomandată celor care nu urmăresc contul, adică exact publicului nou. Repetarea poate scoate tot contul din recomandări (raportul, secțiunea „Meta penalizează cererea explicită, nu conversația”).
+- **La noi:** nu cerem aprecieri, comentarii, etichetări, voturi, trimiteri sau urmăriri nicăieri: nici în voce, nici pe ecran, nici în descriere, nici în comentariul fixat, nici în textul Story-urilor. Singurele voturi sunt cele din stickerele native de sondaj și quiz din Story, cu variante scrise de noi și fără text care le cere. Nu oferim nimic în schimbul interacțiunii (Anexa H).
+- **Excepția pe care ne sprijinim:** în 2017, Facebook scria că postările care cer ajutor, sfaturi sau recomandări nu sunt momeală; pagina actuală a regulii nu mai enumeră această excepție. De aceea întrebarea-subiect din descriere are risc scăzut, dar nu zero.
+- **Zona gri, pe care o evităm:** „trimite-l cuiva care…” și „comentează CUVÂNT”. Trimiterile sunt semnalul care aduce publicul nou, dar în 2024, după Social Media Today, Instagram a pus și distribuirile („shares”, din care fac parte și trimiterile) printre cererile explicite pe care nu le recomandă. Un episod bun de trimis nu are nevoie de cerere.
+
+### Un singur gest pe episod
+
+- **Principiul:** un singur gest principal pe episod, construit în conținut, nu cerut. Stă după fraza-pilon, înaintea teaserului și a balamalei, deci în partea de metaforă, departe de serviciu. Naratorul nu cere nimic, iar pe cardul final nu adăugăm nimic: are deja butonul „Detalii și programări”.
+- **Rotația, după tipul episodului:**
+
+| Tipul episodului | Gestul | Unde stă | Ce evităm |
+|---|---|---|---|
+| Situații sociale (mesaje, notificări, grupul familiei) | Fraza-dedicație: numește omul căruia i-am trimite episodul | Card bleumarin fără voce, după pilon (în 01, ~4 s) | Verbul „trimite”, „etichetează pe cineva”, orice cerere |
+| Machetă bogată | Un detaliu ascuns, de regulă un obiect din episodul următor; Story-ul de a doua zi întreabă printr-un quiz unde a stat | Un singur cadru larg; iese înainte de teaser | „Uitați-vă atent și scrieți în comentarii” |
+| Seara (05–07) | Un pas mic de încercat diseară, care chiar merită păstrat | Rândul de păstrare (de exemplu „Un pas pentru diseară.”) doar pe ecran și rar, niciodată în voce | O cerere de salvare rostită; buton sau serviciu |
+| Cam un episod din trei | Întrebarea-subiect: „Ce situație de zi cu zi explicăm într-un episod viitor?” | Doar în descriere | Întrebări despre afecțiuni sau experiențe personale |
+
+Riscul fiecărei formulări e o inferență din regulile citate în raport, nu o clasificare publicată de Meta. Fraza-dedicație nu cere nimic, deci iese din litera definiției, dar clasificatoarele Meta sunt opace, așa că o testăm (vezi verificările de mai jos). Despre salvări nu vorbește nicio sursă Meta, iar Instagram pomenește și „other actions” („alte acțiuni”), o formulă largă în care poate intra și o cerere de salvare: risc scăzut spre mediu, de aceea rândul de păstrare rămâne rar și doar pe ecran.
+
+- **Episodul 01:** gestul principal e fraza-dedicație „Pentru cine a citit și el de trei ori același paragraf.”, fără voce, după „Ni se întâmplă tuturor.”. Pantofii din episodul 02, ascunși pe vârful peninsulei din dreapta în cadrul larg cu citatul, sunt detaliul secundar pentru quiz-ul de a doua zi. Întrebarea-subiect nu intră în descrierea episodului 01: poate veni a doua zi, ca sondaj în Story, fără text liber, și rămâne pentru descrierea episodului 02 sau 03. Detaliile: §4, Anexa A și pachetul de publicare.
+- **Bugetul de timp:** cardul cu fraza-dedicație ține ~4 s și adaugă 3,6 s la episod. Episodul 01 randat are 55,67 s, deci rezerva până la limita de 57 s e de ~1,3 s. Într-un episod cu frază-dedicație, scriptul lasă loc pentru ea.
+
+### Descrierea
+
+- **O sursă pentru fiecare afirmație factuală** (autori, an, revistă), verificată înainte de publicare. O afirmație fără sursă se scoate. [DE CONFIRMAT: clinica, cine verifică științific, întrebarea 17]
+- **Rândul AI rămâne** în fiecare descriere, cu aceeași formulare ca pe ecran („Imagini și voce generate cu AI”) și cu „Reprezentare ilustrativă.”.
+- **Cel mult o întrebare**, despre obiceiuri sau subiecte, niciodată despre afecțiuni, diagnostice sau experiențe medicale. Forma cea mai sigură e întrebarea-subiect de mai sus: cere un subiect, nu o experiență.
+- **Fără link în descrierea de pe Facebook.** Meta spune că acolo merg cel mai bine descrierile fără linkuri, cu puține majuscule și cu cel mult cinci hashtag-uri (Facebook Creators, iulie 2025). Adresa site-ului rămâne text simplu; linkul propriu-zis stă pe butonul Paginii și în bio, iar adresa se vede pe cardul final. [DE CONFIRMAT: echipa de social media, dacă Facebook face din adresa scrisă simplu un link]
+- **Cel mult cinci hashtag-uri.** La Meta e un sfat de performanță, nu o limită; la noi e regulă. Restul regulilor de hashtag: Anexa F.
+- **Rândul de verificare**, dacă există, fără nume: „Text verificat de echipa clinică” (Decizia CMR 14/2026, art. 6). [DE CONFIRMAT: clinica, întrebarea 17]
+
+### Comentariul fixat și moderarea
+
+- **Comentariul fixat**, pus imediat după publicare: aici vorbim despre obiceiuri, nu despre diagnostice, și nu oferim consultații prin internet; întrebările practice despre programare merg la telefonul din descriere sau în privat, fără detalii despre sănătate, nici în comentarii, nici în mesaje. Formularul de programare intră doar după ce clinica confirmă că nu cere detalii medicale.
+- **Răspunsurile** sunt scurte și generice. Nu repetă afecțiunea, nu confirmă că cineva e client, nu dau sfaturi personale, nu compară și nu promit (codul CMR, art. 42 alin. 6 lit. e, interzice consultația prin internet).
+- **Ascundem, nu ștergem**, comentariile în care cineva spune ce diagnostic, tratament sau medicament are el sau cineva apropiat, ori dă detalii despre un copil, după un răspuns generic, care nu spune ce conținea comentariul și nici că îl ascundem (GDPR art. 9). O întrebare generală, fără date despre cineva anume, rămâne vizibilă. Răspunsul nostru rămâne vizibil și după ce ascundem comentariul, pentru că pe Instagram comentariile contului la propriile postări se afișează mereu (Meta for Developers). Raportul propune explicația în privat. Noi nu scriem primii în privat (Anexa F), așa că regula stă în comentariul fixat, iar răspunsul public rămâne „Mulțumim că ne-ați scris.”.
+- **O afirmație de vindecare sau de rezultat** nu primește niciodată răspuns public, apreciere sau fixare: clinica și-ar însuși astfel o pretenție interzisă, iar răspunsul nostru, care rămâne vizibil, ar arăta că persoana e client. Comentariul se ascunde imediat.
+- **Critica civilizată rămâne vizibilă**, cu un singur răspuns, calm și documentat. Ștergem doar spamul și insultele. După decembrie 2026, felul în care răspundem la critică face parte din conținut.
+- **Cuvintele ascunse** ale Instagram și filtrul de cuvinte al Paginii de Facebook sunt activate, cu aceeași listă de termeni medicali. În fereastra de răspuns verificăm și comentariile ascunse automat: critica civilizată și întrebările generale, fără date despre sănătatea cuiva anume, redevin vizibile.
+- **Nu facem:** comentarii ale echipei în rol de client; aprecieri, urmăritori sau comentarii cumpărate; „comentează CUVÂNT” cu mesaj automat; oferte personalizate sau reduceri în mesaje private (codul CMR, art. 42 alin. 6 lit. d). Oricum, funcția de răspuns privat la un comentariu (Private Replies) permite un singur mesaj, în 7 zile de la comentariu.
+- **Cine moderează și cine răspunde:** [DE CONFIRMAT: clinica, întrebarea 19]
+
+### Primele ore și Story-ul de a doua zi
+
+- **Primele 24 de ore decid distribuția:** aproape 45% dintre reel-urile recomandate pe Instagram au sub o zi (Meta, rezultatele din T3 2026). Publicăm în fiecare săptămână în aceeași zi și la aceeași oră; Buffer găsește serile de miercuri și joi cele mai bune, de validat în statisticile contului. [DE CONFIRMAT: clinica, ziua și ora, întrebarea 16]
+- **În primele 2–3 ore** răspundem la fiecare comentariu, scurt și generic. Răspunsul la comentarii e asociat cu ~21% mai multă interacțiune (Buffer; o asociere, nu o cauză).
+- **A doua zi, în Story:** un quiz sau un sondaj nativ, cu 2–3 variante scrise de echipă, fără text liber și cu rândul „Fără detalii personale sau legate de sănătate.”. În episoadele cu detaliu ascuns, quiz-ul întreabă unde a stat, iar dezvăluirea vine în Story-ul din ziua următoare. Rezultatele nu se anunță. Într-un program pilot de prevenție pe Instagram, cu 99 de adolescenți din Germania înscriși, sondajele, quiz-urile și slider-ele au avut rate de interacțiune de ~51–57%, față de ~22% la provocări (JMIR Formative Research, 2025). Publicul nostru nu e înscris într-un program, deci cifra nu e un reper.
+- **Restul regulilor de Story** (răspunsurile private, ștergerea în cel mult 30 de zile, conturile de 13–17 ani): Anexa F. Dacă Facebook nu are aceleași stickere, Story-ul rămâne doar pe Instagram. [DE CONFIRMAT: echipa de social media]
+
+### Eticheta AI a Meta, la încărcare
+
+- **La fiecare încărcare**, pe Instagram și pe Facebook, activăm eticheta AI a Meta (§6). Regula care obligă efectiv e a Meta: dezvăluirea e cerută pentru audio care sună realist, iar conținutul realist neetichetat rămâne vizibil urmăritorilor, dar nu mai e sugerat publicului nou (politica actualizată pe 2 decembrie 2026). La repetare, tot contul poate pierde recomandările.
+- **Pentru voce, AI Act-ul probabil nu obligă**, dacă naratorul sintetic nu imită pe nimeni: ghidul final al Comisiei (C/2026/6005) trece vocea AI pentru personaje fictive, inclusiv în animație, printre exemplele care nu sunt deepfake, când nimeni nu e înșelat asupra identității naratorului. E o inferență a raportului, iar sting-ul, unde vocea vorbește despre un serviciu real, e punctul ei cel mai slab. Obligația devine sigură dacă vocea imită o persoană reală sau dacă apare o persoană ori un produs fotorealist. Pentru imaginile fotorealiste ale machetei raportul nu trage o concluzie, așa că §6 și anexele H și L tratează episoadele ca și cum ar intra sub art. 50 alin. 4. Etichetarea de pe ecran rămâne neschimbată, ca asigurare ieftină: ghidul ține cont de publicul cu mai puține competențe digitale (¶115) și recomandă repetarea dezvăluirii, unde e posibil, pentru cine intră în clip după început (¶143).
+- **Eticheta are un cost, mai mic la un ton explicativ:** în experimentele Copenhagen Business School, eticheta „AI-generated” a redus implicarea emoțională cu ~46 de puncte la conținutul emoțional și cu ~27 la cel rațional.
+
+### Reclamele: o versiune separată
+
+Un episod promovat devine reclamă (§7) și cere o versiune separată, nu episodul organic [DE CONFIRMAT: clinica, acordul scris pentru promovare, §7]:
+- fără „tu” lângă o afecțiune: Meta interzice reclamele care presupun un atribut personal, de exemplu o întrebare la persoana a doua despre o afecțiune;
+- fără teme sociale (din 6 octombrie 2025, Meta nu mai livrează în UE reclame despre teme sociale, alegeri sau politică) și cu textul centrat pe serviciu;
+- public 18+, niciodată 05–07, fără reduceri;
+- fără publicuri construite din cei care au interacționat cu un episod despre somn (DSA, art. 26 alin. 3).
+
+### Ce măsurăm
+
+- **Indicatorul principal al sezonului: trimiterile pe acoperire**, adică ce parte dintre conturile atinse au trimis episodul cuiva. După transcrierile Social Media Today, Adam Mosseri (Instagram) numește timpul de vizionare, aprecierile și trimiterile drept semnalele principale, iar trimiterile cântăresc puțin mai mult la cei care nu urmăresc contul. Meta nu publică ponderi.
+- **Apoi:** salvările, aprecierile și comentariile pe acoperire, timpul mediu de vizionare, abandonul în primele 3 secunde și graficul de retenție, citit la momentul gestului (în 01: la pantofi și la fraza-dedicație). Citim la 24 h și la 7 zile, separat pe fiecare platformă.
+- **După fiecare publicare:** Starea contului (Account Status) pe Instagram și ecranul de asistență al Paginii pe Facebook.
+- **Ce putem aștepta realist:** la 1–5 mii de urmăritori, un reel strânge în medie ~580 de vizualizări, o salvare și trei comentarii, iar 65,5% dintre redări se abandonează în primele 3 secunde (Socialinsider). Pentru neurofeedback sau pentru România nu există reper, iar formulele diferă între surse, deci comparăm episoadele între ele.
+
+### Contextul din decembrie 2026 și prudența
+
+- **7 decembrie 2026:** investigația PressOne și Snoop despre clinicile de brainmapping. O jurnalistă sub acoperire a descris simptome pe care nu le avea și a primit un raport care lega fiecare simptom de o zonă a creierului; clinicile monitorizate și-au schimbat apoi textele de pe site (după Edupedu).
+- **17 decembrie 2026:** declarația Asociației Psihologilor din România. Hărțile qEEG „nu sunt validate pentru diagnostic individual”, publicul e îndemnat „Cereți studii publicate, nu testimoniale”, iar printre practicile criticate e folosirea AI pentru a da credibilitate unei metode nevalidate. APR e o asociație științifică, nu un regulator, dar după declarație ne putem aștepta la comentarii critice și plângeri (inferența raportului).
+- **Prudența care rezultă, la fiecare episod:**
+  - fără afecțiuni în hook-uri, în descriere, în întrebări sau în Story; pornim de la o situație de zi cu zi, la persoana I plural;
+  - fără superlative și comparații, nici despre clinică, nici despre serie (nici „prima serie animată” a categoriei);
+  - fără mărturii, nici în episod, nici în descriere, nici în comentariile pe care le apreciem sau le fixăm;
+  - o sursă în descriere pentru fiecare afirmație factuală;
+  - rândul AI rămâne factual („Imagini și voce generate cu AI”) și nu devine niciodată argument de vânzare sau de credibilitate; nu pretindem niciodată că macheta e făcută de mână;
+  - fără promisiuni, rezultate, frică, urgență sau reduceri.
+- Lansată la câteva săptămâni după declarația APR, seria poate deveni contraexemplul categoriei, dar orice exagerare poate fi capturată și citată.
+
+### Verificări deschise înainte de lansare
+
+1. **Codul profesional: CMR sau COPSI.** Nu e lămurit dacă neurofeedback-ul și brainmapping-ul sunt act medical. Dacă în unitate lucrează măcar un medic, regulile CMR de publicitate se aplică întregii unități (art. 49 alin. 5): pagina de socializare doar informează (art. 45 alin. 1), iar superlativele și comparațiile sunt interzise (art. 42 alin. 6 lit. a). Dacă serviciul îl livrează psihologi, se aplică codul COPSI (versiunea în vigoare nu a fost verificată). Tot juristul avizează primele 3–4 episoade și regulile de moderare. [DE CONFIRMAT: juristul, după ce clinica spune cine lucrează în unitate]
+2. **Accesul la Trial Reels:** se verifică în aplicație. Pragul de 1.000 de urmăritori, raportat de presa de specialitate, nu e confirmat de Meta. [DE CONFIRMAT: echipa de social media]
+3. **Testul frazei-dedicație:** dacă există acces, Episodul 01 pleacă întâi ca Trial Reel pe Instagram, la cei care nu urmăresc contul. Un Trial Reel nu apare pe profil până nu e distribuit. Îl distribuim urmăritorilor după ~24 h, dacă Starea contului e curată. Atunci îl fixăm pe profil și îl publicăm pe Facebook, iar Story-ul cu quiz-ul vine a doua zi după distribuire. Fără acces, comparăm episoadele cu și fără frază-dedicație. Dacă Starea contului arată o restricție, scoatem fraza din episoadele următoare. [DE CONFIRMAT: echipa de social media, rezultatul după 24 h]
+
 ---
 
 ## Anexa A. Pilotul, cadru cu cadru
 
-**Drumuri de zi cu zi · Episodul 01 · Același paragraf, de trei ori** · durată estimată 49,4 s (se re-temporizează după dubla reală de voce).
+**Drumuri de zi cu zi · Episodul 01 · Același paragraf, de trei ori** · durată estimată 49,4 s, plus ~3,6 s pentru fraza-dedicație (cadrul 14b), cu cadrele 15–18 decalate în consecință (se re-temporizează după dubla reală de voce). Pilotul randat are 55,67 s; timpii reali sunt în nota din §4.
 
 ### Cadrul 1 · 0,0–2,4 s
 
@@ -336,27 +436,34 @@ Contul ElevenLabs are 1.500.000 de credite pe lună, iar pe 19 decembrie erau fo
 
 - **Voce:** Nu ține doar de voință.
 - **Text pe ecran:** Card-citat bleumarin cu bara aurie, sub HUD: „Nu ține doar de voință.” (Fraunces Semibold, crem). Subtitrarea e ascunsă pe această frază. Ritm: 8 silabe. E varianta prudentă a pilonului 1 din manual („Nu e lipsă de voință.”), aleasă pe 20 decembrie 2026; aceeași frază apare pe card și în descriere.
-- **Mișcare și sunet:** Pull-back MasterCam de la crop-ul ramurii la placa întreagă, 32,0–33,0 s, cu Easing.inOut(sin). Cardul intră cu fade + slide de 24 px în 350 ms, la 32,0 s. Pe „voință” (~33,3 s), după ce camera s-a oprit: punch-in discret 1,00→1,04 în 300 ms, ease-out, singurul din episod.
-- **Imagine (prompt, în engleză):** NO NEW GENERATION: the full M1 master plate, uncropped, with the lines drawn so far: one dark-gold main road and the charcoal pencil side roads.
+- **Mișcare și sunet:** Pull-back MasterCam de la crop-ul ramurii la placa întreagă, 32,0–33,0 s, cu Easing.inOut(sin). Cardul intră cu fade + slide de 24 px în 350 ms, la 32,0 s. Pe „voință” (~33,3 s), după ce camera s-a oprit: punch-in discret 1,00→1,04 în 300 ms, ease-out, singurul din episod. Detaliul ascuns: pe vârful peninsulei lungi și înguste din dreapta stă o pereche mică de pantofi de hârtie, cei din episodul 02, cu umbra de contact desenată în cod. Pe vârful din dreapta, perechea se vede doar în acest cadru larg (în randare, ~33,8–36,3 s, complet vizibilă de la 34,2 s; apare cu un fade de 0,4 s în ultima parte a retragerii camerei), nu se mișcă și nu e semnalată: fără cerc, etichetă sau subliniere. Iese înainte de teaser, unde aceiași pantofi apar sub foița de mătase, în stânga machetei. Story-ul de a doua zi întreabă unde au stat (§12).
+- **Imagine (prompt, în engleză):** NO NEW GENERATION: the full M1 master plate, uncropped, with the lines drawn so far: one dark-gold main road and the charcoal pencil side roads. Composited on the cream tip of the long narrow peninsula on the right: the episode 02 shoes cut-out from shot 15, small (about 44×52 px on the 1080×1920 plate, the same size as in the teaser), with a soft contact shadow drawn in code. This hidden detail is on screen only in this wide shot.
 
 ### Cadrul 14 · 34,1–36,2 s
 
 - **Voce:** Ni se întâmplă tuturor.
 - **Text pe ecran:** Cardul-citat rămâne, iar subtitrarea revine cu „Ni se întâmplă tuturor.”. Sunt trei elemente: HUD, citat, subtitrare. Ritm: 8 silabe.
-- **Mișcare și sunet:** Tăietură. Push-in 1,00→1,02; nimic altceva nu se mișcă. Cardul-citat iese cu fade în 300 ms la 36,2 s.
-- **Imagine (prompt, în engleză):** NO NEW GENERATION: 2x crop of M1 on the crossroads with all three prop cut-outs (envelope, bell, calendar leaf) and the bead waiting at the intersection: a framing different from shots 6 and 10.
+- **Mișcare și sunet:** Tăietură. Push-in lent și constant 1,00→1,035, care continuă pe cadrul 14b, unde se adaugă o derivă de 12 px spre locul cu foiță, ca imaginea să nu încremenească înaintea teaserului; nimic altceva nu se mișcă. Cardul-citat iese cu fade în 300 ms la 36,2 s, odată cu finalul replicii. Pantofii ascunși nu intră în acest crop.
+- **Imagine (prompt, în engleză):** NO NEW GENERATION: 2x crop of M1 on the crossroads with all three prop cut-outs (envelope, bell, calendar leaf) and the bead waiting at the intersection: a framing different from shots 6 and 10. The right-hand peninsula is out of frame. The same crop holds through shot 14b.
+
+### Cadrul 14b · fraza-dedicație, ~4 s
+
+- **Voce:** (fără voce; o pauză de ~4 s după „Ni se întâmplă tuturor.”, cu 3,6 s mai lungă decât pauza obișnuită de 0,4 s)
+- **Text pe ecran:** Card bleumarin cu bara aurie, sub HUD, în același loc ca citatul și teaserul: „Pentru cine a citit și el / de trei ori același paragraf.” (Fraunces Regular, crem, două rânduri; citatul rămâne singurul rând în Semibold). Fără subtitrare, pentru că nu e voce. Două elemente: HUD și cardul. Fraza numește omul căruia i-am trimite episodul, fără verbul „trimite” și fără nicio cerere. E gestul principal al episodului (§12).
+- **Mișcare și sunet:** Citatul iese în ultimele 300 ms ale replicii, iar cardul intră exact la finalul ei, cu fade + slide de 24 px în 350 ms, ține ~3,35 s complet vizibil și iese cu un fade de 300 ms care se termină exact când începe teaserul. Push-in-ul cadrului 14 continuă. Imaginea răscrucii ține astfel ~5,6 s, peste ritmul de 2–4 s; schimbarea vine din card. Sunet: doar zgomotul de fond al camerei, foarte discret, fără SFX, ca să nu pară o pauză tehnică.
+- **Imagine (prompt, în engleză):** NO NEW GENERATION: the shot 14 crossroads crop continues under the card.
 
 ### Cadrul 15 · 36,2–38,8 s
 
 - **Voce:** Urmează: același drum.
 - **Text pe ecran:** Card bleumarin cu SeriesTrack: 10 puncte, 01 plin auriu, iar linia spre 02 se desenează. „EPISODUL URMĂTOR · 02” (Inter Semibold, majuscule) și „Același drum” (Fraunces). HUD-ul rămâne deasupra, cu rândul AI. Subtitrarea e ascunsă, pentru că textul e pe card. Ritm: 7 silabe (limita pentru teasere e 10, cu tot cu „Urmează:”). Teaserul stă înaintea balamalei, ca macheta să nu revină după partea despre Synaptica.
-- **Mișcare și sunet:** Fade de 300 ms. Foaia de mătase T1 se ridică parțial (slide 24 px, opacitatea scade de la 100% la 40%, 450 ms, ease-out) și lasă să se vadă pantofii de hârtie. SeriesTrack: punctul 01 se umple, iar linia spre 02 se desenează în 800 ms. Ton de zâmbet, nu de cliffhanger. SFX: foșnet de mătase.
-- **Imagine (prompt, în engleză):** NO NEW SCENE GENERATION: 2x crop of M1 on one tissue-covered cream place. Composited on it: the T1 tissue sheet over a NEW prop cut-out, generated once and reused to open episode 02: a pair of small flat cut-paper shoes in warm charcoal #3B3631 card with thin matte antique dark gold foil #9F8A3F laces, placed side by side. CUT-OUT VARIANT: one single object made of matte cotton paper or card with crisp cut edges, in the strict palette cream #FAF7F1, deep navy #0E1D33, sage #4E6E60 and warm charcoal #3B3631, with matte gold foil only where named: antique dark gold #9F8A3F on cream or charcoal, brighter gold #CDB360 on deep navy; soft north-window daylight from the upper left; seen from the same gentle 30-degree top-down angle as the master plate; isolated on a fully transparent background with generous margin; no cast shadow (the shadow is drawn in code); no text, letters, numbers, logos, faces or hands.
+- **Mișcare și sunet:** Fade de 300 ms. Foaia de mătase T1 se ridică parțial (slide 24 px, opacitatea scade de la 100% la 40%, 450 ms, ease-out) și lasă să se vadă pantofii de hârtie: aceiași care au stat ascunși pe vârful din dreapta în cadrul 13, acum pe locul acoperit cu foiță din stânga machetei. SeriesTrack: punctul 01 se umple, iar linia spre 02 se desenează în 800 ms. Ton de zâmbet, nu de cliffhanger. SFX: foșnet de mătase.
+- **Imagine (prompt, în engleză):** NO NEW SCENE GENERATION: 2x crop of M1 on one tissue-covered cream place on the left of the model. Composited on it: the T1 tissue sheet over a NEW prop cut-out, generated once, reused as the hidden detail in shot 13 and again to open episode 02: a pair of small flat cut-paper shoes in warm charcoal #3B3631 card with thin matte antique dark gold foil #9F8A3F laces, placed side by side. CUT-OUT VARIANT: one single object made of matte cotton paper or card with crisp cut edges, in the strict palette cream #FAF7F1, deep navy #0E1D33, sage #4E6E60 and warm charcoal #3B3631, with matte gold foil only where named: antique dark gold #9F8A3F on cream or charcoal, brighter gold #CDB360 on deep navy; soft north-window daylight from the upper left; seen from the same gentle 30-degree top-down angle as the master plate; isolated on a fully transparent background with generous margin; no cast shadow (the shadow is drawn in code); no text, letters, numbers, logos, faces or hands.
 
 ### Cadrul 16 · 38,8–41,7 s
 
 - **Voce:** Macheta e doar o metaforă.
-- **Text pe ecran:** Subtitrare. Pe capac, în cod: „Drumuri de zi cu zi”. HUD-ul rămâne până la 42,1 s și iese cu fade de 300 ms sub CreamWipe, în timp ce intră eticheta filmării. Ritm: 10 silabe, apoi o pauză de ~0,3 s; în ultimele 0,4 s ale cadrului (de la 41,3 s) începe deja vocea sting-ului, cu subtitrarea ei (J-cut).
+- **Text pe ecran:** Subtitrare. Pe capac, în cod: „Drumuri de zi cu zi”. HUD-ul rămâne până la 42,1 s și iese sub CreamWipe, după ce a intrat eticheta filmării (în randare: fade de 150 ms, 47,61–47,76 s, cu rândul AI al sting-ului deja pe ecran). Ritm: 10 silabe, apoi o pauză de ~0,3 s; în ultimele 0,4 s ale cadrului (de la 41,3 s) începe deja vocea sting-ului, cu subtitrarea ei (J-cut).
 - **Mișcare și sunet:** Balamaua dintre metaforă și realitate: placa-master se micșorează ușor (1,00→0,96), iar capacul C1 alunecă peste ea și se închide (slide 24 px + fade, 400 ms). Rămâne cutia închisă. SFX: capac care se închide, încet.
 - **Imagine (prompt, în engleză):** NO NEW GENERATION: season asset C1 (the closed box lid) again, with 'Drumuri de zi cu zi' set in code on the blank panel.
 
@@ -412,7 +519,7 @@ people, human figures, faces, eyes, mouths, hands, fingers, mascots with faces, 
 - Teaser, înaintea balamalei: foaia de mătase se ridică de pe locul următor (slide 24 px, opacitatea scade spre 40%, 450 ms). Pe SeriesTrack, punctul curent se umple și linia spre următorul se desenează în 800 ms. Excepții: în 03, teaserul pentru 04 e un card bleumarin doar cu SeriesTrack, fără foaie de mătase și fără vreun loc de pe machetă; în 04, teaserul pentru 05 vine după partea despre serviciu, tot pe un card bleumarin.
 - Desenate doar în cod, niciodată de modelul de imagine: drumurile, liniile de creion, undele EEG stilizate (WaveGlyph), cercurile, sublinierile și tot textul. Undele apar doar pe inserturi bleumarin în 04 și 09 și nu se transformă niciodată în rețea sau în drumuri. Rețeaua neurală aurie (BrainNet) apare doar pe un insert bleumarin în episodul 08.
 - CountUp (600–900 ms, cifre tabulare, format ro-RO) doar pentru cifre confirmate, cel mult o dată pe episod (de exemplu „≈ 86 de miliarde de neuroni”).
-- Ritm: o imagine nouă la 2–4 s (singura excepție e capacul mut de 1,6 s), iar între imagini ceva se schimbă la 1,5–2,5 s (o linie, o etichetă, Mărgeaua, fraza de subtitrare).
+- Ritm: o imagine nouă la 2–4 s (excepții: capacul mut de 1,6 s și cadrul care poartă fraza-dedicație, unde schimbarea vine din card; în 01, răscrucea ține ~5,6 s), iar între imagini ceva se schimbă la 1,5–2,5 s (o linie, o etichetă, Mărgeaua, fraza de subtitrare).
 - Interzise: bounce, shake, glitch, rotiri, particule, ștampile, zoom brusc decorativ, strălucire, gradiente sau umbre pe grafice, schimbări de culoare roșu → verde. Excepție: umbra de contact a decupajelor foto (mărgeaua, obiectele), desenată în cod; graficele plate nu au nicio umbră.
 - Fără image-to-video în v1. După sezonul 1, eventual, după un estimate_only și cu aprobare, 1–2 micro-mișcări de 2–4 s pe obiecte fără chip (o foaie care se ridică). Orice clip care se deformează se respinge.
 - Sting-ul folosește un J-cut: vocea începe cu 0,4 s înainte de tăietura spre filmare, sub capacul închis, iar pauza de după ultimul cuvânt cade sub cortina cardului final. Tăietura spre cardul final vine la exact 3,2 s de filmare, indiferent de dublă.
@@ -432,7 +539,7 @@ Tot textul se compune în Remotion, cu Fraunces și Inter și cu ș/ț cu virgul
 - Subtitrările arată forma scrisă (Synaptica, neurofeedback), nu pe cea trimisă la TTS.
 - Se ascund sub citat, pe capacul mut și sub cardul de teaser.
 5. Etichete (LabelChip): 1–3 cuvinte („MĂRGEAUA”, „DRUM BĂTĂTORIT”), câte una pe ecran. Nu numesc locuri ale machetei și nu conțin funcții ale creierului.
-6. Citatul-pilon: card bleumarin sub HUD, cu o singură propoziție în Fraunces Semibold („Nu ține doar de voință.”).
+6. Citatul-pilon: card bleumarin sub HUD, cu o singură propoziție în Fraunces Semibold („Nu ține doar de voință.”). Fraza-dedicație, doar în episoadele care o au, stă pe un card de același fel, în același loc, după ce citatul a ieșit: Fraunces Regular, cel mult două rânduri, fără voce și fără subtitrare (în 01: „Pentru cine a citit și el / de trei ori același paragraf.”).
 7. Inserturile cu unde (doar în 04 și 09): „Unde stilizate, reprezentare ilustrativă · voce generată cu AI” (Inter Semibold 26 px). În 04, cât timp vocea vorbește despre brainmapping, apare și „Brainmapping-ul de la Synaptica nu are rol de diagnostic.” (cu opțiunea „eeg”: „Evaluarea EEG de la Synaptica nu are rol de diagnostic.”), până când clientul aprobă disclaimerul extins.
 8. Filmarea reală (sting-ul): ClinicPill bleumarin pe două rânduri, cu text crem la opacitate plină: „Synaptica · Cluj-Napoca” și „Filmare reală · voce generată cu AI”. Nimic nu stă peste mâini.
 9. Teaser (înaintea balamalei): card bleumarin cu SeriesTrack (10 puncte; cel curent plin, iar linia spre următorul se desenează), „EPISODUL URMĂTOR · 02” și titlul în Fraunces. HUD-ul rămâne deasupra. Replica rostită, cu tot cu „Urmează:”, are cel mult 10 silabe (titlul, cel mult 7); un titlu mai lung stă doar pe card (de exemplu, pentru 07: „Urmează: gândurile de seară.”). În 03, cardul spune „EPISODUL URMĂTOR · 04” și „Fără machetă”, nu titlul despre brainmapping. În 04, după partea despre serviciu: „EPISODUL URMĂTOR · 05” și „Înapoi la machetă”.
@@ -500,7 +607,7 @@ Stratul de pronunție (data/pron_ro.json, formă afișată → formă trimisă) 
 - Theta → Teta, Alpha → Alfa, Hz → herți, în ambele coloane.
 Rescrierile nu folosesc litere străine de română (fără í sau é). Candidații IPA se confirmă în testul de voce. Când „EEG” e în voce, folosim forma articulată („evaluarea EEG”), nu „o evaluare EEG”, unde patru /e/ la rând se pot pierde. Pe eleven_v4, cifrele rămân în forma scrisă obișnuită, cum cere ghidul modelului; un număr îl scriem în litere doar dacă testul arată un acord greșit („douăzeci de ședințe”). Subtitrările arată mereu forma afișată.
 
-Normalizatorul (tools/pron.py) face NFC, respinge ş/ţ/Ş/Ţ cu sedilă și „ã” și semnalează cuvintele care sunt greșite fără diacritice (si, sa, in, fara, dupa, pana, isi, iti…), eventual cu hunspell ro_RO. Nu respinge niciodată un rând doar pentru că nu are diacritice: „Macheta e doar o metaforă.” e corect.
+Normalizatorul (tools/pron.py) face NFC, respinge ș, ț, Ș și Ț scrise cu sedilă (U+015F, U+0163, U+015E, U+0162) și „a” cu tildă (U+00E3), apoi semnalează cuvintele care sunt greșite fără diacritice (si, sa, in, fara, dupa, pana, isi, iti…), eventual cu hunspell ro_RO. Nu respinge niciodată un rând doar pentru că nu are diacritice: „Macheta e doar o metaforă.” e corect.
 
 După generare: Whisper large-v3 local, aliniat pe script, dă un diff automat (cuvinte sărite sau adăugate), iar tools/pace.py măsoară ritmul pe vorbire, cu pauzele scăzute. La primele episoade, un vorbitor nativ verifică accentul: evaluare, ședință, Cluj-Napoca, brainmapping, neurofeedback, feedback, Mărgeaua, machetă, metaforă și, dacă apare, „circulă” (accent pe prima silabă).
 
@@ -512,7 +619,7 @@ Previzualizări gratuite, deja descărcate (trimise ca fișiere audio):
 
 ## Anexa F. Formatul serialului, în detaliu
 
-Sezonul 1 are 10 episoade de cel mult 57 s, în format 9:16, organic pe Instagram și Facebook (același fișier, aceeași descriere). Pilotul are ~49 s; e o estimare, pentru că tabelul de cadre se re-temporizează după dubla reală. Reclamele de 15–30 s rămân cu Rebeca la cameră, cum cere manualul.
+Sezonul 1 are 10 episoade de cel mult 57 s, în format 9:16, organic pe Instagram și Facebook (același fișier, aceeași descriere). Pilotul randat are 55,67 s, cu fraza-dedicație fără voce de ~4 s (tabelul de cadre, cu timpii planificați, pornea de la ~49 s). Reclamele de 15–30 s rămân cu Rebeca la cameră, cum cere manualul.
 
 Ritm: un episod pe săptămână, în aceeași zi și la aceeași oră, alternând cu reel-urile reale ale Rebecăi, ca fața umană a clinicii să rămână pe primul loc. Pornim după sărbători (de exemplu în a doua săptămână din ianuarie 2027), doar după ce trece poarta de lansare (vezi conformitatea), și cu 3 episoade gata înainte de prima postare: 01, 02 și 03 („O zi pe scaun”), ca „Episodul următor” să fie mereu o promisiune ținută. Episodul despre brainmapping e 04 și se publică doar după ce își trece porțile. Dacă 04 nu și-a trecut porțile până la lansare, 03 anunță episodul despre somn, care devine 04, și renumerotăm (numerele și titlurile sunt parametri în JSON); teaserul din 03 se fixează abia atunci. Regulile de final țin de temă, nu de număr: episoadele despre somn, clipuri și gândurile de seară rămân fără sting și fără buton și nu se promovează, iar episodul despre brainmapping rămâne fără sting, oriunde ar ajunge în ordine. Sezonul durează cam 2,5 luni.
 
@@ -523,12 +630,13 @@ Elemente recurente:
 - Mărgeaua și refrenul ei;
 - placa-master;
 - citatul-pilon, ca ultim rând al metaforei;
+- un singur gest pe episod, după pilon și fără nicio cerere (fraza-dedicație, detaliul ascuns, pasul de seară sau întrebarea din descriere; §12);
 - teaserul cu foaia de mătase și formula „Urmează: …” (cel mult 10 silabe rostite), înaintea balamalei;
 - balamaua „Macheta e doar o metaforă.”, cu capacul care se închide (în 04: „Macheta e doar o metaforă, nu o măsurătoare.”, imediat după hook);
 - sting-ul „despre noi”, identic, cu excepția episoadelor 04, 05, 06 și 07, unde lipsește;
 - cardul final, cu buton (01–04, 08–10) sau fără buton (05–07).
 
-Bugetul de timp de la episodul 02: „Data trecută: …” adaugă ~2 s (cel mult 9 silabe de voce, de exemplu „Data trecută: paragraful.”), iar capacul scade de la 1,6 la 1,2 s, așa că episodul 02 ajunge la ~51 s. Episoadele fără sting și cu cardul final scurt (05, 06, 07) au ~46–48 s. Episodul 04 are altă structură și un card final de 6 s, în total ~50–55 s.
+Bugetul de timp de la episodul 02: „Data trecută: …” adaugă ~2 s (cel mult 9 silabe de voce, de exemplu „Data trecută: paragraful.”), iar capacul scade de la 1,6 la 1,2 s, așa că episodul 02 ajunge la ~51 s în timpii planificați și, după măsura pilotului randat (52,08 s fără fraza-dedicație, față de 49,4 s planificat), la ~54 s. O frază-dedicație care adaugă ~3,6 s încape sub 57 s doar dacă scurtăm altceva. Episoadele fără sting și cu cardul final scurt (05, 06, 07) au ~46–48 s. Episodul 04 are altă structură și un card final de 6 s, în total ~50–55 s.
 
 Continuitate:
 - Placa-master rămâne aceeași tot sezonul.
@@ -546,8 +654,8 @@ Ca publicul să poată urmări seria:
 La finalul sezonului facem o postare carusel cu toate episoadele și, opțional, macheta tipărită ca afiș sau construită de-adevăratelea pentru recepția clinicii.
 
 Participare fără engagement bait: reel-ul nu cere nimic.
-- După fiecare episod punem în Story un sticker de sondaj cu 2–3 situații de zi cu zi scrise de noi („Ce situație explicăm într-un episod viitor?”: „Melodia care nu ne iese din cap” / „Lista refăcută de trei ori” / „Ideea care vine la duș”) și un quiz cu o informație din episod. Nu folosim stickerul cu text liber, deci nimeni nu scrie acolo despre obiceiurile sau despre sănătatea lui. Variantele evită uitarea (chei, nume), ecranul și orice obicei apropiat de sănătate sau de dependențe.
-- Deasupra stickerului scriem „Fără detalii personale sau legate de sănătate.”, pentru că la orice Story se poate răspunde în privat. Un astfel de răspuns se șterge imediat și nu se folosește deloc, nici parafrazat: din momentul în care îl primim, ar fi o informație sensibilă (GDPR art. 9).
+- După fiecare episod punem în Story un sticker de sondaj cu 2–3 situații de zi cu zi scrise de noi („Ce situație explicăm într-un episod viitor?”: „Melodia care nu ne iese din cap” / „Coada care pare să nu se miște” / „Ideea care vine la duș”) și un quiz cu o informație din episod. Nu folosim stickerul cu text liber, deci nimeni nu scrie acolo despre obiceiurile sau despre sănătatea lui. Variantele evită uitarea (chei, nume), ecranul și orice obicei apropiat de sănătate sau de dependențe.
+- Deasupra stickerului scriem „Fără detalii personale sau legate de sănătate.”, pentru că oricine ne poate scrie în privat, chiar dacă la aceste Story-uri oprim răspunsurile prin mesaj. Un astfel de răspuns se șterge imediat și nu se folosește deloc, nici parafrazat: din momentul în care îl primim, ar fi o informație sensibilă (GDPR art. 9).
 - Rezultatele nu se anunță și nu schimbă ordinea sezonului, iar niciun episod nu pomenește un vot („ați ales”, „ați votat”).
 - După selecție ștergem Story-ul, inclusiv din arhivă, în cel mult 30 de zile, fără capturi de ecran.
 - Regula și prelucrarea comună cu Meta pentru statisticile paginii intră în politica de confidențialitate.
@@ -564,23 +672,24 @@ Dacă clientul vrea totuși text liber, întrebarea devine „Ce situație de zi
 | 4,5–6,1 s | CreamWipe, apoi capacul cutiei cu „Drumuri de zi cu zi”, fără voce (1,6 s în pilot, 1,2 s de la episodul 02). Capacul se ridică și dezvăluie macheta. |
 | 6,1–25,4 s | Mecanismul spus prin metaforă (drumul curent auriu, Mărgeaua, intersecțiile ca linii de creion), pe crop-uri din placa-master și obiecte decupate. O idee pe cadru; adnotările se desenează. Callback la obiectul din hook. |
 | 25,4–32,0 s | Refrenul („Mărgeaua are un obicei: merge pe unde a mai mers.”) și drumul bătătorit („Iar drumul bătut se lărgește.”): pe ramura obișnuinței, urma punctată devine o linie continuă în cărbune cald, care se îngroașă o singură dată. Un obicei, nu un rezultat, și niciodată în auriu. |
-| 32,0–36,2 s | Pilonul, ca ultim rând al metaforei: pull-back la placa întreagă, cardul-citat („Nu ține doar de voință.”) și singurul punch-in din episod. Urmează o propoziție care universalizează („Ni se întâmplă tuturor.”), pe un alt cadru. |
-| 36,2–38,8 s | Teaser calm, înaintea balamalei, cu HUD-ul încă pe ecran: foaia de mătase se ridică de pe locul următor, SeriesTrack-ul se umple, „Urmează: …” (cel mult 10 silabe rostite; un titlu mai lung stă doar pe card). Excepție: în 03, teaserul pentru 04 e un card bleumarin doar cu SeriesTrack („Urmează: fără machetă.”), fără foaie de mătase și fără vreun loc de pe machetă. |
+| 32,0–36,2 s | Pilonul, ca ultim rând al metaforei: pull-back la placa întreagă, cardul-citat („Nu ține doar de voință.”) și singurul punch-in din episod. Urmează o propoziție care universalizează („Ni se întâmplă tuturor.”), pe un alt cadru. Detaliul ascuns, în episoadele care îl au, se vede doar în cadrul larg cu pilonul și iese înainte de teaser (în 01: pantofii episodului 02, pe vârful peninsulei din dreapta). |
+| +3,6 s (doar cu fraza-dedicație) | Gestul principal al episodului, unul singur (§12). În episoadele despre situații sociale, cardul-citat iese odată cu replica, apoi, fără voce, fraza-dedicație stă ~4 s pe un card bleumarin, în același loc, pe același cadru (în 01: „Pentru cine a citit și el de trei ori același paragraf.”, Fraunces Regular, două rânduri). Fără verbul „trimite” și fără nicio cerere. În episoadele de seară, aici vine pasul de încercat; rândul de păstrare, dacă există, stă doar pe ecran și rar. Detaliul ascuns și întrebarea din descriere nu adaugă timp. |
+| 36,2–38,8 s | Teaser calm, înaintea balamalei, cu HUD-ul încă pe ecran: foaia de mătase se ridică de pe locul următor (în 01, peste aceiași pantofi, în stânga machetei), SeriesTrack-ul se umple, „Urmează: …” (cel mult 10 silabe rostite; un titlu mai lung stă doar pe card). Excepție: în 03, teaserul pentru 04 e un card bleumarin doar cu SeriesTrack („Urmează: fără machetă.”), fără foaie de mătase și fără vreun loc de pe machetă. |
 | 38,8–41,7 s | Balamaua: capacul se închide peste machetă. „Macheta e doar o metaforă.” HUD-ul iese. În ultimele 0,4 s ale cadrului începe deja vocea sting-ului (J-cut). În 04, balamaua e „Macheta e doar o metaforă, nu o măsurătoare.” și închide macheta imediat după hook. |
 | 41,7–44,9 s | Sting-ul „despre noi”, identic în fiecare episod și fără nicio legătură cu tema: 3,2 s de filmare reală (mâini și senzori), eticheta „Filmare reală · voce generată cu AI” și replica fixă „Synaptica: antrenament cerebral cu neurofeedback.”, începută cu 0,4 s mai devreme, sub capacul închis; pauza de după punct cade sub cortina cardului final. Fără brainmapping, fără „primul pas”, fără beneficiu și fără verbe de schimbare. Lipsește în 04, 05, 06 și 07: acolo, după balama (în 04, după partea despre serviciu și teaser), urmează direct cardul final. |
 | 44,9–49,4 s | Cardul final cu buton: logo auriu (singura apariție a logoului), un singur buton terracotta cu CTA-ul neutru „Detalii și programări” (același text ca în descriere), regula de aur integral, „Imagini și voce generate cu AI.” și pictograma UE; 4,5 s (6,0 s în 04). În 05, 06 și 07, cardul final fără buton: logo, „Drumuri de zi cu zi · o serie Synaptica Cluj”, „Episodul următor: …”, rândul AI și „Conținut educativ, cu caracter general.”; 4,0 s. Fără voce, doar un chime discret. Limita fermă a oricărui episod: 57 s. |
 
 ## Anexa H. Conformitate, punct cu punct
 
-- Fețe și oameni: nu generăm nicio față și niciun om. Mărgeaua e o bilă de hârtie aurie, fără chip, verificată la QA. Apar doar oameni reali (mâinile Rebecăi, în sting), cu acord confirmat. Așa respectăm „NU fețe generate AI”. Lipsa fețelor nu scoate însă seria de sub AI Act. Tratăm episoadele ca intrând sub art. 50(4) (imagini fotorealiste ale unor obiecte plauzibile, voce realistă, context comercial), deci dezvăluirea vizibilă e obligatorie și nu se scoate.
+- Fețe și oameni: nu generăm nicio față și niciun om. Mărgeaua e o bilă de hârtie aurie, fără chip, verificată la QA. Apar doar oameni reali (mâinile Rebecăi, în sting), cu acord confirmat. Așa respectăm „NU fețe generate AI”. Lipsa fețelor nu scoate însă, singură, seria de sub AI Act. Din prudență, tratăm episoadele ca și cum ar intra sub art. 50(4) (imagini fotorealiste ale unor obiecte plauzibile, voce realistă, context comercial), deci la noi dezvăluirea vizibilă e obligatorie și nu se scoate (§12, Anexa L).
 - Etichetarea AI, la fiecare episod. Numim exact ce e generat: imaginile și vocea (animația o facem noi, în Remotion). Pe orice cadru cu voce AI, mențiunea vocii e pe ecran:
   - eticheta AI a Meta, activată pe Instagram și pe Facebook;
   - „Imagini și voce generate cu AI” (Inter Semibold 32 px, crem pe bleumarin), în cardul hook, din primul frame până la 3,2 s, cu pictograma UE;
-  - HUD-ul, cu „Imagini și voce generate cu AI · reprezentare ilustrativă”, cât timp sunt pe ecran imagini generate, inclusiv pe capac și pe teaser. Un reel se redă în buclă, iar o etichetă pusă doar la început nu îi informează pe cei care intră mai târziu (ghidul Comisiei C(2026) 7702, ¶143);
+  - HUD-ul, cu „Imagini și voce generate cu AI · reprezentare ilustrativă”, cât timp sunt pe ecran imagini generate, inclusiv pe capac și pe teaser. Un reel se redă în buclă, iar o etichetă pusă doar la început nu îi informează pe cei care intră mai târziu (ghidul Comisiei C(2026) 7702 final, publicat în Jurnalul Oficial ca C/2026/6005, ¶143);
   - „Unde stilizate, reprezentare ilustrativă · voce generată cu AI” pe inserturile din 04 și 09;
   - „Filmare reală · voce generată cu AI” pe filmarea din clinică;
   - „Imagini și voce generate cu AI.” și pictograma UE pe cardul final, în ambele forme;
-  - în descriere: „Imagini și voce generate cu inteligență artificială (AI). Reprezentare ilustrativă.”;
+  - în descriere: „Imagini și voce generate cu AI (inteligență artificială). Reprezentare ilustrativă.”;
   - un jurnal AI pe episod.
 - Metafora e separată de serviciu, având în vedere investigația PressOne/Snoop din 7 dec. și declarația APR din 17 dec.:
   - numele nu conțin „atlas”, „minte”, „hartă”, „hârtie”, „planșă”, „semnal” sau „Impuls”: seria e „Drumuri de zi cu zi”, personajul e „Mărgeaua”, iar numerotarea e „Episodul 01”. La Synaptica, „pe hârtie” înseamnă deja printul de brainmapping (hook-ul aprobat „Vezi-ți creierul pe hârtie.”, insertul din reclama 1 „harta creierului pe hârtie”), iar „semnal” e cuvântul din explicațiile EEG ale brandului. „Atlasul minții” și „Drumuri de hârtie” rămân doar opțiuni ale clientului, pe care nu le recomandăm;
@@ -601,10 +710,10 @@ Dacă clientul vrea totuși text liber, întrebarea devine „Ce situație de zi
 - „Personalizat” nu apare lângă brainmapping și nici peste filmările cu senzorii NeurOptimal până când clientul nu arată concret ce se personalizează. Altfel ar fi o informație înșelătoare despre serviciu (Legea 363/2007, art. 6).
 - Limbaj: situațiile le spunem la persoana I plural („noi”). Nu folosim „tu” cu o stare și nu punem întrebări despre starea privitorului; hook-urile aprobate care sunt întrebări se rescriu ca enunțuri. Despre Synaptica, naratorul vorbește la persoana a treia, ca să nu pară angajat al clinicii. În voce și în textul de pe ecran nu apar: vindecă, tratează, terapie, diagnostic, boală, tulburare, anxietate, ADHD, insomnie, depresie, dependență, detox, stres, scanare, simptom, pacient, nici „clinică”, „garantat”, „definitiv” sau „miracol”. În episodul 02 nu apar nici „memorie”, nici „uităm”, nici „pilot automat”. Excepții, doar scrise pe ecran: regula de aur de pe cardul final și, în episodul 04, rândul „Brainmapping-ul de la Synaptica nu are rol de diagnostic.” (de confirmat cu clientul; precedent în VSL: „Exemplu ilustrativ, nu diagnostic”).
 - Fără înainte/după. Drumul bătătorit e același drum pe care tocmai a mers Mărgeaua, îngroșat o singură dată, continuu, pe aceeași placă, în cărbune cald și fără schimbare de culoare: un obicei, nu un rezultat. Drumurile episoadelor trecute redevin linii de creion, deci macheta nu „se aprinde” de-a lungul sezonului, iar episodul 10 nu arată o imagine aurie completă. Mărgeaua nu se transformă. Fără morph roșu→verde și fără contoare de rezultate. Fraza-pilon e varianta prudentă „Nu ține doar de voință.”, aleasă de client pe 20 decembrie 2026 în locul afirmației categorice din manual („Nu e lipsă de voință.”, pilonul 1). Folosim doar cifre confirmate: 5 senzori, ~33 de minute, ~20 de ședințe cu nota „Numărul diferă de la o persoană la alta”, aproximativ 86 de miliarde de neuroni.
-- Fără engagement bait. Nu cerem like, follow, share, tag sau comentarii, nu legăm povestea de voturi și nu oferim nimic în schimbul interacțiunii (regula Meta anti-spam). Participarea se face doar prin stickere native de Story, cu variante scrise de noi, iar niciun episod nu pomenește rezultatele unui sondaj.
+- Fără engagement bait. Nu cerem aprecieri, distribuiri, etichetări sau comentarii și nici să ne urmărească cineva, nu legăm povestea de voturi și nu oferim nimic în schimbul interacțiunii (regula Meta anti-spam). Participarea se face doar prin stickere native de Story, cu variante scrise de noi, iar niciun episod nu pomenește rezultatele unui sondaj. Excepția aprobată: întrebarea-subiect din descriere, cam într-un episod din trei. Gestul fiecărui episod nu cere nimic; fraza-dedicație nu folosește verbul „trimite” și se testează înainte de a deveni regulă (§12).
 - Confidențialitate:
   - stickerul de sondaj are 2–3 situații de zi cu zi scrise de noi, fără text liber, și evită uitarea, ecranul și orice obicei apropiat de sănătate sau de dependențe;
-  - deasupra lui scriem „Fără detalii personale sau legate de sănătate.”, pentru că la orice Story se poate răspunde în privat; orice răspuns cu informații despre sănătate se șterge imediat și nu se folosește deloc, nici parafrazat;
+  - deasupra lui scriem „Fără detalii personale sau legate de sănătate.”, pentru că oricine ne poate scrie în privat, chiar dacă la aceste Story-uri oprim răspunsurile prin mesaj; orice răspuns cu informații despre sănătate se șterge imediat și nu se folosește deloc, nici parafrazat;
   - după selecție ștergem Story-ul, inclusiv din arhivă, în cel mult 30 de zile, fără capturi de ecran;
   - politica de confidențialitate descrie regula și numește prelucrarea comună cu Meta pentru statisticile paginii (CJUE, C-210/16);
   - pot răspunde și conturi de 13–17 ani, așa că nu contactăm pe nimeni în privat și nu cerem detalii;
@@ -660,7 +769,7 @@ Unde lucrăm: în video/synaptica-anim/, un folder copiat din synaptica-reels-no
   - EndCardSeries, în două forme: cu buton (props cta, url, address, aiLine, euIcon, extraDisclaimer, hold) și fără buton (seriesLine, nextLine, aiLine, euIcon, eduLine);
 - refolosite din lib.tsx: Subtitles (cu banda la 0,85 pe plăcile crem), ClinicPill (cu un al doilea rând), Insert, IconMagnifier, useFonts; din VSL: WaveGlyph (doar 04 și 09); din R9.tsx: BrainNet, mutat în lib.tsx, doar pentru episodul 08;
 - unelte noi:
-  - tools/pron.py: NFC, respinge ş/ţ cu sedilă și „ã”, semnalează cuvintele greșite fără diacritice și alege coloana IPA sau rescrierea după model, din data/pron_ro.json;
+  - tools/pron.py: NFC, respinge ș/ț scrise cu sedilă (U+015F, U+0163) și „a” cu tildă (U+00E3), semnalează cuvintele greșite fără diacritice și alege coloana IPA sau rescrierea după model, din data/pron_ro.json;
   - tools/align_script.py: Whisper large-v3 local aliniat pe script, pornind de la prototipul de test (pe referință a potrivit 188 din 194 de cuvinte), pe care îl adăugăm în repo odată cu șablonul;
   - tools/pace.py: silabe pe secundă doar pe vorbire, din timestamp-urile Whisper (golurile de peste 0,12 s se scad ca pauze), cu țintă ~4,6 și cel mult 4,9 pe replică, plus durata totală (≤ 57 s), durata replicii din sting (≤ 3,6 s fără pauza finală) și un raport pe replică;
   - tools/qa_images.py: detector de fețe, text în imagine, distanța față de paletă, rezoluție și contrastul auriului față de fondul de sub el (cel puțin 3:1 pentru grafice). Conturul machetei se verifică de mână pe contact sheet și orb, cu 3 oameni care nu știu proiectul („Ce formă vedeți?”);
@@ -688,6 +797,7 @@ Pe episod: 5–7 h de lucru efectiv după ce există șablonul; primele 2–3 ep
 - paletă, cu terracotta doar pe buton, și cele două fonturi;
 - contrastul auriului și un singur drum auriu;
 - cel mult trei elemente de text deodată;
+- un singur gest principal (§12), fără nicio cerere în voce, pe ecran sau în descriere; detaliul ascuns, dacă există, iese înainte de teaser;
 - logo doar pe cardul final;
 - mențiunea vocii AI pe ecran pe orice cadru cu voce: rândul din HUD, eticheta insertului, eticheta „Filmare reală · voce generată cu AI”;
 - sting-ul identic cu cel din episodul 01 (sau absent în 04–07) și forma corectă a cardului final;
@@ -697,7 +807,7 @@ Pe episod: 5–7 h de lucru efectiv după ce există șablonul; primele 2–3 ep
 Lucrăm în loturi: câte 4 scripturi aprobate deodată, cu vocile generate într-o singură sesiune. Înainte de fiecare lot rulăm crawl_gate.py. Dacă pe paginile verificate apare o potrivire care nu e pe lista albă, lotul nu se publică.
 
 Credite (o singură estimare ElevenLabs, gratuită, pe 19 dec.: ~204 credite pentru o imagine cu gemini-nano-banana-3, ~0,04 USD; restul sunt calculele noastre, de confirmat cu estimate_only înainte de fiecare lot; upscale-ul la 8K nu e estimat):
-- Pilotul are 9 generări de bază: cartea, M1, capacul, mărgeaua, foaia de mătase, plicul, clopoțelul, foaia de calendar și pantofii de hârtie (teaserul pentru 02). Cu reîncercări și un upscale la 8K ajungem la ~12–20 de generări. Patru dintre ele sunt active de sezon, făcute o singură dată.
+- Pilotul are 9 generări de bază: cartea, M1, capacul, mărgeaua, foaia de mătase, plicul, clopoțelul, foaia de calendar și pantofii de hârtie (teaserul pentru 02 și detaliul ascuns din cadrul 13). Cu reîncercări și un upscale la 8K ajungem la ~12–20 de generări. Patru dintre ele sunt active de sezon, făcute o singură dată.
 - De la episodul 02: ~4–7 generări noi pe episod.
 - Vocea: ~600–700 de caractere × 2 duble pe episod.
 - Testul de stil, testul de voce (inclusiv proiectarea unei voci cu Voice Design) și foley-ul se fac o singură dată.
@@ -720,7 +830,7 @@ Opțiune pentru premium maxim: o machetă reală de hârtie, tăiată cu laserul
 - Numele și asocierile:
   - „Drumuri de zi cu zi” e un nume general, mai greu de „deținut”. Verificăm înainte de lansare că nu e folosit de alt brand și că #DrumuriDeZiCuZi e liber. Rezerva e „Drumurile zilei”.
   - „Mărgeaua” poate părea copilăresc. Registrul de muzeu și paleta îl țin sobru, dar îl testăm cu 3–5 oameni din public. Rezerva e „Punctul de aur”.
-  - Paragraful recitit și distragerea la fiecare notificare seamănă cu meme-urile despre ADHD. De aceea personajul nu mai e „Impulsul”, pilonul e urmat de „Ni se întâmplă tuturor.”, iar descrierea spune „mai ales în zilele pline”.
+  - Paragraful recitit și distragerea la fiecare notificare seamănă cu meme-urile despre ADHD. De aceea personajul nu mai e „Impulsul”, iar pilonul e urmat de „Ni se întâmplă tuturor.”, care apare și în descriere. Rândul „mai ales în zilele pline” a ieșit din descriere, pentru că nu avea sursă.
   - Dacă clientul vrea totuși „Atlasul minții” sau „Drumuri de hârtie”, riscul de asociere cu „harta creierului” și cu printul de brainmapping revine. Îl documentăm atunci ca decizie a clientului.
   Numele sunt parametri în JSON.
 - Episodul 02: ideea inițială („Ochelarii de pe nas”) trimitea la clișeul reclamelor despre declinul cognitiv legat de vârstă (directiva iMediSync numește explicit Alzheimer și demența), iar /pricing promite „memorie mai clară”. Varianta „Pe pilot automat” („Am ajuns la birou. Nu știm cum.”) descria o pierdere de memorie, semăna cu o întrebare din chestionarele pentru disociere și relua argumentul din VSL pentru 20 de ședințe. Rămâne „Același drum”: fără „memorie”, „uităm”, „declin” sau „pilot automat”, fără mașină sau volan, publicat doar după poarta extinsă.
@@ -729,7 +839,7 @@ Opțiune pentru premium maxim: o machetă reală de hârtie, tăiată cu laserul
 - Încadrarea legală: Meta poate trata macheta drept fotografie, iar după AI Act imaginile fotorealiste ale unor obiecte plauzibile, cu o voce realistă, pot conta drept deepfake. Atenuare: dezvăluirea vizibilă din primul frame, rândul din HUD care numește imaginile și vocea, eticheta AI a Meta și rândul din descriere sunt obligatorii la fiecare episod și nu se scot pe parcursul sezonului.
 - Seria poate fi prea calmă pentru Reels, cu retenție slabă. Atenuare: hook complet vizibil și rostit în ~2 s, imagine nouă la 2–4 s, mișcare la 1,5–2,5 s, un zâmbet și un refren pe episod, cel mult 57 s. Măsurăm primele 3 episoade și, dacă e nevoie, trecem la alternativa „Călătoriile Mărgelei”.
 - Capacul mut de la ~4,5 s, repetat în fiecare episod, poate crea o scădere de retenție. Atenuare: 1,6 s în pilot și 1,2 s de la episodul 02, cu foley. Urmărim retenția la 5 s și îl scurtăm sau îl scoatem dacă scade.
-- Ritmul vocii: un număr bun de cuvinte pe minut poate ascunde replici prea dense, iar pauzele reale ale naratorului lungesc episodul. Atenuare: pace.py măsoară silabele pe secundă doar pe vorbire (țintă ~4,6, cel mult 4,9 pe replică), planificăm 0,3 s după fiecare punct și 0,12 s la virgulă, iar tabelul de cadre se re-temporizează după dubla reală. Replica din sting e cea mai densă și singura cu o limită fermă de imagine (filmarea se termină la 4,2 s în clipul sursă): 16 silabe, ~3,6 s cu pauza de la două puncte. Atenuare: J-cut de 0,4 s sub capacul închis, pauza finală sub cortina cardului final și „Cluj” scos din voce (îl spune eticheta). Dacă dubla tot depășește 3,6 s, regenerăm doar replica sau o punem pe cardul bleumarin, unde nu avem limita filmării. Odată fixată, replica rămâne identică în toate episoadele. Pilotul are ~42 s de voce și ~49 s în total, ca estimare, deci rămâne rezervă până la 57 s.
+- Ritmul vocii: un număr bun de cuvinte pe minut poate ascunde replici prea dense, iar pauzele reale ale naratorului lungesc episodul. Atenuare: pace.py măsoară silabele pe secundă doar pe vorbire (țintă ~4,6, cel mult 4,9 pe replică), planificăm 0,3 s după fiecare punct și 0,12 s la virgulă, iar tabelul de cadre se re-temporizează după dubla reală. Replica din sting e cea mai densă și singura cu o limită fermă de imagine (filmarea se termină la 4,2 s în clipul sursă): 16 silabe, ~3,6 s cu pauza de la două puncte. Atenuare: J-cut de 0,4 s sub capacul închis, pauza finală sub cortina cardului final și „Cluj” scos din voce (îl spune eticheta). Dacă dubla tot depășește 3,6 s, regenerăm doar replica sau o punem pe cardul bleumarin, unde nu avem limita filmării. Odată fixată, replica rămâne identică în toate episoadele. Pilotul randat are 55,67 s, cu fraza-dedicație fără voce de ~4 s, deci rezerva până la 57 s a scăzut la ~1,3 s.
 - Lizibilitatea auriului: liniile aurii subțiri pe hârtie crem dispar pe telefon, iar 85% dintre oameni se uită fără sunet. Atenuare:
   - auriu închis #9F8A3F pe crem;
   - drumul auriu de 8 px și cercuri de cel puțin 4 px;
@@ -789,7 +899,7 @@ Opțiune pentru premium maxim: o machetă reală de hârtie, tăiată cu laserul
 
 ## Anexa L. Etichetarea AI, cu motivarea
 
-Etichetăm fiecare episod în patru straturi. Nu e o alegere de stil: o tratăm ca obligație legală. Numim exact ce e generat, adică imaginile și vocea; animația o facem noi, în Remotion.
+Etichetăm fiecare episod în patru straturi. Nu e o alegere de stil. Obligația sigură e regula Meta pentru imagini și voci realiste; față de AI Act, etichetarea e o asigurare ieftină (§12). Numim exact ce e generat, adică imaginile și vocea; animația o facem noi, în Remotion.
 
 1. Meta: la postare, pe Instagram și pe Facebook, activăm comutatorul „Etichetă AI” (AI label). Vocea e generată și sună realist. Din 2 dec. 2026, Meta nu mai recomandă (Reels, Explore, sugestii) conținutul realist generat cu AI și neetichetat, iar uneori nici profilurile care îl postează.
 2. Pe ecran, pe toată durata clipului, pentru că un reel se redă în buclă și mulți intră în clip după primele secunde. Oricine intră, la orice secundă, vede mențiunea imaginilor și a vocii:
@@ -798,14 +908,14 @@ Etichetăm fiecare episod în patru straturi. Nu e o alegere de stil: o tratăm 
 - „Unde stilizate, reprezentare ilustrativă · voce generată cu AI” pe inserturile din 04 și 09;
 - „Filmare reală · voce generată cu AI” în eticheta de pe filmarea din clinică, ca să fie clar ce e real și ce nu;
 - „Imagini și voce generate cu AI.” și pictograma UE pe cardul final, în ambele forme (cu buton și fără).
-3. În descriere, deasupra disclaimerului: „Imagini și voce generate cu inteligență artificială (AI). Reprezentare ilustrativă.” (forma întreagă, pentru cei care nu recunosc prescurtarea).
+3. În descriere, deasupra disclaimerului: „Imagini și voce generate cu AI (inteligență artificială). Reprezentare ilustrativă.” Începe cu aceeași formulare ca pe ecran, iar paranteza explică prescurtarea.
 4. Intern:
 - un jurnal AI pe episod: unelte și modele, ce e generat, unde e etichetat, acordurile, fișa vocii;
 - o decizie scrisă despre cine e „implementatorul” (în engleză, deployer) după AI Act.
 
 De ce așa:
-- Tratăm episoadele ca intrând sub art. 50(4) AI Act: imagini fotorealiste ale unor obiecte plauzibile (stilul cere chiar „fotografia unei machete făcute de mână”) și o voce realistă care vorbește despre un serviciu real, peste filmări reale, într-un context comercial. Lipsa fețelor nu scoate seria din definiția deepfake-ului (art. 3 pct. 60), care acoperă persoane, obiecte, locuri, entități sau evenimente.
-- Ghidul Comisiei privind art. 50 (C(2026) 7702 final, 5 nov. 2026) cere ca dezvăluirea să fie clară și distinctă, perceptibilă fără unelte speciale (¶117), și spune că o dezvăluire pusă doar la început nu îi informează suficient pe cei care intră mai târziu (¶143). De aceea eticheta din cardul hook are 32 px, rândul din HUD 26 px, iar eticheta de pe inserturi 26 px (Inter Semibold); toate stau pe fond bleumarin, cu contrast mare, și rămân pe ecran cât se văd imagini generate sau se aude vocea AI, nu doar 3 s la început.
+- Din prudență, tratăm episoadele ca și cum ar intra sub art. 50(4) AI Act. Pentru voce, ghidul final al Comisiei (C/2026/6005) trece vocea AI pentru personaje fictive, inclusiv în animație, printre exemplele care nu sunt deepfake. Pentru imagini, întrebarea rămâne deschisă: stilul cere „fotografia unei machete făcute de mână”, iar definiția deepfake-ului (art. 3 pct. 60) acoperă și obiecte, locuri, entități sau evenimente, nu doar persoane. Obligația devine sigură dacă vocea imită o persoană reală sau dacă apare o persoană ori un produs fotorealist.
+- Ghidul Comisiei privind art. 50 (C(2026) 7702 final, adoptat pe 5 noiembrie 2026 și publicat în Jurnalul Oficial ca C/2026/6005) cere ca dezvăluirea să fie clară și distinctă, perceptibilă fără unelte speciale (¶117), și recomandă ca, pentru cei care intră în conținut după început, dezvăluirea să fie repetată mai târziu, unde e posibil (¶143). De aceea eticheta din cardul hook are 32 px, rândul din HUD 26 px, iar eticheta de pe inserturi 26 px (Inter Semibold); toate stau pe fond bleumarin, cu contrast mare, și rămân pe ecran cât se văd imagini generate sau se aude vocea AI, nu doar 3 s la început.
 - Comisia a publicat un set de pictograme pe care implementatorii le pot folosi pentru conținutul generat cu AI. O punem în colțul cardului hook și pe cardul final, pe lângă text, nu în locul lui, după ce îi verificăm regulile de folosire.
 - Estimăm că, pentru credibilitate, o imagine slabă costă mai mult decât o etichetă. De aceea poarta de calitate e strictă.
 - Naratorul bărbat nu poate fi confundat cu Rebeca.
