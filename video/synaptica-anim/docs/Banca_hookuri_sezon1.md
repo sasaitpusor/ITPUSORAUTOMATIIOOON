@@ -41,9 +41,11 @@ Vocea rămâne: „Același paragraf, de trei ori, și tot nu știm ce scria.”
 
 Pentru oricare variantă:
 - scriem excepția de la Anexa D.1;
-- subtitrarea „Același paragraf, de trei ori.” pornește de la 0,0 s, în banda de jos, pentru cine se uită fără sunet (cu cardul fac două elemente de text). Pe telefon verificăm că se citește întâi cardul;
+- subtitrarea „Același paragraf, de trei ori.” pornește de la primul cuvânt, în banda de jos, pentru cine se uită fără sunet (cu cardul fac două elemente de text). Pe telefon verificăm că se citește întâi cardul;
 - publicăm o singură variantă: nu știm dacă Meta ar trata ca duplicat două Trial Reels aproape identice (UNVERIFIED);
-- nu facem quiz-ul „Unde a plecat Mărgeaua?”: în randare ea pleacă mereu spre plic, iar vocea spune „pe alt drum”. Rămâne quiz-ul cu pantofii.
+- păstrăm un singur quiz pe episod, cel cu pantofii. Obstacolul pentru „Unde a plecat Mărgeaua?” a dispărut în v3 (Mărgeaua face câte un ocol spre plic, clopoțel și calendar), dar al doilea quiz ar dilua întrebarea care duce spre episodul 02.
+
+**Ales pe 20 decembrie 2026: varianta A**, randată în v3 (aceeași voce, aceiași timpi, 55,67 s). Față de tabel: cardul are trei rânduri de 68 px („N-am răspuns / la notificare. / Ne-a distras oricum.”), ca să încapă până la x 944; clopoțelul stă pe pagina din dreapta, sub paragraf, și se leagănă o dată; sublinierile de recitire rămân trei, ca în voce. Excepția de la Anexa D.1 e scrisă în documentul de direcție.
 
 ## 4. Banca de hook-uri, episoadele 02–10
 
@@ -152,7 +154,7 @@ Pentru „Coada care pare să nu se miște” nu avem sursă (UNVERIFIED).
 | „Ce face telefonul de pe noptieră creierului tău?” (exemplu, nu candidat) | Frică, „tu”, rău pentru creier, somn |
 | „Nu clipul ăsta ne ține, ci următorul.” | Fără sursă pentru clipuri; „ne ține” sugerează dependența |
 | „Ghicim pentru cine e episodul acesta?” | Ascunde subiectul și face din dedicație o invitație de a trimite clipul |
-| „Mărgeaua pleacă de trei ori. Pe ce drum?” | Vocea și imaginea se contrazic; ar fi un test de atenție venit de la o clinică |
+| „Mărgeaua pleacă de trei ori. Pe ce drum?” | Ar fi un test de atenție venit de la o clinică. (Din v3, imaginea nu mai contrazice vocea: Mărgeaua pleacă spre toate trei obiectele.) |
 | „Același drum, de două ori. Ce s-a schimbat?” | „Găsește diferența” e un test de percepție, deci o mini-evaluare |
 | „Învățăm tot într-o seară / sau câte puțin?” | Înaintea sting-ului pare un argument pentru un program de ședințe |
 | „Închidem ochii. Creierul schimbă ritmul.” | Sugerează că aparatul vede ce face creierul |

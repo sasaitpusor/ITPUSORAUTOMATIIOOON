@@ -8,6 +8,9 @@
 // Interaction layer (research report „Serii animate și engagement pentru clinici”, approved 20 Dec 2026): a silent
 // dedication card after L12 (the sharing gesture without an ask) and the Episode 02 shoes hidden on the right-hand tip
 // of the model, seen only in the wide pillar shot (next-day Story quiz). Nothing asks for likes, comments or shares.
+// Hook A (client's choice, 20 Dec 2026, hook bank §3): the card states the cause, „N-am răspuns la notificare. / Ne-a
+// distras oricum.” (Stothart et al. 2015, cited in the caption), the bell sits on the page with a dark-gold circle,
+// and the voice line L1 is subtitled from 0 s because the card no longer repeats it (written exception to Anexa D.1).
 // Assets: public/anim_test/ (M1, book, lid) and public/anim_pilot/ (cut-outs), both gitignored.
 import React from 'react';
 import { AbsoluteFill, Easing, Img, staticFile } from 'remotion';
@@ -41,7 +44,7 @@ const LID_DOWN = C16 + 1.25;
 const DED = en('L12');                                     // dedication card: the quote fades under „tuturor.”, then a silent beat
 const CHIP1 = wd('L4', 'Mărgeaua'), PUSH5 = wd('L4', 'un'), SIDE_AT = wd('L5', 'intersecții');
 const CIRC = [wd('L6', 'mesaj'), wd('L6', 'notificare'), wd('L6', 'gând')];
-const UP8 = wd('L7', 'Mărgeaua'), CHIP2 = wd('L10', 'bătut'), LIFT = wd('L13', 'același') - 0.1;
+const CHIP2 = wd('L10', 'bătut'), LIFT = wd('L13', 'același') - 0.1;
 
 // ─── geometry (image space = the 1080×1920 plate before the camera) ─────────────
 type Pt = [number, number];
@@ -56,6 +59,9 @@ const SIDES: Pt[][] = [
   [[495, 1261], [478, 1266], [455, 1272], [430, 1279], [410, 1285], [398, 1288]],                          // the tissue place (teaser)
 ];
 const UR_STOP = 0.72;                                      // the bead stops beside the envelope, not on it
+// shot 8 („La fiecare, Mărgeaua pleacă o clipă pe alt drum.”): one short detour toward each object in the order the voice
+// named them (envelope, bell, calendar leaf), each stopping beside its object, so the picture says „la fiecare” too
+const DETOUR_STOP = [0.6, 0.62, 0.42];
 
 /** Catmull-Rom through the points, sampled densely, with cumulative arc length. */
 const sample = (pts: Pt[], n = 24) => {
@@ -179,9 +185,12 @@ const TRIPS: Array<[number, number, boolean]> = [
 ];
 const beadAt = (t: number): Pt => {
   if (t < C8) return at(toJunction, p(t, C5 + 0.08, C5 + 1.68, sine));          // slides to the crossroads in 1.6 s
-  if (t < C10) {                                                                   // shot 8: up beside the envelope and back, no trail
-    const up = p(t, UP8, UP8 + 1.4, sine), down = p(t, UP8 + 1.6, C9 - 0.3, sine);
-    return at(urC, UR_STOP * (up - down));
+  if (t < C10) {                                                                   // shot 8: three short detours, no trail
+    for (let j = 2; j >= 0; j--) {
+      const a = C8 + 0.15 + j * 1.17;
+      if (t >= a) return at(sideC[j], DETOUR_STOP[j] * (p(t, a, a + 0.5, sine) - p(t, a + 0.58, a + 1.03, sine)));
+    }
+    return at(urC, 0);
   }
   let k = 0;
   for (const [a, b, up] of TRIPS) if (t >= a) { const q = p(t, a, b, sine); k = up ? q : 1 - q; }
@@ -207,6 +216,8 @@ const AiIcon: React.FC<{ size?: number; color?: string }> = ({ size = 44, color 
 
 // Hook card, fully visible from frame 0. Hand-off without a dip in the AI label: the title fades first (3.2–3.45),
 // the HUD comes in over the card (3.3–3.65), and only then do the card and its AI row leave (3.6–3.9).
+export const HOOK = ['N-am răspuns', 'la notificare.', 'Ne-a distras oricum.'];
+const HOOK_SIZE = 68;
 const HookCard: React.FC<{ t: number }> = ({ t }) => {
   const o = 1 - p(t, 3.6, 3.9), title = 1 - p(t, 3.2, 3.45);
   if (o <= 0) return null;
@@ -214,7 +225,7 @@ const HookCard: React.FC<{ t: number }> = ({ t }) => {
     <div style={{ position: 'absolute', left: B.x.left, top: B.y.top, width: B.x.right - B.x.left, height: 428, boxSizing: 'border-box',
       background: B.c.navy, borderRadius: B.r.card, padding: '40px 44px', opacity: o }}>
       <GoldBar />
-      <div style={{ ...display(76), marginTop: 26, opacity: title }}>Același paragraf,<br />de trei ori.</div>
+      <div style={{ ...display(HOOK_SIZE), marginTop: 22, opacity: title, whiteSpace: 'nowrap' }}>{HOOK[0]}<br />{HOOK[1]}<br />{HOOK[2]}</div>
       <div style={{ position: 'absolute', left: 44, bottom: 40, display: 'flex', alignItems: 'center', gap: 18 }}>
         <AiIcon />
         <span style={{ fontFamily: B.f.sans, fontWeight: 600, fontSize: 32, color: B.c.cream }}>Imagini și voce generate cu AI</span>
@@ -317,6 +328,9 @@ const underAt = (i: number, y: number, u: number): Pt => {
   return [v * v * a[0] + 2 * v * u * b[0] + u * u * c[0], v * v * a[1] + 2 * v * u * b[1] + u * u * c[1]];
 };
 const UNDER_Y = [983, 990, 997];
+// hook: the bell cut-out from shot 7 sits on the right-hand page, below the paragraph and clear of the tissue; it sways
+// once (the notification nobody answered), a dark-gold circle draws round it at 0.3 s, then the rereading underlines run
+const BOOK_BELL = { x: 700, y: 1112, w: 80, h: 90 };
 
 const Bead: React.FC<{ at: Pt; size: number; o?: number }> = ({ at: [x, y], size, o = 1 }) => (
   <>
@@ -334,6 +348,9 @@ const BookShot: React.FC<{ t: number }> = ({ t }) => {
   const under = (i: number) => p(t, 0.4 + i * 0.5, 0.7 + i * 0.5);
   const dim = mix(1, 0.3, p(t, X2 + 0.15, X2 + 0.55));
   const sheet = p(t, X2 + 0.25, X2 + 0.7);
+  const sway = 3 * Math.sin(p(t, 0.05, 0.65) * Math.PI * 2) * (1 - p(t, 0.05, 0.65));
+  const ring = p(t, 0.3, 0.7, sine), ringO = 1 - p(t, X2, X2 + 0.4);
+  const bb = BOOK_BELL, rr = Math.hypot(bb.w, bb.h) / 2 + 8;
   const Plate: React.FC<{ c: Cam }> = ({ c }) => (
     <div style={camStyle(c)}>
       <Img src={staticFile('anim_test/book.jpg')} style={{ width: W, height: H }} />
@@ -344,6 +361,16 @@ const BookShot: React.FC<{ t: number }> = ({ t }) => {
         ))}
       </svg>
       {/* T1: the tissue cut-out at 85 %, sliding 20 px to the right over the paragraph (450 ms). No backdrop-filter. */}
+      <div style={{ position: 'absolute', left: bb.x - bb.w * 0.5 + 3, top: bb.y + bb.h * 0.22, width: bb.w, height: bb.h * 0.36, borderRadius: '50%',
+        background: 'radial-gradient(closest-side, rgba(59,54,49,0.30), rgba(59,54,49,0))' }} />
+      <Img src={staticFile('anim_pilot/bell.png')} style={{ position: 'absolute', left: bb.x - bb.w / 2, top: bb.y - bb.h / 2, width: bb.w, height: bb.h,
+        transformOrigin: '50% 8%', transform: `rotate(${sway}deg)` }} />
+      {ring > 0 && ringO > 0 && (
+        <svg width={W} height={H} style={{ position: 'absolute', left: 0, top: 0, overflow: 'visible', opacity: ringO }}>
+          <circle cx={bb.x} cy={bb.y} r={rr} fill="none" stroke={DARK} strokeWidth={4 / c.s} pathLength={1} strokeDasharray="1"
+            strokeDashoffset={1 - ring} transform={`rotate(-90 ${bb.x} ${bb.y})`} />
+        </svg>
+      )}
       {sheet > 0 && <Img src={staticFile('anim_pilot/tissue.png')} style={{ position: 'absolute', left: 598 - (1 - sheet) * 20 / 1.6, top: 822,
         width: 300, height: 205, opacity: 0.85 * sheet }} />}
     </div>
@@ -536,7 +563,7 @@ export const EndCardSeries: React.FC<{ s: number; cta: string; url: string; addr
 };
 
 // ─── subtitles (word-synced, from the timing file) ────────────────────────────
-// Hidden on the hook (card), on the quote (card), on the teaser (card) and on the lid. A phrase clears 0.9 s after its
+// L1 is subtitled under the hook card (the card states the cause, not the line). Hidden on the quote (card), on the teaser (card) and on the lid. A phrase clears 0.9 s after its
 // last word (or when the next one starts), so `endAt` moves the last word's end to make it clear at a cut instead.
 const phrase = (id: string, from: number, to?: number, gold: number[] = [], endAt?: number, last = false): Word[] => {
   const ws = WORDS[id].slice(from, to).map(([t, s, e], j) => ({ t, s, e, a: gold.includes(from + j) }));
@@ -544,6 +571,7 @@ const phrase = (id: string, from: number, to?: number, gold: number[] = [], endA
   return ws;
 };
 const PHRASES: Word[][] = [
+  phrase('L1', 0),
   phrase('L2', 0, undefined, [], W1),
   phrase('L3', 0),
   phrase('L4', 0, 4, [3]), phrase('L4', 4),
