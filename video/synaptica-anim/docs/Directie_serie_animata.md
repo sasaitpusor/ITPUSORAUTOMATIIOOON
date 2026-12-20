@@ -410,8 +410,8 @@ Un episod promovat devine reclamă (§7) și cere o versiune separată, nu episo
 
 - **Voce:** Și luăm paragraful de la capăt.
 - **Text pe ecran:** Subtitrare. Ritm: 11 silabe, apoi o bătaie scurtă pentru zâmbet.
-- **Mișcare și sunet:** Crossfade de 300 ms înapoi la carte (același capitol, deci fără CreamWipe). Sublinierea în auriu închis (4 px) de sub paragraf se șterge în 300 ms și se redesenează încet, de la început, în 1,2 s, în ritmul Mărgelei, care o urmează. Push-in 1,00→1,03. E zâmbetul episodului: aceeași carte, același început.
-- **Imagine (prompt, în engleză):** NO NEW GENERATION: the shot 1 book plate, close on the paragraph, with the T1 tissue layer removed and the bead B1 composited at the very start of the first charcoal strip.
+- **Mișcare și sunet:** Crossfade de 300 ms înapoi la carte (același capitol, deci fără CreamWipe). Sublinierea în auriu închis (4 px) de sub paragraf se șterge în 300 ms și se redesenează încet, de la început, în 1,2 s, în ritmul Mărgelei, care o urmează. Push-in 1,00→1,03. Clopoțelul din hook stă tot pe pagină, în același loc, nemișcat și fără cerc. E zâmbetul episodului: aceeași carte, același început.
+- **Imagine (prompt, în engleză):** NO NEW GENERATION: the shot 1 book plate, close on the paragraph, with the T1 tissue layer removed, the shot 1 bell cut-out in the same place on the page, and the bead B1 composited at the very start of the first charcoal strip.
 
 ### Cadrul 10 · 25,4–27,5 s
 

@@ -331,6 +331,18 @@ const UNDER_Y = [983, 990, 997];
 // hook: the bell cut-out from shot 7 sits on the right-hand page, below the paragraph and clear of the tissue; it sways
 // once (the notification nobody answered), a dark-gold circle draws round it at 0.3 s, then the rereading underlines run
 const BOOK_BELL = { x: 700, y: 1112, w: 80, h: 90 };
+/** The bell on the book page (plate space), with its contact shadow; the same book in the hook and in the reread shot. */
+const BookBell: React.FC<{ sway?: number }> = ({ sway = 0 }) => {
+  const bb = BOOK_BELL;
+  return (
+    <>
+      <div style={{ position: 'absolute', left: bb.x - bb.w * 0.5 + 3, top: bb.y + bb.h * 0.22, width: bb.w, height: bb.h * 0.36, borderRadius: '50%',
+        background: 'radial-gradient(closest-side, rgba(59,54,49,0.30), rgba(59,54,49,0))' }} />
+      <Img src={staticFile('anim_pilot/bell.png')} style={{ position: 'absolute', left: bb.x - bb.w / 2, top: bb.y - bb.h / 2, width: bb.w, height: bb.h,
+        transformOrigin: '50% 8%', transform: `rotate(${sway}deg)` }} />
+    </>
+  );
+};
 
 const Bead: React.FC<{ at: Pt; size: number; o?: number }> = ({ at: [x, y], size, o = 1 }) => (
   <>
@@ -361,10 +373,7 @@ const BookShot: React.FC<{ t: number }> = ({ t }) => {
         ))}
       </svg>
       {/* T1: the tissue cut-out at 85 %, sliding 20 px to the right over the paragraph (450 ms). No backdrop-filter. */}
-      <div style={{ position: 'absolute', left: bb.x - bb.w * 0.5 + 3, top: bb.y + bb.h * 0.22, width: bb.w, height: bb.h * 0.36, borderRadius: '50%',
-        background: 'radial-gradient(closest-side, rgba(59,54,49,0.30), rgba(59,54,49,0))' }} />
-      <Img src={staticFile('anim_pilot/bell.png')} style={{ position: 'absolute', left: bb.x - bb.w / 2, top: bb.y - bb.h / 2, width: bb.w, height: bb.h,
-        transformOrigin: '50% 8%', transform: `rotate(${sway}deg)` }} />
+      <BookBell sway={sway} />
       {ring > 0 && ringO > 0 && (
         <svg width={W} height={H} style={{ position: 'absolute', left: 0, top: 0, overflow: 'visible', opacity: ringO }}>
           <circle cx={bb.x} cy={bb.y} r={rr} fill="none" stroke={DARK} strokeWidth={4 / c.s} pathLength={1} strokeDasharray="1"
@@ -391,6 +400,7 @@ const BookRedo: React.FC<{ t: number }> = ({ t }) => {
     <AbsoluteFill style={{ background: B.c.cream, overflow: 'hidden' }}>
       <div style={camStyle(c)}>
         <Img src={staticFile('anim_test/book.jpg')} style={{ width: W, height: H }} />
+        <BookBell />
         <svg width={W} height={H} style={{ position: 'absolute', left: 0, top: 0 }}>
           {erase < 1 && UNDER_Y.map((y, i) => (
             <path key={i} d={underD(i, y)} fill="none" stroke={DARK} strokeWidth={4 * px} strokeLinecap="round"
