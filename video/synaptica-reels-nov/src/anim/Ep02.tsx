@@ -176,7 +176,7 @@ const ModelView: React.FC<{ t: number; L: Layer; chips: boolean }> = ({ t, L, ch
   const merge = p(t, C7 + 0.2, C7 + 0.5), lineW = mix(4, 10, p(t, C7 + 0.2, C7 + 1.6)) * px;
   const dotO = Math.min(1, 0.45 + 0.18 * n) * (1 - merge);
   const others = Math.min(p(t, C9 + 0.2, C9 + 0.9), 1 - p(t, C10 - 0.1, C10 + 0.3));
-  const sideK = p(t, TB - 0.1, TB + 0.6), sideO = 0.9 * (1 - p(t, C10 + 1.1, C10 + 1.6));   // leaves with the calendar
+  const sideK = p(t, TB - 0.1, TB + 0.9, outE), sideO = 0.9 * (1 - p(t, C10 + 1.1, C10 + 1.6));   // drawn as the bead flies (ends as it lands); leaves with the calendar
   const gold = p(t, NEW_DRAW, NEW_DRAW + 0.8);
   const bar = p(t, C10 + 0.1, C10 + 0.45);
   // the bead keeps ≥ 44 px on screen in close shots, ≥ 26 px in the whole-plate shots (QA 21 Dec: it outgrew the shoes)

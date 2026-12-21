@@ -99,7 +99,7 @@ Fraza „Nu prezentăm neurofeedback-ul ca tratament pentru nicio afecțiune.”
 
 ## 5. Checklist de postare
 
-- [ ] Poarta de lansare trecută pentru fiecare adresă pe care o vede publicul: synaptica-cluj.ro (scrisă pe cardul final al randării și în descriere), pagina din bio, butonul Paginii de Facebook și paginile din meniul lor. Dacă trece doar pagina dedicată, cardul final se re-randează cu adresa ei, iar descrierea folosește aceeași adresă [DE CONFIRMAT: clinica și AdVista].
+- [ ] Poarta de lansare trecută pentru fiecare adresă pe care o vede publicul: synaptica-cluj.ro (scrisă pe cardul final al randării și în descriere), pagina din bio, butonul Paginii de Facebook și paginile din meniul lor. Dacă trece doar pagina dedicată, cardul final se rerandează cu adresa ei, iar descrierea folosește aceeași adresă [DE CONFIRMAT: clinica și AdVista].
 - [ ] Același fișier final (55,67 s) în ambele aplicații, randat fără rândul „CIORNĂ · INTERN · NU SE PUBLICĂ”, cu adresa de pe cardul final identică cu cea din descriere și cu pictograma decisă: cea oficială a Comisiei, după verificarea regulilor ei de folosire, sau pictograma neutră „AI”, pe care atunci nu o numim „pictograma UE”. Aceeași descriere în ambele aplicații.
 - [ ] Coperta: primul cadru, cu cardul hook-ului A („N-am răspuns / la notificare. / Ne-a distras oricum.”). În aplicație, la editarea copertei, verificăm pe decupajul grilei de profil că se văd toate trei rândurile.
 - [ ] Eticheta AI a Meta activată la încărcare, în fiecare aplicație. Vocea sună realist, iar din 2 decembrie 2026 conținutul realist generat cu AI și neetichetat nu mai e sugerat publicului nou.

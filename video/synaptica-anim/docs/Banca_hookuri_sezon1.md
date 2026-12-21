@@ -31,7 +31,7 @@ Cardul are cel mult 8 cuvinte, pe două rânduri, iar vocea ține 2,4–3 s. Sun
 
 ## 3. Episodul 01: variante de hook doar pe ecran
 
-Vocea rămâne: „Același paragraf, de trei ori, și tot nu știm ce scria.” Se schimbă textul cardului (rândul AI și pictograma rămân) și o mișcare în cod. Costul: o re-randare, zero credite. Cardul devine și coperta.
+Vocea rămâne: „Același paragraf, de trei ori, și tot nu știm ce scria.” Se schimbă textul cardului (rândul AI și pictograma rămân) și o mișcare în cod. Costul: o rerandare, zero credite. Cardul devine și coperta.
 
 | | Pe ecran | Primul cadru | De ce merge | Risc |
 |---|---|---|---|---|
