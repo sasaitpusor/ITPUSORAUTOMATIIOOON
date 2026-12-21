@@ -44,7 +44,7 @@ const routeC = sample(ROUTE02);
 const MOON = { x: 664, y: 636, w: 40, h: 41 };
 
 // bead path: L3 rests on the seat; L4 runs the day's road out and back twice; L5–L6 waits at the junction;
-// L7 takes the forks one at a time (envelope, then bell); L8 back at the junction; L9 two trips to the envelope.
+// L7 envelope and back; L8 bell and back; L9 two trips to the envelope.
 type Seg = { a: number; b: number; c: ReturnType<typeof sample>; u0: number; u1: number };
 const D1 = wd('L4', 'folosește'), D2 = wd('L4', 'chiar');
 const T_LE = wd('L7', 'le');

@@ -81,21 +81,23 @@ const U_B = tripU(TB, 3);                                // where the shoes are 
 // the pencil detour runs from the road up to it
 const REST: Pt = [CAL.x + CAL.w / 2 + 12, CAL.y - 24];
 const sideC = sample([at(routeC, U_B + 0.02), [298, 1142], [REST[0] + 2, REST[1] + 10]]);
-// the bead takes its own short path off the toes, so it never crosses the shoes; it comes back down the gap at x ≈ 276
-const S_TB = shoesAt(TB);
-const outC = sample([[S_TB.x + 4, S_TB.y - 43], [298, 1117], REST]);
-const backC = sample([REST, [275, 1142], [279, 1166], [292, 1168]]);
+// the bead hops off the toes in a small arc of its own (it leaves at the shoes' walking speed, then slows to a stop),
+// so the shoes never walk over it; it comes back down the gap at x ≈ 276 and ends on the riding pose (QA round 3)
+const outE = (x: number) => 1 - (1 - x) * (1 - x);
+const S_TB = shoesAt(TB), S_END = shoesAt(C10 + 1.1);
+const outC = sample([[S_TB.x + 4, S_TB.y - 43], [306, 1108], [290, 1110], REST]);
+const backC = sample([REST, [275, 1142], [278, 1157], [S_END.x + 4, S_END.y - 43]]);
 /** bp: the bead's size in plate px in this layer; riding, it sits just ahead of the toes (shoe top = y − 36) */
 const beadAt = (t: number, bp: number): Pose => {
   const s = shoesAt(t);
   const rx = s.x + 4, ry = s.y - 36 - 0.3 * bp;
   if (t < TB) return { x: rx, y: ry, o: s.o };
   if (t < C10 + 0.3) {
-    const [x, y] = at(outC, p(t, TB, TB + 0.8)), k = p(t, TB, TB + 0.15, sine);
+    const [x, y] = at(outC, p(t, TB, TB + 0.9, outE)), k = p(t, TB, TB + 0.15, sine);
     return { x: mix(rx, x, k), y: mix(ry, y, k), o: 1 };
   }
   if (t < C10 + 1.1) {
-    const [x, y] = at(backC, p(t, C10 + 0.3, C10 + 1.1, sine)), k = p(t, C10 + 0.85, C10 + 1.1);
+    const [x, y] = at(backC, p(t, C10 + 0.3, C10 + 1.1, sine)), k = p(t, C10 + 0.85, C10 + 1.1, sine);
     return { x: mix(x, rx, k), y: mix(y, ry, k), o: 1 };
   }
   return { x: rx, y: ry, o: s.o };
