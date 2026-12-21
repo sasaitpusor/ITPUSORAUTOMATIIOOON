@@ -13,8 +13,8 @@ Cardul de deschidere: „Același drum, zilnic. / Și nu-l mai vedem.”
 
 | Rând | Voce | Cadru |
 |---|---|---|
-| L1–L2 | Același drum, zilnic. Și nu-l mai vedem. | Natură statică: pantofii pe preșul verde-salvie. O linie auriu-închis se desenează pe drumul din hârtie, apoi se stinge pe „vedem”. Push lent 1,00→1,03. |
-| — | (capacul, 1,2 s) | CreamWipe, capacul cu „Drumuri de zi cu zi”. |
+| L1–L2 | Același drum, zilnic. Și nu-l mai vedem. | Natură statică: pantofii pe preșul verde-salvie. O linie de creion în cărbune cald se desenează pe drumul din hârtie, apoi se stinge pe „vedem”. Push lent 1,00→1,03. |
+| — | (capacul, ~1,6 s pe ecran; vocea tace 1,35 s) | CreamWipe, capacul cu „Drumuri de zi cu zi”; după ~1,2 s se ridică peste placă, care apare sub el. |
 | R | Data trecută: paragraful. | Placa-master întreagă; drumul din 01 apare o dată, ca linie de creion. Pantofii stau la începutul drumului de azi. |
 | L3 | Pantofii pleacă la drum. | Aproape de pantofi; pornesc. |
 | L4 | Cu ei vine și Mărgeaua, atenția noastră. | Mărgeaua apare deasupra pantofilor; eticheta „Mărgeaua”. |
@@ -35,12 +35,12 @@ Subtitrarea lipsește pe L1–L2 (textul e pe card), pe L11 (cardul-citat) și p
 
 ## 2. Episodul 03 · „O zi pe scaun” (52,1 s)
 
-Cardul de deschidere, pe trei rânduri: „Toată ziua / stăm pe scaun. / Creierul, nu.”
+Cardul de deschidere, pe două rânduri, 68 px: „Toată ziua stăm pe scaun. / Creierul, nu.”
 
 | Rând | Voce | Cadru |
 |---|---|---|
 | L1–L2 | Toată ziua stăm pe scaun. Creierul, nu. | Natură statică: masa crem cu foaia bleumarin și scaunul bleumarin în față. Pe „Creierul” apare Mărgeaua, care se mișcă neliniștit peste foaie. |
-| — | (capacul, 1,2 s) | CreamWipe, capacul. |
+| — | (capacul, ~1,6 s pe ecran; vocea tace 1,35 s) | CreamWipe, capacul, care se ridică peste placă ca în 02. |
 | R | Data trecută: același drum. | Placa întreagă; drumul din 02 o dată, ca linie de creion. Scaunul stă pe locul dezvăluit în 02. Detaliul ascuns: o lună aurie mică pe lacul verde de sus, doar în acest cadru. |
 | L3 | Creierul cântărește puțin. | Aproape de scaun, Mărgeaua pe scaun; eticheta „≈ 2% din greutatea corpului”. |
 | L4 | Dar folosește cam o cincime din energia corpului, chiar și când stăm. | Camera se retrage puțin; drumul zilei, auriu, pleacă de la scaun și Mărgeaua îl parcurge dus-întors, în timp ce scaunul stă pe loc. Eticheta „≈ 20% din energia corpului”. |
@@ -69,6 +69,7 @@ Sursele susțin doar explicațiile despre atenție, obiceiuri și energie; niciu
 | 02: după o schimbare de context, comportamentul revine sub controlul intenției („pe un drum nou, se oprește iar la colțuri”) | Wood, Tam și Witt, 2005, Journal of Personality and Social Psychology 88(6), PMID 15982113 | rezumatul |
 | 03: creierul are ~2% din greutatea corpului și folosește ~20% din energie, inclusiv în repaus („chiar și când stăm”) | Raichle și Gusnard, 2002, PNAS 99(16), PMID 12149485 | textul integral |
 | 03: atenția are o limită strictă; sarcinile trec pe rând printr-un „gât de sticlă” („le ia pe rând”) | Marois și Ivanoff, 2005, Trends in Cognitive Sciences 9(6), PMID 15925809 | rezumatul |
+| 02 și 03: obiceiurile se formează prin repetare în același context („merge pe unde a mai mers”, „drumul bătut se lărgește”) | Wood și Rünger, 2016, Annual Review of Psychology 67, PMID 26361052 | rezumatul (verificat pentru 01) |
 
 Nu citați PMID 35795804: e un review despre hipotermie și ischemie, nu despre energia creierului.
 
@@ -92,6 +93,18 @@ Verificarea scripturilor (lege, știință, limbă) a schimbat:
 1. „Data trecută: …” vine după ce se ridică capacul, pe placa-master, nu înainte. Așa, hook-ul trece direct în capac, iar recapitularea stă pe machetă, unde se desenează drumul de data trecută. Am actualizat Anexa G.
 2. Detaliul ascuns stă într-un cadru larg, dar nu în cadrul pilonului (02: L9; 03: R). Cadrul cu „Nu ține doar de voință.” rămâne fără nimic de căutat. În 01, pantofii stăteau în cadrul pilonului; acolo rămâne cum a fost aprobat.
 3. Luna ascunsă din 03 trimite discret la episodul despre somn, într-un episod cu sting și buton. Clientul a ales pe 21 decembrie 2026 să rămână. Descrierea din 03 spune „un obiect dintr-un episod viitor”, nu „din episodul următor”.
+4. Etichetele cu cifre din 03 („≈ 2% din greutatea corpului”, „≈ 20% din energia corpului”) au patru cuvinte, peste regula de 1–3. Anexa D.5 are acum excepția: o etichetă cu o cifră confirmată poate avea până la 5 cuvinte.
+
+## 5b. Verificarea din 21 decembrie 2026 (versiunea v2 a lui 02 și 03, v4 a lui 01)
+
+Verificarea cu agenți (117 constatări, fiecare verificată de un al doilea agent) a schimbat:
+- Vocea, în toate trei: tăieturile dintre replici pornesc acum de la începutul real al sunetului, nu de la cuvântul aliniat, așa că au dispărut zgomotele scurte dintre replici (02 la ~33,7 s, 03 la ~9,7 și ~20,4 s, 01 la ~12,8 s). Textul și timpii rămân aceiași.
+- 02: linia din hook e de creion în cărbune cald, nu auriu-închis; drumul nou are două colțuri clare, cu inele; Mărgeaua e mai mică în cadrele largi și pleacă lin spre calendar; panoramări în loc de tăieturi duble; eticheta de la L9 stă lângă drum, nu peste el; în teaser, scaunul apare deasupra foii de mătase.
+- 03: hook-ul pe două rânduri, 68 px; scaunul din hook are umbră de contact; Mărgeaua nu mai sare între plic și clopoțel; ramura spre plic se subțiază după L9; eticheta de la L10 nu mai acoperă plicul.
+- 01 v4 (finisaje; v3 rămâne varianta aprobată): foaia de mătase din hook acoperă rândurile, obiectele estompate rămân opace, pantofii din teaser au culoare plină, balamaua trece prin dizolvare.
+- Comune: capacul se ridică peste machetă (fără frame gol) și se închide la fel; HUD-ul intră după ce iese titlul hook-ului; în subtitrare, punctuația de după un cuvânt auriu rămâne albă; pe cardul final, butonul, adresa și linia apar mai repede.
+- Texte: descrierea din 02 spune „atenția e Mărgeaua”, ca în clip și în 03; 02 și 03 citează și Wood și Rünger, 2016; quiz-ul din 02 nu mai are variante ambigue și nici „hârtie”.
+- Rămân pentru clinică sau jurist: drumul nou auriu din 02, „Așa lucrează orice creier.” în 03 (rezerva: dubla existentă „Ni se întâmplă tuturor.”), fraza-dedicație din 01 (testul Trial Reel) și luna din 03.
 
 ## 6. Voce, imagini, cost
 

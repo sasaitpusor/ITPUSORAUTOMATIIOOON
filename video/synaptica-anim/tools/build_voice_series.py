@@ -53,6 +53,16 @@ def speech_end(x, a, b, rel_db=-32):
     idx = np.where(20 * np.log10(e / e.max()) > rel_db)[0]
     return (i0 + (idx[-1] + 1) * 240) / SR
 
+def onset(x, a, floor, line_end, rel_db=-45):
+    """Acoustic start of a word aligned at a. The alignment can start a word up to ~0.2 s late, so walk back from a
+    over 5 ms frames while the sound stays within rel_db of the line's peak (never before floor)."""
+    lo = max(floor, a - 0.3)
+    i0, e = frames(x, lo, line_end)
+    if len(e) == 0: return a
+    k = min(len(e) - 1, int(round((a * SR - i0) / 240))); j = k
+    while j > 0 and 20 * np.log10(e[j - 1] / e.max()) > rel_db: j -= 1
+    return (i0 + j * 240) / SR if j < k else a
+
 def bounds(x, ws, prev_end, next_start):
     """Cut points around a line whose words are ws (take seconds)."""
     a, z = ws[0][1], ws[-1][1]
@@ -72,6 +82,17 @@ for i, lid in enumerate(order):
     if lid in FIXW and nxt is None: nxt = [['_', 4.1, 4.2]]          # the fix take's second reading starts at ~4.16 s
     prev_end = speech_end(x, prev[0][1], ws[0][1]) if prev else None
     s0, e0, ev = bounds(x, ws, prev_end, nxt[0][1] if nxt else None)
+    if prev:
+        # QA 21 Dec: a late-aligned first word left its onset in the previous line (a cut-off „Nu” before the pillar
+        # in 02, blips before „Mărgeaua” and „Dar” in 03). Cut in the quiet before the real onset and end the previous
+        # line there. Only the cut points move: off, ev and so every cue and line time stay as they were.
+        on = onset(x, ws[0][1], prev[-1][2], ws[-1][2])
+        if on < s0 + 0.004:
+            pe = speech_end(x, prev[0][1], on)
+            s0 = quietest(x, max(pe, on - 0.3), on) if pe < on - 0.012 else on - 0.006
+            for k in range(len(plan) - 1, -1, -1):
+                if plan[k][1] == src:
+                    p = plan[k]; plan[k] = (p[0], p[1], p[2], min(p[3], s0), p[4]); break
     if lid == 'L1': first = ws[0][1]
     elif lid == 'R':
         cues['W1'] = round(t_last + 0.25, 3); first = cues['W1'] + LID + 0.15
@@ -101,9 +122,12 @@ def place(buf, x, s0, e0, off, gain_db=0.0, fade=0.008):
 # the fix take's hook measures -27.1 LUFS, the first take's hook -24.9 and Episode 03's hook -23.1 (body ~-20.5):
 # +4 dB puts it level with the 03 hook, still a touch softer than the body, as the [softly] reading intends
 fix_gain = 4.0 if FIXW else 0.0
+# per-line clip gain: 02 L12 („Așa facem cu toții.”) is a soft, quick aside, ~5 LU under the body;
+# +1.5 dB brings it level with the same slot in 01 and 03 (~-17 LUFS). Placement and timing do not change.
+LINE_GAIN = {'ep02': {'L12': 1.5}}.get(EP, {})
 buf = np.zeros(int(total * SR) + SR, np.float32)
 for lid, src, s0, e0, off in plan:
-    place(buf, fix if src == 'fix' else main, s0, e0, off, gain_db=fix_gain if src == 'fix' else 0.0)
+    place(buf, fix if src == 'fix' else main, s0, e0, off, gain_db=(fix_gain if src == 'fix' else 0.0) + LINE_GAIN.get(lid, 0.0))
 cut = sy_voice_end + 0.14
 place(buf, sting, 0.0, cut, cues['S'])
 place(buf, sting, cut + trim, len(sting) / SR, cues['S'] - trim)

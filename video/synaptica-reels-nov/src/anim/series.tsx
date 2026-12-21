@@ -105,7 +105,7 @@ export const FEATHER: React.CSSProperties = {
   maskComposite: 'intersect', WebkitMaskComposite: 'source-in',
 } as React.CSSProperties;
 export const FULL: Cam = { ax: 540, ay: 960, cx: 540, cy: 960, s: 1 };
-export const FULLP: Cam = { ax: 540, ay: 990, cx: 540, cy: 980, s: 0.84 };   // whole plate, between the top cards and the subtitles
+export const FULLP: Cam = { ax: 540, ay: 990, cx: 540, cy: 1020, s: 0.84 };  // whole plate, clear of the quote card (QA 21 Dec: 40 px lower) and the subtitles
 export type Layer = { cam: Cam; o: number; shrink?: boolean };
 
 // ─── layout pieces ───────────────────────────────────────────────────────────
@@ -135,11 +135,13 @@ export const HookCard: React.FC<{ t: number; lines: string[]; size?: number }> =
 };
 
 export const Hud: React.FC<{ t: number; ep: string; W2: number }> = ({ t, ep, W2 }) => {
-  const k = Math.min(p(t, 3.3, 3.65), 1 - p(t, W2 + 0.3, W2 + 0.45));
+  // enters once the hook title has gone (QA 21 Dec: the two texts overlapped for 3 frames); the hook card's AI line
+  // stays at full until 3.6 s, so one AI line is always readable
+  const k = Math.min(p(t, 3.42, 3.75), 1 - p(t, W2 + 0.3, W2 + 0.45));
   if (k <= 0) return null;
   return (
     <div style={{ position: 'absolute', left: B.x.left, top: B.y.top, background: B.c.navy, borderRadius: B.r.card, padding: '20px 30px 22px',
-      opacity: k, transform: `translateY(${(1 - p(t, 3.3, 3.65)) * 16}px)` }}>
+      opacity: k, transform: `translateY(${(1 - p(t, 3.42, 3.75)) * 16}px)` }}>
       <GoldBar />
       <div style={{ ...label, fontSize: 22, color: B.c.cream, marginTop: 14, whiteSpace: 'nowrap' }}>Drumuri de zi cu zi · Episodul {ep}</div>
       <div style={{ fontFamily: B.f.sans, fontWeight: 600, fontSize: 26, color: B.c.cream, marginTop: 8, whiteSpace: 'nowrap' }}>
@@ -228,7 +230,8 @@ export const Cutout: React.FC<{ src: string; x: number; y: number; w: number; h:
   </>
 );
 
-/** The lid of the box, title set in code on the blank panel; lid and model never overlap (dip through cream). */
+/** The lid of the box, title set in code on the blank panel. It lifts off the model and slides back over it (24 px, 0.4 s);
+ *  from QA 21 Dec the episodes cross it with the model instead of dipping through empty cream. */
 export const LidShot: React.FC<{ t: number; W1: number; up: number; down?: number }> = ({ t, W1, up, down }) => {
   const closing = down !== undefined;
   const k = closing ? p(t, down!, down! + 0.4) : 1 - p(t, up, up + 0.4);

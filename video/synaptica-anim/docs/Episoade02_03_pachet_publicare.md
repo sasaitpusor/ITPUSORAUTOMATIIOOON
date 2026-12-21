@@ -7,13 +7,14 @@ Ciornă pentru verificarea clinicii, 21 decembrie 2026. Se publică doar după a
 ```text
 Același drum, zilnic. Și nu-l mai vedem.
 
-În „Drumuri de zi cu zi”, atenția seamănă cu un drum. Pe el trece Mărgeaua, un punct mic de aur. Pe un drum nou, Mărgeaua se oprește la fiecare colț. Pe drumul de zi cu zi, pașii știu drumul, iar Mărgeaua e adesea în altă parte. Mărgeaua are un obicei: merge pe unde a mai mers. Iar drumul bătut se lărgește.
+În „Drumuri de zi cu zi”, atenția e Mărgeaua, un punct mic de aur. Pe un drum nou, Mărgeaua se oprește la fiecare colț. Pe drumul de zi cu zi, pașii îl știu, iar Mărgeaua e adesea în altă parte. Mărgeaua are un obicei: merge pe unde a mai mers. Iar drumul bătut se lărgește.
 
 Nu ține doar de voință. Așa facem cu toții.
 
 Surse pentru explicațiile despre atenție și obiceiuri (nu sunt studii despre neurofeedback):
 · gândurile în timpul obiceiurilor: Wood, Quinn și Kashy, 2002, Journal of Personality and Social Psychology
 · obiceiurile după o schimbare de context: Wood, Tam și Witt, 2005, Journal of Personality and Social Psychology
+· obiceiurile și contextul: Wood și Rünger, 2016, Annual Review of Psychology
 
 Pe machetă stă ascuns, de obicei, un obiect din episodul următor.
 
@@ -40,13 +41,14 @@ Note pentru echipă:
 ```text
 Toată ziua stăm pe scaun. Creierul, nu.
 
-Creierul are cam 2% din greutatea corpului, dar folosește cam o cincime din energia corpului, chiar și când stăm. În „Drumuri de zi cu zi”, atenția e Mărgeaua, un punct mic de aur. Mărgeaua are o limită: ia deciziile mici pe rând, iar celelalte așteaptă. Mărgeaua are un obicei: merge pe unde a mai mers. Iar drumul bătut se lărgește.
+Creierul are în jur de 2% din greutatea corpului, dar folosește cam o cincime din energia corpului, chiar și când stăm. În „Drumuri de zi cu zi”, atenția e Mărgeaua, un punct mic de aur. Mărgeaua are o limită: ia deciziile mici una câte una, iar celelalte își așteaptă rândul. Mărgeaua are un obicei: merge pe unde a mai mers. Iar drumul bătut se lărgește.
 
 Nu ține doar de voință. Așa lucrează orice creier.
 
 Surse pentru explicațiile despre creier și atenție (nu sunt studii despre neurofeedback):
 · energia creierului: Raichle și Gusnard, 2002, Proceedings of the National Academy of Sciences
 · limita atenției: Marois și Ivanoff, 2005, Trends in Cognitive Sciences
+· obiceiurile și contextul: Wood și Rünger, 2016, Annual Review of Psychology
 
 Pe machetă stă ascuns un obiect dintr-un episod viitor.
 
@@ -70,27 +72,29 @@ Note pentru echipă:
 
 ## 3. Story de a doua zi: quiz-ul și dezvăluirea
 
-Regulile sunt cele din pachetul 01 (fără text liber, rândul de avertizare, eticheta AI vizibilă, fundal randat separat, fără subtitrare și fără rândul de ciornă).
+Regulile sunt cele din pachetul 01 (fără text liber, rândul de avertizare, eticheta AI vizibilă, fundal randat separat, fără subtitrare și fără rândul de ciornă). Ambele fundaluri, al întrebării și al dezvăluirii, se randează așa.
 
 **Episodul 02**
-- Text: „Detaliul ascuns din Episodul 02. Fără detalii personale sau legate de sănătate.”
-- Quiz: „Unde stătea ascuns scaunul?”: „Lângă pantofi, la începutul drumului” / „Pe vârful de jos al machetei” / „Lângă bariera de hârtie”.
+- Text: „Detaliul ascuns din episodul 02. Fără detalii personale sau legate de sănătate.”
+- Quiz: „Unde stătea ascuns scaunul?”: „Lângă copacii din dreapta” / „Pe vârful de jos al machetei” / „Lângă bariera de pe drum”.
 - Corect: „Pe vârful de jos al machetei”. Scaunul se vede doar în cadrul larg de la ~27,4–29,9 s („Multe lucruri de zi cu zi le facem așa.”). Apoi apare la vedere, în dreapta-sus, sub foaia de mătase din teaser, deci locul acela nu e variantă de răspuns.
 - Dezvăluirea, ziua 3 seara: „Scaunul stătea pe vârful de jos al machetei, în imaginea cu toată macheta, la «Multe lucruri de zi cu zi le facem așa». E din episodul următor, «O zi pe scaun».”
+- Fundal pentru întrebare: cadrul cu toată macheta din recapitulare, ~6,5 s, unde scaunul nu apare (îl vedem doar pe vârful de jos la ~27,4–29,9 s și, la vedere, în dreapta-sus de la ~39,2 s).
 - Fundal pentru dezvăluire: cadrul de la ~29 s, cu un cerc auriu închis #9F8A3F desenat în cod în jurul scaunului.
 
 **Episodul 03**
-- Text: „Detaliul ascuns din Episodul 03. Fără detalii personale sau legate de sănătate.”
-- Quiz: „Unde stătea ascunsă luna?”: „Pe lacul verde de sus” / „Pe masa din primul cadru” / „Lângă plic”.
+- Text: „Detaliul ascuns din episodul 03. Fără detalii personale sau legate de sănătate.”
+- Quiz: „Unde stătea ascunsă luna?”: „Pe lacul verde de sus” / „Pe masa de la început” / „Lângă plic”.
 - Corect: „Pe lacul verde de sus”. Luna se vede doar în primul cadru cu toată macheta, ~5,4–7,4 s („Data trecută: același drum.”).
-- Dezvăluirea: „Luna stătea pe lacul verde de sus, în primul cadru cu toată macheta. E dintr-un episod viitor.”
-- Fundal: cadrul de la ~6,5 s, cu cercul auriu închis în jurul lunii.
+- Dezvăluirea: „Luna stătea pe lacul verde de sus, în prima imagine cu toată macheta. E dintr-un episod viitor.”
+- Fundal pentru întrebare: cadrul cu toată macheta de la ~41,3 s („Macheta e doar o metaforă.”, înainte să se închidă capacul), fără lună.
+- Fundal pentru dezvăluire: cadrul de la ~6,5 s, cu cercul auriu închis în jurul lunii.
 
 ## 4. Checklist: ce diferă față de 01
 
 - [ ] Fișierele finale (02: 51,8 s; 03: 52,1 s) randate fără rândul „CIORNĂ · INTERN · NU SE PUBLICĂ”, cu pictograma decisă (cea oficială a Comisiei sau pictograma neutră „AI”).
 - [ ] Sting-ul e încă un card bleumarin cu „Voce generată cu AI”. Când avem filmarea reală aprobată (mâini și senzori, fără clienți), o punem în toate trei episoadele și schimbăm eticheta în „Filmare reală · voce generată cu AI”.
-- [ ] Coperta: primul cadru, cu cardul hook-ului (02: două rânduri; 03: trei rânduri). Verificăm decupajul din grila de profil.
+- [ ] Coperta: primul cadru, cu cardul hook-ului (02 și 03: două rânduri). Verificăm decupajul din grila de profil.
 - [ ] Ordinea: 01, 02, 03 în săptămâni consecutive, aceeași zi și oră. 03 se publică doar dacă 04 e gata sau are o dată sigură, ca „Urmează episodul 04.” să fie o promisiune ținută.
 - [ ] Highlight-ul „Drumuri de zi cu zi” primește episodul la publicare.
 

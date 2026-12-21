@@ -24,13 +24,25 @@ def rms(x, a, b):
     if len(seg) < 480: return a
     f = 240; n = len(seg)//f; e = (seg[:n*f].reshape(n,f)**2).mean(1)
     return a + (int(np.argmin(e))*f + f//2)/SR
+def onset(x, a, floor, rel_db=-45):
+    """Acoustic start of a word aligned at a (QA 21 Dec: „Doar” was aligned ~45 ms late, so its onset ended up as a
+    blip after „aur.”). Walk back over 5 ms frames while the sound stays within rel_db of the next 1.5 s's peak."""
+    lo = max(floor, a - 0.3); i0, i1 = int(lo*SR), int((a + 1.5)*SR); f = 240; seg = x[i0:i1]; n = len(seg)//f
+    if n == 0: return a
+    e = np.sqrt((seg[:n*f].reshape(n,f)**2).mean(1) + 1e-12); k = min(n-1, int(round((a*SR - i0)/f))); j = k
+    while j > 0 and 20*np.log10(e[j-1]/e.max()) > rel_db: j -= 1
+    return (i0 + j*f)/SR if j < k else a
 def cut_bounds(i):
     _, a, b = LINES[i]
     ws, we = W[a][1], W[b][2]
     prev_end = W[LINES[i-1][2]][2] if i > 0 else 0.0
     nxt = W[LINES[i+1][1]][1] if i+1 < len(LINES) else len(main)/SR
+    # the aligned end of the previous word can be late too („aur.” ends ~0.3 s before its aligned end), so the onset
+    # search is bounded by 0.3 s and by silence, not by that end; both cuts then stay before the real onset
+    if i+1 < len(LINES): nxt = onset(main, nxt, 0.0)
+    if i > 0: ws = onset(main, ws, 0.0); prev_end = min(prev_end, ws - 0.25)
     s0 = rms(main, max(prev_end, ws-0.35), ws) if i > 0 else 0.0
-    e0 = rms(main, we, min(nxt, we+0.45)) if i+1 < len(LINES) else min(len(main)/SR, we+0.4)
+    e0 = rms(main, min(we, nxt - 0.25), min(nxt, we+0.45)) if i+1 < len(LINES) else min(len(main)/SR, we+0.4)
     return s0, e0
 out_first, plan = {}, []
 t_last = None; cues = {}

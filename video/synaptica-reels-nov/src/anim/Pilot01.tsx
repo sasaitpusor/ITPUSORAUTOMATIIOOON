@@ -37,10 +37,10 @@ const { W1, W2, CARD, END } = TIMING.cues;
 export const PILOT_END = END;
 
 const X2 = st('L2') - 0.27;                                // book: crossfade to the tight crop (shot 2)
-const LID_UP = W1 + 1.2, M_IN = W1 + 1.5;                  // lid lifts, the model fades in only once the lid is gone (no double exposure)
+const LID_UP = W1 + 1.2, M_IN = W1 + 1.2;                  // v4: the lid lifts off the model (they cross, never empty cream)
 const C4 = st('L3'), C5 = st('L4'), C6 = st('L5'), C7 = st('L6'), C8 = st('L7'), C9 = st('L8'), C10 = st('L9');
 const C11 = wd('L9', 'merge'), C12 = st('L10'), Q = en('L10') + 0.05, C14 = st('L12'), C15 = st('L13'), C16 = st('L14');
-const LID_DOWN = C16 + 1.25;
+const LID_DOWN = C16 + 1.0;                                // v4: the lid slides back over the model
 const DED = en('L12');                                     // dedication card: the quote fades under „tuturor.”, then a silent beat
 const CHIP1 = wd('L4', 'Mărgeaua'), PUSH5 = wd('L4', 'un'), SIDE_AT = wd('L5', 'intersecții');
 const CIRC = [wd('L6', 'mesaj'), wd('L6', 'notificare'), wd('L6', 'gând')];
@@ -133,7 +133,7 @@ const FEATHER: React.CSSProperties = {
   maskComposite: 'intersect', WebkitMaskComposite: 'source-in',
 } as React.CSSProperties;
 const FULL: Cam = { ax: 540, ay: 960, cx: 540, cy: 960, s: 1 };
-const FULLP: Cam = { ax: 540, ay: 990, cx: 540, cy: 980, s: 0.84 };   // whole plate, between the quote card and the subtitles
+const FULLP: Cam = { ax: 540, ay: 990, cx: 540, cy: 1020, s: 0.84 };  // whole plate, clear of the quote card (v4: 40 px lower) and the subtitles
 
 // one framing per shot (crops stay ≤ ~2.2× of the 2K master); pushes ≤ 1.04, one punch-in
 const cam4 = (t: number): Cam => ({ ax: 471, ay: 1263, cx: 540, cy: 990, s: 1.45 * (1 + 0.04 * p(t, M_IN, C5, sine)) });
@@ -162,8 +162,7 @@ const cam16 = (t: number): Cam => ({ ...FULLP, s: FULLP.s * mix(1, 0.96, p(t, C1
 type Layer = { cam: Cam; o: number; shrink?: boolean; par?: number };
 const modelLayers = (t: number, punchAt: number): Layer[] => {
   if (t < C5) return [{ cam: cam4(t), o: 1 }];
-  if (t < C5 + 0.3) return [{ cam: cam4(t), o: 1 }, { cam: cam5(t), o: p(t, C5, C5 + 0.3) }];
-  if (t < C6) return [{ cam: cam5(t), o: 1 }];
+  if (t < C6) return [{ cam: camMix(cam4(C5), cam5(t), p(t, C5, C5 + 0.8, sine)), o: 1 }];
   if (t < C7) return [{ cam: cam6(t), o: 1 }];
   if (t < C8) return [{ cam: cam7(t), o: 1 }];
   if (t < C10) return [{ cam: cam8(t), o: 1, par: 2.5 * p(t, C8, C9, sine) }];   // props drift 1.5× the plate (parallax)
@@ -172,8 +171,7 @@ const modelLayers = (t: number, punchAt: number): Layer[] => {
   if (t < Q) return [{ cam: cam12(t), o: 1 }];
   if (t < C14) return [{ cam: cam13(t, punchAt), o: 1, shrink: true }];
   if (t < C15) return [{ cam: cam14(t), o: 1 }];
-  if (t < C15 + 0.3) return [{ cam: cam14(t), o: 1 }, { cam: cam15(t), o: p(t, C15, C15 + 0.3) }];
-  if (t < C16) return [{ cam: cam15(t), o: 1 }];
+  if (t < C16) return [{ cam: camMix(cam14(C15), cam15(t), p(t, C15, C15 + 0.8, sine)), o: 1 }];
   return [{ cam: cam16(t), o: 1, shrink: true }];
 };
 
@@ -215,7 +213,7 @@ const AiIcon: React.FC<{ size?: number; color?: string }> = ({ size = 44, color 
 );
 
 // Hook card, fully visible from frame 0. Hand-off without a dip in the AI label: the title fades first (3.2–3.45),
-// the HUD comes in over the card (3.3–3.65), and only then do the card and its AI row leave (3.6–3.9).
+// the HUD comes in over the card once the title has gone (v4: 3.42–3.75), and only then do the card and its AI row leave (3.6–3.9).
 export const HOOK = ['N-am răspuns', 'la notificare.', 'Ne-a distras oricum.'];
 const HOOK_SIZE = 68;
 const HookCard: React.FC<{ t: number }> = ({ t }) => {
@@ -235,11 +233,11 @@ const HookCard: React.FC<{ t: number }> = ({ t }) => {
 };
 
 const Hud: React.FC<{ t: number }> = ({ t }) => {
-  const k = Math.min(p(t, 3.3, 3.65), 1 - p(t, W2 + 0.3, W2 + 0.45));   // leaves only once the second wipe has covered the lid
+  const k = Math.min(p(t, 3.42, 3.75), 1 - p(t, W2 + 0.3, W2 + 0.45));   // leaves only once the second wipe has covered the lid
   if (k <= 0) return null;
   return (
     <div style={{ position: 'absolute', left: B.x.left, top: B.y.top, background: B.c.navy, borderRadius: B.r.card, padding: '20px 30px 22px',
-      opacity: k, transform: `translateY(${(1 - p(t, 3.3, 3.65)) * 16}px)` }}>
+      opacity: k, transform: `translateY(${(1 - p(t, 3.42, 3.75)) * 16}px)` }}>
       <GoldBar />
       <div style={{ ...label, fontSize: 22, color: B.c.cream, marginTop: 14, whiteSpace: 'nowrap' }}>Drumuri de zi cu zi · Episodul 01</div>
       <div style={{ fontFamily: B.f.sans, fontWeight: 600, fontSize: 26, color: B.c.cream, marginTop: 8, whiteSpace: 'nowrap' }}>
@@ -380,8 +378,8 @@ const BookShot: React.FC<{ t: number }> = ({ t }) => {
             strokeDashoffset={1 - ring} transform={`rotate(-90 ${bb.x} ${bb.y})`} />
         </svg>
       )}
-      {sheet > 0 && <Img src={staticFile('anim_pilot/tissue.png')} style={{ position: 'absolute', left: 598 - (1 - sheet) * 20 / 1.6, top: 822,
-        width: 300, height: 205, opacity: 0.85 * sheet }} />}
+      {sheet > 0 && <Img src={staticFile('anim_pilot/tissue.png')} style={{ position: 'absolute', left: 576 - (1 - sheet) * 20 / 1.6, top: 807,
+        width: 345, height: 236, opacity: 0.85 * sheet }} />}
     </div>
   );
   return (
@@ -438,7 +436,7 @@ const ModelView: React.FC<{ t: number; L: Layer; chips: boolean }> = ({ t, L, ch
   const c = L.cam, sh = !!L.shrink, sEff = camXf(c, sh).s, px = 1 / sEff;
   const gold = p(t, C4, C4 + 0.9);
   const side = p(t, SIDE_AT, SIDE_AT + 0.7);
-  const bead = beadAt(t), beadK = p(t, C5, C5 + 0.2), bs = Math.max(44, 23 * sEff) * px;
+  const bead = beadAt(t), beadK = p(t, C5, C5 + 0.2), bs = Math.max(sh ? 26 : 44, 23 * sEff) * px;   // v4: ≥ 26 px in the whole-plate shots
   const reached = trailReached(t), passes = TRIPS.filter(([, b]) => t >= b).length;
   const merge = p(t, C12 + 0.2, C12 + 0.5), lineW = mix(4, 10, p(t, C12 + 0.2, C12 + 1.6)) * px;
   const dotO = Math.min(1, 0.45 + 0.18 * passes) * (1 - merge);
@@ -476,21 +474,23 @@ const ModelView: React.FC<{ t: number; L: Layer; chips: boolean }> = ({ t, L, ch
         {t > Q + 0.6 && t < C15 + 0.3 && <Shoes {...HIDDEN_SHOES} o={Math.min(p(t, Q + 0.6, Q + 1.0, sine), 1 - p(t, C15, C15 + 0.3))} />}
         {t >= C15 && (
           <>
-            <Shoes {...TEASER_SHOES} o={p(t, LIFT, LIFT + 0.15)} />
             <Img src={staticFile('anim_pilot/tissue.png')} style={{ position: 'absolute', left: TISSUE[0] - 70 - 14 * px * lift, top: TISSUE[1] - 56 - 19 * px * lift,
               width: 140, height: 112, opacity: tissueIn * mix(1, 0.4, lift) }} />
+            {/* v4: the shoes read above the lifted tissue, the same charcoal and gold as in the pillar shot */}
+            <Shoes {...TEASER_SHOES} o={p(t, LIFT + 0.1, LIFT + 0.35)} />
           </>
         )}
         {t >= C7 && PROPS.map((pr, i) => {
           const k = p(t, C7 + 0.15 * i, C7 + 0.5 + 0.15 * i);
           if (k <= 0) return null;
-          const dim = 1 - 0.2 * Math.max(0, ...circ.map((q, j) => (j === i ? 0 : q.o)));
+          const dd = Math.max(0, ...circ.map((q, j) => (j === i ? 0 : q.o)));   // v4: dimmed with a filter, never see-through
           const x = pr.x + par, y = pr.y + (1 - k) * 16 * px;
           return (
             <React.Fragment key={i}>
               <div style={{ position: 'absolute', left: x - pr.w * 0.5 + 3, top: y + pr.h * 0.22, width: pr.w, height: pr.h * 0.36, borderRadius: '50%',
                 background: 'radial-gradient(closest-side, rgba(59,54,49,0.30), rgba(59,54,49,0))', opacity: k }} />
-              <Img src={staticFile(pr.src)} style={{ position: 'absolute', left: x - pr.w / 2, top: y - pr.h / 2, width: pr.w, height: pr.h, opacity: k * dim }} />
+              <Img src={staticFile(pr.src)} style={{ position: 'absolute', left: x - pr.w / 2, top: y - pr.h / 2, width: pr.w, height: pr.h, opacity: k,
+                filter: dd > 0 ? `saturate(${1 - 0.35 * dd}) contrast(${1 - 0.25 * dd}) brightness(${1 + 0.05 * dd})` : undefined }} />
             </React.Fragment>
           );
         })}
@@ -552,16 +552,16 @@ export const EndCardSeries: React.FC<{ s: number; cta: string; url: string; addr
     <>
     <AbsoluteFill style={{ background: B.c.cream, transform: `translateY(${edge}px)` }}>
       <Img src={staticFile('logo_full.png')} style={{ position: 'absolute', left: (W - 520) / 2, top: 470, width: 520, height: 'auto', ...e(0.3) }} />
-      <div style={{ position: 'absolute', left: 0, width: W, top: 770, display: 'flex', justifyContent: 'center', ...e(0.5) }}>
+      <div style={{ position: 'absolute', left: 0, width: W, top: 770, display: 'flex', justifyContent: 'center', ...e(0.45) }}>
         <div style={{ padding: '26px 60px', borderRadius: 999, background: B.c.terracotta, fontFamily: B.f.sans, fontWeight: 600,
           fontSize: 44, color: B.c.cream, whiteSpace: 'nowrap' }}>{cta}</div>
       </div>
-      <div style={{ position: 'absolute', left: 0, width: W, top: 950, textAlign: 'center', ...e(0.7) }}>
+      <div style={{ position: 'absolute', left: 0, width: W, top: 950, textAlign: 'center', ...e(0.6) }}>
         <div style={{ fontFamily: B.f.sans, fontWeight: 600, fontSize: 36, color: B.c.charcoal }}>{url}</div>
         <div style={{ fontFamily: B.f.sans, fontWeight: 400, fontSize: 30, color: B.c.charcoal, opacity: 0.85, marginTop: 10 }}>{address}</div>
       </div>
       <div style={{ position: 'absolute', left: 136, width: 808, top: 1150, textAlign: 'center', fontFamily: B.f.sans, fontSize: 28, lineHeight: 1.45,
-        color: B.c.charcoal, textWrap: 'balance', ...e(0.9) } as React.CSSProperties}>{rule}</div>
+        color: B.c.charcoal, textWrap: 'balance', ...e(0.5) } as React.CSSProperties}>{rule}</div>
     </AbsoluteFill>
     {/* AI line pinned at full opacity from the curtain's first frame: cream over the navy sting above the curtain edge,
         charcoal on the curtain below it. The edge passes this row before it covers the sting's own AI row, so a
@@ -611,8 +611,8 @@ export const Pilot01: React.FC<{ variant?: 'prudent' | 'categoric' }> = ({ varia
       <CreamWipe t={t} s={W1}>
         {t >= M_IN && t < C9 + 0.3 && <AbsoluteFill style={{ opacity: p(t, M_IN, M_IN + 0.3) }}><Model t={t} layers={layers} /></AbsoluteFill>}
         {t >= C9 && t < C10 + 0.3 && <AbsoluteFill style={{ opacity: p(t, C9, C9 + 0.3) }}><BookRedo t={t} /></AbsoluteFill>}
-        {t >= C10 && t < LID_DOWN && (
-          <AbsoluteFill style={{ opacity: Math.min(p(t, C10, C10 + 0.3), 1 - p(t, C16 + 1.0, C16 + 1.25)) }}><Model t={t} layers={layers} /></AbsoluteFill>
+        {t >= C10 && t < LID_DOWN + 0.4 && (
+          <AbsoluteFill style={{ opacity: Math.min(p(t, C10, C10 + 0.3), 1 - p(t, LID_DOWN + 0.1, LID_DOWN + 0.4)) }}><Model t={t} layers={layers} /></AbsoluteFill>
         )}
         {t < LID_UP + 0.45 && <LidShot t={t} />}
         {t >= LID_DOWN && t < W2 + 0.45 && <LidShot t={t} closing />}

@@ -187,7 +187,15 @@ export const Subtitles: React.FC<{ phrases: Word[][]; navy?: Array<[number, numb
         boxDecorationBreak: 'clone', WebkitBoxDecorationBreak: 'clone' } as React.CSSProperties}>
         {ph.map((w, j) => (
           <React.Fragment key={j}>
-            <span style={{ whiteSpace: 'nowrap', color: w.a ? B.c.gold : B.c.white, opacity: t >= w.s - 0.04 ? 1 : dim }}>{w.t}</span>
+            {(() => {
+              // a gold keyword keeps its trailing punctuation white („Mărgeaua,” → gold word, white comma)
+              const m = w.a ? /^(.*?)([.,:;…?]+)$/.exec(w.t) : null;
+              return (
+                <span style={{ whiteSpace: 'nowrap', color: w.a ? B.c.gold : B.c.white, opacity: t >= w.s - 0.04 ? 1 : dim }}>
+                  {m ? <>{m[1]}<span style={{ color: B.c.white }}>{m[2]}</span></> : w.t}
+                </span>
+              );
+            })()}
             {j < ph.length - 1 ? ' ' : ''}
           </React.Fragment>
         ))}

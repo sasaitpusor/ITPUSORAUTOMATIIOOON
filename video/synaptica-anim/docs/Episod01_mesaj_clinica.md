@@ -16,7 +16,7 @@ Atașate:
 Ce vă rugăm să verificați:
 - explicațiile despre atenție și obiceiuri, din clip și din descriere: sunt corecte și le-ați spune la fel?
 - răspunsurile pregătite, mai ales cel despre ADHD, cel despre critici (după investigația din presă și declarația APR), cel despre preț și cel pentru mesajele private;
-- datele de contact (adresa, site-ul și telefonul) din clip, din descriere și din răspunsuri.
+- datele de contact: adresa și site-ul din clip; adresa, site-ul și telefonul din descriere și din răspunsuri.
 
 Întrebările noastre:
 1. Site-ul. Pe 19 decembrie, synaptica-cluj.ro încă avea formulări despre somn, anxietate și dependențe, despre rezultate, despre „terapia” cu casca iSyncMe® și despre fotobiomodulare, precum și un slider „până la / după”, testimoniale etichetate cu stări și Baby Bowen. Cât timp paginile spre care trimitem (site-ul, linkul din profilul de Instagram, butonul paginii de Facebook și ce se deschide din meniul lor) au astfel de conținut, episodul nu se publică. Cine le scoate și până când? Varianta cea mai rapidă e o pagină dedicată, fără meniul site-ului, pe care am pune-o la linkul din profilul de Instagram, pe butonul paginii de Facebook, în descriere și pe ecranul final al clipului, în locul adresei synaptica-cluj.ro.
