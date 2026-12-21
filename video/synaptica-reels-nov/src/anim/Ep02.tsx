@@ -77,20 +77,26 @@ const shoesAt = (t: number): Pose => {
   return { x: ROUTE02[0][0], y: ROUTE02[0][1], o: 1 };
 };
 const U_B = tripU(TB, 3);                                // where the shoes are when the bead leaves
-// the pencil detour from the road to the calendar; the bead stops beside the sheet, not on it
-const sideC = sample([at(routeC, U_B + 0.02), [300, 1152], [CAL.x + CAL.w / 2 + 18, CAL.y + 10]]);
+// the bead rests above the gap between the calendar and the barrier (QA round 2: it used to sit where the barrier appears);
+// the pencil detour runs from the road up to it
+const REST: Pt = [CAL.x + CAL.w / 2 + 12, CAL.y - 24];
+const sideC = sample([at(routeC, U_B + 0.02), [298, 1142], [REST[0] + 2, REST[1] + 10]]);
+// the bead takes its own short path off the toes, so it never crosses the shoes; it comes back down the gap at x ≈ 276
+const S_TB = shoesAt(TB);
+const outC = sample([[S_TB.x + 4, S_TB.y - 43], [298, 1117], REST]);
+const backC = sample([REST, [275, 1142], [279, 1166], [292, 1168]]);
 /** bp: the bead's size in plate px in this layer; riding, it sits just ahead of the toes (shoe top = y − 36) */
 const beadAt = (t: number, bp: number): Pose => {
   const s = shoesAt(t);
   const rx = s.x + 4, ry = s.y - 36 - 0.3 * bp;
   if (t < TB) return { x: rx, y: ry, o: s.o };
   if (t < C10 + 0.3) {
-    const [x, y] = at(sideC, p(t, TB, TB + 0.9, sine)), k = p(t, TB, TB + 0.35, sine);
-    return { x: mix(rx, x, k), y: mix(ry, y - 8, k), o: 1 };
+    const [x, y] = at(outC, p(t, TB, TB + 0.8)), k = p(t, TB, TB + 0.15, sine);
+    return { x: mix(rx, x, k), y: mix(ry, y, k), o: 1 };
   }
   if (t < C10 + 1.1) {
-    const [x, y] = at(sideC, 1 - p(t, C10 + 0.3, C10 + 1.1, sine)), k = p(t, C10 + 0.85, C10 + 1.1);
-    return { x: mix(x, rx, k), y: mix(y - 8, ry, k), o: 1 };
+    const [x, y] = at(backC, p(t, C10 + 0.3, C10 + 1.1, sine)), k = p(t, C10 + 0.85, C10 + 1.1);
+    return { x: mix(x, rx, k), y: mix(y, ry, k), o: 1 };
   }
   return { x: rx, y: ry, o: s.o };
 };
@@ -134,7 +140,7 @@ const layers = (t: number): Layer[] => {
   if (t < Q) return [{ cam: cam10(t), o: 1 }];
   if (t < C12) return [{ cam: cam11(t, PUNCH), o: 1, shrink: true }];
   if (t < C13) return [{ cam: cam12(t), o: 1 }];
-  if (t < C14) return [{ cam: camMix(cam12(C13), cam13(t), p(t, C13, C13 + 0.8, sine)), o: 1 }];
+  if (t < C14) return [{ cam: cam13(t), o: 1 }];   // QA round 2: a plain cut; a pan across the whole plate was a whip
   return [{ cam: cam14(t), o: 1, shrink: true }];
 };
 
@@ -175,7 +181,7 @@ const ModelView: React.FC<{ t: number; L: Layer; chips: boolean }> = ({ t, L, ch
   const bs = Math.max(sh ? 26 : 44, 23 * sEff) * px;
   const shoes = shoesAt(t), bead = beadAt(t, bs), beadK = p(t, C4 + 0.05, C4 + 0.3);
   const calK = Math.min(p(t, TB - 0.4, TB), 1 - p(t, C10 + 1.1, C10 + 1.6));
-  const lift = p(t, LIFT, LIFT + 0.45, sine), tissueIn = p(t, C13, C13 + 0.3);   // as in 01: a 24 px lift, to 40%
+  const lift = p(t, LIFT, LIFT + 0.45, sine), tissueIn = t >= C13 ? 1 : 0;   // on the plate at the cut; as in 01: a 24 px lift, to 40%
   const chip1 = Math.min(p(t, wd('L4', 'Mărgeaua'), wd('L4', 'Mărgeaua') + 0.35), 1 - p(t, C5 - 0.1, C5 + 0.2));
   const chip2 = Math.min(p(t, wd('L7', 'bătut'), wd('L7', 'bătut') + 0.35), 1 - p(t, C8 - 0.2, C8 + 0.1));
   return (
@@ -200,8 +206,8 @@ const ModelView: React.FC<{ t: number; L: Layer; chips: boolean }> = ({ t, L, ch
           {gold > 0 && <path d={pathD(newC)} fill="none" stroke={DARK} strokeWidth={8 * px} strokeLinecap="round" strokeLinejoin="round"
             pathLength={1} strokeDasharray="1" strokeDashoffset={1 - gold} />}
           {t >= NEW_WALK && t < Q + 0.4 && NK.map((k, j) => {
-            const [x, y] = at(newC, k);   // around the shoes (drawn at y − 10), wide enough to read while they stand in it
-            return <Ring key={j} x={x} y={y - 10} r={31} k={p(t, NEW_RING_AT[j] - 0.05, NEW_RING_AT[j] + 0.3)} o={1 - p(t, Q, Q + 0.3)} px={px} />;
+            const [x, y] = at(newC, k);   // around the shoes; r 28 and pulled apart so the two rings never touch (QA round 2)
+            return <Ring key={j} x={x} y={y - (j === 0 ? 7 : 13)} r={28} k={p(t, NEW_RING_AT[j] - 0.05, NEW_RING_AT[j] + 0.3)} o={1 - p(t, Q, Q + 0.3)} px={px} />;
           })}
         </svg>
         {calK > 0 && <Cutout src="anim_pilot/calendar.png" {...CAL} o={calK} />}

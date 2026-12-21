@@ -14,7 +14,7 @@ Cardul de deschidere: „Același drum, zilnic. / Și nu-l mai vedem.”
 | Rând | Voce | Cadru |
 |---|---|---|
 | L1–L2 | Același drum, zilnic. Și nu-l mai vedem. | Natură statică: pantofii pe preșul verde-salvie. O linie de creion în cărbune cald se desenează pe drumul din hârtie, apoi se stinge pe „vedem”. Push lent 1,00→1,03. |
-| — | (capacul, ~1,6 s pe ecran; vocea tace 1,35 s) | CreamWipe, capacul cu „Drumuri de zi cu zi”; după ~1,2 s se ridică peste placă, care apare sub el. |
+| — | (capacul, ~1,6 s pe ecran; ~1,55 s fără voce după hook) | CreamWipe, capacul cu „Drumuri de zi cu zi”; după ~1,2 s se ridică peste placă, care apare sub el. |
 | R | Data trecută: paragraful. | Placa-master întreagă; drumul din 01 apare o dată, ca linie de creion. Pantofii stau la începutul drumului de azi. |
 | L3 | Pantofii pleacă la drum. | Aproape de pantofi; pornesc. |
 | L4 | Cu ei vine și Mărgeaua, atenția noastră. | Mărgeaua apare deasupra pantofilor; eticheta „Mărgeaua”. |
@@ -40,15 +40,15 @@ Cardul de deschidere, pe două rânduri, 68 px: „Toată ziua stăm pe scaun. /
 | Rând | Voce | Cadru |
 |---|---|---|
 | L1–L2 | Toată ziua stăm pe scaun. Creierul, nu. | Natură statică: masa crem cu foaia bleumarin și scaunul bleumarin în față. Pe „Creierul” apare Mărgeaua, care se mișcă neliniștit peste foaie. |
-| — | (capacul, ~1,6 s pe ecran; vocea tace 1,35 s) | CreamWipe, capacul, care se ridică peste placă ca în 02. |
+| — | (capacul, ~1,6 s pe ecran; ~1,5 s fără voce după hook) | CreamWipe, capacul, care se ridică peste placă ca în 02. |
 | R | Data trecută: același drum. | Placa întreagă; drumul din 02 o dată, ca linie de creion. Scaunul stă pe locul dezvăluit în 02. Detaliul ascuns: o lună aurie mică pe lacul verde de sus, doar în acest cadru. |
 | L3 | Creierul cântărește puțin. | Aproape de scaun, Mărgeaua pe scaun; eticheta „≈ 2% din greutatea corpului”. |
 | L4 | Dar folosește cam o cincime din energia corpului, chiar și când stăm. | Camera se retrage puțin; drumul zilei, auriu, pleacă de la scaun și Mărgeaua îl parcurge dus-întors, în timp ce scaunul stă pe loc. Eticheta „≈ 20% din energia corpului”. |
 | L5 | Pe scaun, luăm decizii mici. | Din intersecție pornesc trei drumuri de creion, spre plic, clopoțel și foaia de calendar. |
 | L6 | Ce citim, ce lăsăm pe mâine, ce facem întâi. | Inele pe plic („citim”), pe calendar („mâine”) și pe intersecție („întâi”). |
-| L7 | Mărgeaua, atenția noastră, are o limită: le ia pe rând. | Eticheta „Mărgeaua”. Pe „limită”, inele punctate de creion pe cele trei obiecte; Mărgeaua merge întâi la plic, apoi la clopoțel. Inelul obiectului atins se stinge. |
-| L8 | Celelalte decizii mici așteaptă. | Inelul de pe calendar pulsează discret; Mărgeaua se întoarce la intersecție. |
-| L9 | Mărgeaua are un obicei: merge pe unde a mai mers. | Trei drumuri la plic; urma punctată se îndesește. |
+| L7 | Mărgeaua, atenția noastră, are o limită: le ia pe rând. | Eticheta „Mărgeaua”. Pe „limită”, inele punctate de creion pe cele trei obiecte; Mărgeaua merge la plic și se întoarce la intersecție. Inelul obiectului atins se stinge. |
+| L8 | Celelalte decizii mici așteaptă. | Mărgeaua merge pe ramura clopoțelului, stă lângă el și se întoarce la intersecție; inelul de pe calendar pulsează discret. |
+| L9 | Mărgeaua are un obicei: merge pe unde a mai mers. | Două drumuri la plic; urma punctată se îndesește. |
 | L10 | Iar drumul bătut se lărgește. | Ramura spre plic devine linie continuă în cărbune cald și se îngroașă o dată; eticheta „Drum bătătorit”. |
 | L11 | Nu ține doar de voință. | Pull-back la placa întreagă, cardul-citat, punch-in pe „voință”. Fără luna ascunsă. |
 | L12 | Așa lucrează orice creier. | Plan mediu pe scaun și intersecție. |
@@ -98,12 +98,13 @@ Verificarea scripturilor (lege, știință, limbă) a schimbat:
 ## 5b. Verificarea din 21 decembrie 2026 (versiunea v2 a lui 02 și 03, v4 a lui 01)
 
 Verificarea cu agenți (117 constatări, fiecare verificată de un al doilea agent) a schimbat:
-- Vocea, în toate trei: tăieturile dintre replici pornesc acum de la începutul real al sunetului, nu de la cuvântul aliniat, așa că au dispărut zgomotele scurte dintre replici (02 la ~33,7 s, 03 la ~9,7 și ~20,4 s, 01 la ~12,8 s). Textul și timpii rămân aceiași.
-- 02: linia din hook e de creion în cărbune cald, nu auriu-închis; drumul nou are două colțuri clare, cu inele; Mărgeaua e mai mică în cadrele largi și pleacă lin spre calendar; panoramări în loc de tăieturi duble; eticheta de la L9 stă lângă drum, nu peste el; în teaser, scaunul apare deasupra foii de mătase.
-- 03: hook-ul pe două rânduri, 68 px; scaunul din hook are umbră de contact; Mărgeaua nu mai sare între plic și clopoțel; ramura spre plic se subțiază după L9; eticheta de la L10 nu mai acoperă plicul.
-- 01 v4 (finisaje; v3 rămâne varianta aprobată): foaia de mătase din hook acoperă rândurile, obiectele estompate rămân opace, pantofii din teaser au culoare plină, balamaua trece prin dizolvare.
-- Comune: capacul se ridică peste machetă (fără frame gol) și se închide la fel; HUD-ul intră după ce iese titlul hook-ului; în subtitrare, punctuația de după un cuvânt auriu rămâne albă; pe cardul final, butonul, adresa și linia apar mai repede.
+- Vocea, în toate cele trei: tăieturile dintre replici pornesc acum de la începutul real al sunetului, nu de la cuvântul aliniat, așa că au dispărut zgomotele scurte dintre replici (02 la ~33,7 s, 03 la ~9,7 și ~20,4 s, 01 la ~12,8 s). Textul și timpii rămân aceiași.
+- 02: linia din hook e de creion în cărbune cald, nu auriu-închis; spre teaser, tăietură simplă (o panoramare peste toată placa era prea rapidă); drumul nou are două colțuri clare, cu inele; Mărgeaua e mai mică în cadrele largi, pleacă lin spre calendar fără să treacă peste pantofi și așteaptă între calendar și barieră, nu pe locul barierei; inelele de pe drumul nou nu se mai ating; panoramări în loc de tăieturi duble; eticheta de la L9 stă lângă drum, nu peste el; în teaser, scaunul apare deasupra foii de mătase.
+- 03: hook-ul pe două rânduri, 68 px; scaunul din hook are umbră de contact; Mărgeaua nu mai sare între plic și clopoțel și merge mai lin (~0,8 s pe trecere), cu două drumuri la plic, nu trei; vizita la clopoțel cade acum pe L8; ramura spre plic se subțiază după L9; eticheta de la L10 nu mai acoperă plicul.
+- 01 v4 (finisaje; v3 rămâne varianta aprobată): foaia de mătase din hook acoperă rândurile; replica-pilon începe la sunetul ei real, nu în mijlocul lui; obiectele estompate rămân opace, pantofii din teaser au culoare plină, balamaua trece prin dizolvare.
+- Comune: capacul se ridică peste machetă (fără frame gol) și se închide la fel; HUD-ul intră după ce iese titlul hook-ului; în subtitrare, punctuația de după un cuvânt auriu rămâne albă; pe cardul final, butonul, adresa și regula de aur apar mai repede.
 - Texte: descrierea din 02 spune „atenția e Mărgeaua”, ca în clip și în 03; 02 și 03 citează și Wood și Rünger, 2016; quiz-ul din 02 nu mai are variante ambigue și nici „hârtie”.
+- Rămân ca în 01: foaia de calendar (același decupaj aprobat).
 - Rămân pentru clinică sau jurist: drumul nou auriu din 02, „Așa lucrează orice creier.” în 03 (rezerva: dubla existentă „Ni se întâmplă tuturor.”), fraza-dedicație din 01 (testul Trial Reel) și luna din 03.
 
 ## 6. Voce, imagini, cost

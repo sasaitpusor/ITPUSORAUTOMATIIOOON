@@ -378,8 +378,8 @@ const BookShot: React.FC<{ t: number }> = ({ t }) => {
             strokeDashoffset={1 - ring} transform={`rotate(-90 ${bb.x} ${bb.y})`} />
         </svg>
       )}
-      {sheet > 0 && <Img src={staticFile('anim_pilot/tissue.png')} style={{ position: 'absolute', left: 576 - (1 - sheet) * 20 / 1.6, top: 807,
-        width: 345, height: 236, opacity: 0.85 * sheet }} />}
+      {sheet > 0 && <Img src={staticFile('anim_pilot/tissue.png')} style={{ position: 'absolute', left: 564 - (1 - sheet) * 20 / 1.6, top: 805,
+        width: 357, height: 244, opacity: 0.85 * sheet }} />}
     </div>
   );
   return (

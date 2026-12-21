@@ -7,7 +7,7 @@ Ciornă pentru verificarea clinicii, 21 decembrie 2026. Se publică doar după a
 ```text
 Același drum, zilnic. Și nu-l mai vedem.
 
-În „Drumuri de zi cu zi”, atenția e Mărgeaua, un punct mic de aur. Pe un drum nou, Mărgeaua se oprește la fiecare colț. Pe drumul de zi cu zi, pașii îl știu, iar Mărgeaua e adesea în altă parte. Mărgeaua are un obicei: merge pe unde a mai mers. Iar drumul bătut se lărgește.
+În „Drumuri de zi cu zi”, atenția e Mărgeaua, un punct mic de aur. Pe un drum nou, Mărgeaua se oprește la fiecare colț. Drumul de zi cu zi îl știu pașii, iar Mărgeaua e adesea în altă parte. Mărgeaua are un obicei: merge pe unde a mai mers. Iar drumul bătut se lărgește.
 
 Nu ține doar de voință. Așa facem cu toții.
 
@@ -45,7 +45,7 @@ Creierul are în jur de 2% din greutatea corpului, dar folosește cam o cincime 
 
 Nu ține doar de voință. Așa lucrează orice creier.
 
-Surse pentru explicațiile despre creier și atenție (nu sunt studii despre neurofeedback):
+Surse pentru explicațiile despre creier, atenție și obiceiuri (nu sunt studii despre neurofeedback):
 · energia creierului: Raichle și Gusnard, 2002, Proceedings of the National Academy of Sciences
 · limita atenției: Marois și Ivanoff, 2005, Trends in Cognitive Sciences
 · obiceiurile și contextul: Wood și Rünger, 2016, Annual Review of Psychology
@@ -76,7 +76,7 @@ Regulile sunt cele din pachetul 01 (fără text liber, rândul de avertizare, et
 
 **Episodul 02**
 - Text: „Detaliul ascuns din episodul 02. Fără detalii personale sau legate de sănătate.”
-- Quiz: „Unde stătea ascuns scaunul?”: „Lângă copacii din dreapta” / „Pe vârful de jos al machetei” / „Lângă bariera de pe drum”.
+- Quiz: „Unde stătea ascuns scaunul?”: „Pe preșul verde de la început” / „Pe vârful de jos al machetei” / „Lângă bariera de pe drum”.
 - Corect: „Pe vârful de jos al machetei”. Scaunul se vede doar în cadrul larg de la ~27,4–29,9 s („Multe lucruri de zi cu zi le facem așa.”). Apoi apare la vedere, în dreapta-sus, sub foaia de mătase din teaser, deci locul acela nu e variantă de răspuns.
 - Dezvăluirea, ziua 3 seara: „Scaunul stătea pe vârful de jos al machetei, în imaginea cu toată macheta, la «Multe lucruri de zi cu zi le facem așa». E din episodul următor, «O zi pe scaun».”
 - Fundal pentru întrebare: cadrul cu toată macheta din recapitulare, ~6,5 s, unde scaunul nu apare (îl vedem doar pe vârful de jos la ~27,4–29,9 s și, la vedere, în dreapta-sus de la ~39,2 s).
@@ -93,7 +93,7 @@ Regulile sunt cele din pachetul 01 (fără text liber, rândul de avertizare, et
 ## 4. Checklist: ce diferă față de 01
 
 - [ ] Fișierele finale (02: 51,8 s; 03: 52,1 s) randate fără rândul „CIORNĂ · INTERN · NU SE PUBLICĂ”, cu pictograma decisă (cea oficială a Comisiei sau pictograma neutră „AI”).
-- [ ] Sting-ul e încă un card bleumarin cu „Voce generată cu AI”. Când avem filmarea reală aprobată (mâini și senzori, fără clienți), o punem în toate trei episoadele și schimbăm eticheta în „Filmare reală · voce generată cu AI”.
+- [ ] Sting-ul e încă un card bleumarin cu „Voce generată cu AI”. Când avem filmarea reală aprobată (mâini și senzori, fără clienți), o punem în toate cele trei episoade și schimbăm eticheta în „Filmare reală · voce generată cu AI”.
 - [ ] Coperta: primul cadru, cu cardul hook-ului (02 și 03: două rânduri). Verificăm decupajul din grila de profil.
 - [ ] Ordinea: 01, 02, 03 în săptămâni consecutive, aceeași zi și oră. 03 se publică doar dacă 04 e gata sau are o dată sigură, ca „Urmează episodul 04.” să fie o promisiune ținută.
 - [ ] Highlight-ul „Drumuri de zi cu zi” primește episodul la publicare.

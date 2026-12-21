@@ -35,7 +35,7 @@ Vocea rămâne: „Același paragraf, de trei ori, și tot nu știm ce scria.”
 
 | | Pe ecran | Primul cadru | De ce merge | Risc |
 |---|---|---|---|---|
-| **A · recomandat** | „N-am răspuns la notificare. / Ne-a distras oricum.” | Clopoțelul existent, în colțul paginii; la 0,3 s se desenează un cerc #9F8A3F în jurul lui, iar sublinierea se oprește la jumătate | Contrazice credința că o notificare ignorată nu costă nimic. Clopoțelul revine la 14,9 s, iar sursa e deja în descriere ([Stothart et al., 2015](https://pubmed.ncbi.nlm.nih.gov/26121498/)) | Scăzut. Sursa e în descriere (Stothart et al., 2015), iar „Ni se întâmplă tuturor.” rămâne |
+| **A · recomandat** | „N-am răspuns la notificare. / Ne-a distras oricum.” | Clopoțelul existent, în colțul paginii; la 0,3 s se desenează un cerc #9F8A3F în jurul lui, iar sublinierea se oprește la jumătate | Contrazice credința că o notificare ignorată nu costă nimic. Clopoțelul revine la 14,9 s, iar sursa e deja în descriere ([Stothart et al., 2015](https://pubmed.ncbi.nlm.nih.gov/26121498/)) | Scăzut. Sursa e deja în descriere, iar „Ni se întâmplă tuturor.” rămâne |
 | **B** | „Ochii merg pe rânduri. / Gândul, în altă parte.” | La 0,4 s sublinierea ajunge la capătul paragrafului, iar o linie de creion pleacă spre margine | Paradoxul cititului „doar cu ochii”: ochii continuă să se miște pe pagină ([Reichle et al., 2010](https://pubmed.ncbi.nlm.nih.gov/20679524/)) | Scăzut spre mediu: e o sursă nouă în descriere |
 | **C · rezerva sigură** | „O notificare. / Și o luăm de la capăt.” | Clopoțelul, din frame 0, iar la ~1,9 s un cerc auriu în jurul lui | Miza e timpul, nu creierul; se închide la 22,4 s. Nicio afirmație nouă | Foarte scăzut, dar mai puțin tăios |
 

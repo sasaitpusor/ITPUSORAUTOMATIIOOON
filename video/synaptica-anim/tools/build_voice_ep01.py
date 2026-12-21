@@ -10,7 +10,7 @@ def load(f):
 main, sting = load(f'{S}/pilot/dl/voice_main.mp3'), load(f'{S}/pilot/dl/voice_sting.mp3')
 # second take of the pilon + „Ni se întâmplă tuturor.” (the main take reads as „Mi se…”): words and measured cuts
 fix = load(f'{S}/pilot/dl/voice_fix_ni.mp3')
-FIXW = {'L11': ([["Nu",0.32,0.48],["ține",0.56,0.96],["doar",1.2,1.52],["de",1.6,1.68],["voință.",1.76,2.52]], 0.22, 2.78, -1.3),
+FIXW = {'L11': ([["Nu",0.32,0.48],["ține",0.56,0.96],["doar",1.2,1.52],["de",1.6,1.68],["voință.",1.76,2.52]], 0.185, 2.78, -1.3),
         'L12': ([["Ni",3.22,3.4],["se",3.44,3.52],["întâmplă",3.6,4.0],["tuturor.",4.08,4.82]], 3.12, 5.0, 5.0)}   # last: gain dB to match the main take
 W = json.load(open(f'{S}/pilot/words_main.json')); WS = json.load(open(f'{S}/pilot/words_sting.json'))
 LINES = [  # (id, first word index, last word index) in words_main
