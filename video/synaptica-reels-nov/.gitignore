@@ -1,0 +1,11 @@
+node_modules/
+out/
+public/*.mp4
+public/*.wav
+*.mp4
+*.mov
+*.wav
+public/anim_test/
+public/anim_pilot/
+public/anim_ep23/
+public/anim_ep57/

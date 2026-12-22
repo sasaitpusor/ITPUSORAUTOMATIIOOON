@@ -1,0 +1,197 @@
+{
+ "fix": [
+  [
+   "Sinaptica",
+   "Synaptica"
+  ],
+  [
+   "Sinaptica.",
+   "Synaptica."
+  ],
+  [
+   "pună",
+   "spună"
+  ],
+  [
+   "raznă.",
+   "razna."
+  ],
+  [
+   "îți",
+   "-ți"
+  ]
+ ],
+ "accent": [
+  "cerc",
+  "vicios",
+  "flexibilitatea",
+  "ghidajul"
+ ],
+ "breaks": [
+  "gânduri",
+  "deloc,",
+  "crească",
+  "răspuns",
+  "Cluj",
+  "vicios",
+  "schimbi",
+  "noastră",
+  "cap,",
+  "nevoie,",
+  "blocaje",
+  "odihnească",
+  "ta,",
+  "schimbare.",
+  "mesaj,"
+ ],
+ "marks": {
+  "cand": [
+   "Când",
+   1
+  ],
+  "fluxul": [
+   "fluxul",
+   1
+  ],
+  "ganduri": [
+   "gânduri",
+   1
+  ],
+  "opreste": [
+   "oprește",
+   1
+  ],
+  "razna": [
+   "razna.",
+   1
+  ],
+  "un": [
+   "Un",
+   1
+  ],
+  "negativ": [
+   "negativ",
+   1
+  ],
+  "creasca": [
+   "crească",
+   1
+  ],
+  "problema": [
+   "problemă",
+   1
+  ],
+  "o_intrebare": [
+   "întrebare",
+   1
+  ],
+  "intrebare": [
+   "întrebare",
+   1
+  ],
+  "raspuns": [
+   "răspuns",
+   1
+  ],
+  "treaz": [
+   "treaz",
+   1
+  ],
+  "noaptea": [
+   "noaptea.",
+   1
+  ],
+  "la": [
+   "La",
+   1
+  ],
+  "synaptica1": [
+   "Synaptica",
+   1
+  ],
+  "iesi": [
+   "ieși",
+   1
+  ],
+  "cerc": [
+   "cerc",
+   1
+  ],
+  "vicios": [
+   "vicios",
+   1
+  ],
+  "schimbi": [
+   "schimbi",
+   1
+  ],
+  "automatismele": [
+   "automatismele",
+   1
+  ],
+  "metoda": [
+   "Metoda",
+   1
+  ],
+  "spuna": [
+   "spună",
+   1
+  ],
+  "ci": [
+   "ci",
+   1
+  ],
+  "flexibilitatea": [
+   "flexibilitatea",
+   1
+  ],
+  "blocaje": [
+   "blocaje",
+   1
+  ],
+  "odihneasca": [
+   "odihnească",
+   1
+  ],
+  "creierul": [
+   "Creierul",
+   1
+  ],
+  "impotriva": [
+   "împotriva",
+   1
+  ],
+  "insa": [
+   "însă",
+   1
+  ],
+  "ghidajul": [
+   "ghidajul",
+   1
+  ],
+  "te_putem": [
+   "Te",
+   3
+  ],
+  "ghida": [
+   "ghida",
+   1
+  ],
+  "schimbare": [
+   "schimbare.",
+   1
+  ],
+  "lasa": [
+   "Lasă-ne",
+   1
+  ],
+  "synaptica2": [
+   "Synaptica",
+   2
+  ],
+  "grija": [
+   "grijă",
+   1
+  ]
+ }
+}

@@ -1,0 +1,76 @@
+[   0.00-   1.86] Stai! Deci de asta fac așa.
+[   2.08-   7.88] Asta aud de fiecare dată în clinică când cineva își vede pentru prima dată harta creierului său.
+[   7.94-   9.16] Hai să-ți arăt și de ce.
+[   9.28-  12.76] La prima vedere pare doar o poză cu cercuri colorate.
+[  12.82-  18.66] Dar aceste cercuri arată de fapt cât de repede te enervezi, cât de mult dormi, cât de bine te concentrezi.
+[  18.84-  21.00] Haideți să-ți arăt cât de simplu se citesc.
+[  21.06-  24.20] Fiecare cerc este o frecvență a creierului tău de la 1 la 45.
+[  24.70-  26.82] Sunt unde lente și unde rapide.
+[  26.88-  29.90] Sus sunt undele lente și jos sunt cele rapide.
+[  30.00-  31.50] Unde vezi albastru înseamnă deficit.
+[  31.76-  34.92] Zona respectivă lucrează prea puțin, este ca și o baterie scăzută.
+[  34.96-  39.18] Iar unde vezi roșu înseamnă exces, adică creierul este turat la maxim.
+[  39.36-  43.58] Iar verde înseamnă echilibru, adică creierul își face treaba în ritmul său.
+[  43.70-  46.80] Uite așa arată epuizarea prin stres, adică burnout-ul.
+[  47.06-  50.38] Jos de tot, pe frecvențele rapide, este doar roșu.
+[  50.50-  54.96] În mod normal, creierul folosește viteza asta doar când este în alertă maximă.
+[  55.62-  59.14] Omul stă într-o alertă continuă, îi merg gândurile într-una
+[  59.14-  62.86] și nu poate pune frână, este o minte care merge într-o nă.   <<NESIGUR: și@59.14(p=0.032)>>
+[  62.90-  64.82] Aici este aproape totul albastru.
+[  64.92-  69.36] Îl vedem la oamenii care nu mai au chef de nimic, nici energie, nici măcar bucurie.
+[  69.44-  73.82] E ca și cum creierul a tras frâna de mână ca să se apere de prea mult stres și durere.
+[  74.52-  76.98] Doar că odată cu durerea a scăzut și bucuria.
+[  77.14-  79.42] Aici, de la mijloc în jos, totul apare cu roșu.
+[  79.54-  81.86] E un creier supra-saturat, omul nu are stare,
+[  82.46-  86.84] mintea-i fuge în 10 locuri diferite, iar noaptea are un somn foarte agitat.
+[  87.24-  88.68] Aici este complet diferit.
+[  88.68-  90.72] E un creier obosit, cu ceață mentală.
+[  90.74-  94.26] Te trezești greu dimineața și simți că tragi de tine toată ziua.
+[  94.64-  96.80] Și așa arată un creier echilibrat.
+[  96.96- 102.82] Mai sunt unele zone roșii, dar este firesc să fie așa, nu vrem să fim roboți.
+[ 103.62- 106.78] Vrem doar ca mintea noastră să aibă un echilibru sănătos.
+[ 106.96- 108.98] Creierul nostru are 5 unde.
+[ 109.26- 113.40] Avem nevoie de toate 5 în mod egal ca să funcționăm sănătos și corect.
+[ 113.52- 116.28] De delta avem nevoie în timpul somnului profund,
+[ 116.96- 118.56] de teta avem nevoie.
+[ 118.68- 120.02] Pentru relaxarea profundă.   <<NESIGUR: Pentru@118.68(p=0.514)>>
+[ 120.32- 123.08] Alfa avem nevoie pentru calmitate și liniște.   <<NESIGUR: Alfa@120.32(p=0.585), avem@120.76(p=0.57)>>
+[ 123.22- 127.26] Beta este viteza de zi cu zi, pentru gândire, concentrare și pentru focus.
+[ 127.50- 130.10] Și gamma ajută la integrarea informațiilor.
+[ 130.22- 132.96] Nu există o frecvență mai bună sau mai rea.
+[ 133.04- 135.46] Avem nevoie de toate 5 în mod egal.   <<NESIGUR: 5@134.18(p=0.222)>>
+[ 135.74- 138.42] Știu că de multe ori știi și tu ce ai de făcut.
+[ 138.42- 140.58] Vrei să te pui în pat să dormi și te făiești.
+[ 140.92- 144.12] Vrei să te concentrezi, dar mintea îți fuge în 10 părți.
+[ 144.20- 146.46] Vrei să fii calm, dar explodezi din orice.
+[ 146.82- 148.08] Nu te mai învinovăți.
+[ 148.68- 149.62] Nu este vina ta.
+[ 149.72- 155.32] De fapt, problema poate fi că creierul tău a rămas blocat pe o frecvență nepotrivită.
+[ 155.68- 160.84] Iar harta creierului îți arată exact care este această frecvență pe care este blocat creierul tău,
+[ 160.92- 165.32] de ce reacționezi de cele mai multe ori așa și de ce te simți exact așa cum te simți.
+[ 165.48- 169.16] După ce vedem harta creierului tău și vedem pe ce frecvență este blocat,
+[ 169.30- 172.86] avem două terapii prin care te putem ajuta să-ți reglăm creierul.
+[ 173.30- 175.38] Prima variantă este terapia cu casca.
+[ 175.52- 177.68] Îți setăm un protocol personalizat,
+[ 177.68- 178.94] țintit pe problema ta.
+[ 179.24- 185.26] Protocolul personalizat este setat în funcție de problema pe care o identificăm în harta creierului.
+[ 185.28- 188.16] Iar a doua variantă este terapia cu neurofeedback.
+[ 188.34- 190.64] Așa cum mergi la sală ca să-ți antrenezi corpul,
+[ 190.66- 193.74] vii la clinica sinaptică și îți antrenăm creierul.
+[ 193.82- 194.62] Cum facem asta?
+[ 194.78- 198.44] Cu cinci electrozi pe cap care captează activitatea creierului tău   <<NESIGUR: cinci@195.02(p=0.585), care@196.5(p=0.524)>>
+[ 198.44- 201.04] în timp ce tu asculti muzică și te uiți la televizor.
+[ 201.20- 203.88] Acești senzori captează activitatea creierului tău.
+[ 204.04- 207.46] Durata unei ședințe de neurofeedback este de 33 de minute,
+[ 207.68- 210.66] în care creierul tău este ținut în prezent.
+[ 211.06- 213.08] Nu-ți promit minuni de pe zi pe alta,
+[ 213.18- 215.58] creierul învață orice obicei prin repetiție.
+[ 215.72- 219.62] Tocmai de asta, pentru a-l scoate de pe pilotul automat pe care este blocat,
+[ 219.78- 225.88] trebuie 20 de ședințe, 20 de repetări ca să învețe noul mod de a funcționa sănătos.
+[ 226.02- 228.20] În programul cu casca urmărim progresul.
+[ 228.40- 230.76] Facem scanarea, măsurăm activitatea,
+[ 230.78- 233.06] facem din nou scanarea și măsurăm activitatea,
+[ 233.08- 237.18] iar la final punem cele două hârtuna lângă alta și vedem ce s-a schimbat.
+[ 237.18- 239.30] Poate că nu este ușor să te uiți în interior,
+[ 239.74- 244.06] dar este mult mai ușor când cineva te ajută să înțelegi de ce tu trăiești lucrurile astea.
+[ 245.58- 250.38] Completează formularul de mai jos și te sunăm noi ca să programăm harta creierului tău la Sinatica Cluj.

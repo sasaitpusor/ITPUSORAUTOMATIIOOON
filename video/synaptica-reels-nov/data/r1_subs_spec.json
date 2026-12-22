@@ -1,0 +1,175 @@
+{
+ "fix": [
+  [
+   "Vină",
+   "Vino"
+  ],
+  [
+   "Sinaptica",
+   "Synaptica"
+  ],
+  [
+   "pune",
+   "punem"
+  ],
+  [
+   "îți",
+   "-ți"
+  ],
+  [
+   "neurofeedback",
+   "neurofeedback."
+  ],
+  [
+   "picioare",
+   "picioare."
+  ]
+ ],
+ "accent": [
+  "oboseală.",
+  "drumuri.",
+  "antrenament.",
+  "necesitate."
+ ],
+ "breaks": [
+  "telefonul",
+  "ochelarii",
+  "bombardat",
+  "atenția",
+  "regulat,",
+  "drumuri:3",
+  "recapeți",
+  "Cluj",
+  "punem"
+ ],
+ "marks": {
+  "telefonul": [
+   "telefonul",
+   1
+  ],
+  "vorbesti": [
+   "vorbești",
+   1
+  ],
+  "ochelarii": [
+   "ochelarii",
+   1
+  ],
+  "ochi": [
+   "ochi?",
+   1
+  ],
+  "aici": [
+   "Aici",
+   1
+  ],
+  "oboseala": [
+   "oboseală.",
+   1
+  ],
+  "este": [
+   "Este",
+   1
+  ],
+  "creier": [
+   "creier",
+   1
+  ],
+  "bombardat": [
+   "bombardat",
+   1
+  ],
+  "zilnic": [
+   "zilnic",
+   1
+  ],
+  "informatii": [
+   "informații.",
+   1
+  ],
+  "gandeste": [
+   "Gândește-te",
+   1
+  ],
+  "memoria": [
+   "memoria",
+   1
+  ],
+  "atentia": [
+   "atenția",
+   1
+  ],
+  "drumuri1": [
+   "drumuri.",
+   1
+  ],
+  "daca": [
+   "Dacă",
+   1
+  ],
+  "circulam": [
+   "circulăm",
+   1
+  ],
+  "regulat": [
+   "regulat,",
+   1
+  ],
+  "ingusteaza": [
+   "îngustează.",
+   1
+  ],
+  "partea": [
+   "Partea",
+   1
+  ],
+  "reface": [
+   "reface",
+   1
+  ],
+  "antrenament": [
+   "antrenament.",
+   1
+  ],
+  "sa_ai": [
+   "Să",
+   2
+  ],
+  "limpede": [
+   "limpede",
+   1
+  ],
+  "moft": [
+   "moft,",
+   1
+  ],
+  "necesitate": [
+   "necesitate.",
+   1
+  ],
+  "vrei": [
+   "Vrei",
+   1
+  ],
+  "vino": [
+   "Vino",
+   1
+  ],
+  "synaptica": [
+   "Synaptica",
+   1
+  ],
+  "neurofeedback": [
+   "neurofeedback.",
+   1
+  ],
+  "te": [
+   "Te",
+   1
+  ],
+  "picioare": [
+   "picioare.",
+   1
+  ]
+ }
+}
