@@ -1,5 +1,6 @@
-"""Usage: python3 -I build_voice_series.py <ep02|ep03> <work_dir> <timing.json>
-Episodes 02 and 03 of „Drumuri de zi cu zi”. Audio is never committed: work_dir/ep23/dl holds the ElevenLabs takes,
+"""Usage: python3 -I build_voice_series.py <ep02|ep03|ep05|ep06|ep07> <work_dir> <timing.json>
+Episodes 02, 03 and 05–07 of „Drumuri de zi cu zi” (05–07 read work_dir/ep57 and have no sting: the 4.0 s end card
+without a button follows the hinge line). Audio is never committed: work_dir/ep23/dl holds the ElevenLabs takes,
 work_dir/ep23/el_words.json their word alignment, work_dir/ep23/final_lines.json the script, work_dir/pilot/dl the
 fixed sting take. Each line is cut from the take at the quietest point around it and placed after the planned pause;
 the hook is followed by the silent lid (1.2 s from Episode 02), then „Data trecută: …” on the model, as in Anexa G.
@@ -14,17 +15,26 @@ ROOM_DB = -57.0      # room-tone bed, same as the pilot
 GAP = {'ep02': {'L2': 0.30, 'L3': 0.35, 'L4': 0.30, 'L5': 0.30, 'L6': 0.40, 'L7': 0.30, 'L8': 0.40, 'L9': 0.40,
                 'L10': 0.45, 'L11': 0.60, 'L12': 0.40, 'L13': 0.55, 'L14': 0.40},
        'ep03': {'L2': 0.30, 'L3': 0.35, 'L4': 0.30, 'L5': 0.40, 'L6': 0.30, 'L7': 0.40, 'L8': 0.35, 'L9': 0.40,
-                'L10': 0.30, 'L11': 0.60, 'L12': 0.40, 'L13': 0.55, 'L14': 0.40}}[EP]
+                'L10': 0.30, 'L11': 0.60, 'L12': 0.40, 'L13': 0.55, 'L14': 0.40},
+       # 05–07: the pillar „Nu ține doar de voință.” keeps 0.60 s before it, the teaser 0.55 s, as in 02–03;
+       # 07 L2 („Prea târziu.”) gets the comic pause of the script (~0.25 s over the usual 0.30 s)
+       'ep05': {'L2': 0.35, 'L3': 0.35, 'L4': 0.40, 'L5': 0.35, 'L6': 0.40, 'L7': 0.35, 'L8': 0.60, 'L9': 0.40,
+                'L10': 0.55, 'L11': 0.40},
+       'ep06': {'L2': 0.35, 'L3': 0.35, 'L4': 0.30, 'L5': 0.30, 'L6': 0.40, 'L7': 0.40, 'L8': 0.30, 'L9': 0.45,
+                'L10': 0.35, 'L11': 0.60, 'L12': 0.40, 'L13': 0.55, 'L14': 0.40},
+       'ep07': {'L2': 0.55, 'L3': 0.35, 'L4': 0.30, 'L5': 0.35, 'L6': 0.30, 'L7': 0.40, 'L8': 0.30, 'L9': 0.60,
+                'L10': 0.40, 'L11': 0.40, 'L12': 0.55, 'L13': 0.40}}[EP]
+STING = EP in ('ep02', 'ep03')      # 05–07: no sting „despre noi” (Anexa G, evening form)
 FIX = {'ep02': ('fix02.mp3', 'fix02', ['L1', 'L2'])}.get(EP)   # the hook pair comes from the second take (clearer „nu-l”)
 
 def load(f):
     raw = subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-i', f, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
     return np.frombuffer(raw, np.float32).copy()
-D = f'{S}/ep23'
+D = f'{S}/ep23' if STING else f'{S}/ep57'
 EL = json.load(open(f'{D}/el_words.json'))
 SCRIPT = json.load(open(f'{D}/final_lines.json'))[EP]
-main = load(f'{D}/dl/voice{EP[2:]}.mp3'); sting = load(f'{S}/pilot/dl/voice_sting.mp3')
-WS = json.load(open(f'{S}/pilot/words_sting.json'))
+main = load(f'{D}/dl/voice{EP[2:]}.mp3')
+if STING: sting = load(f'{S}/pilot/dl/voice_sting.mp3'); WS = json.load(open(f'{S}/pilot/words_sting.json'))
 
 def split_lines(words, ids):
     out, k = {}, 0
@@ -100,13 +110,17 @@ for i, lid in enumerate(order):
     off = first - ws[0][1]; t_last = ev + off
     plan.append((lid, src, s0, e0, off)); lines[lid] = (round(first, 3), round(t_last, 3))
 
-# sting: the pilot's fixed take, with the same 0.28 s pause after „Synaptica”
-sy_voice_end = speech_end(sting, 0.3, 1.15, rel_db=-30)
-trim = max(0.0, (1.22 - sy_voice_end) - 0.28)
-cues['S'] = round(t_last + 0.35, 3)
-sting_words = [[w, (s if k == 0 else s - trim), (e if k == 0 else e - trim)] for k, (w, s, e) in enumerate(WS)]
-sting_words[0][2] = min(sting_words[0][2], sy_voice_end + 0.05)
-cues['W2'] = round(cues['S'] + 0.4, 3); cues['CARD'] = round(cues['S'] + sting_words[-1][2] + 0.12, 3); cues['END'] = round(cues['CARD'] + 4.5, 3)
+if STING:
+    # sting: the pilot's fixed take, with the same 0.28 s pause after „Synaptica”
+    sy_voice_end = speech_end(sting, 0.3, 1.15, rel_db=-30)
+    trim = max(0.0, (1.22 - sy_voice_end) - 0.28)
+    cues['S'] = round(t_last + 0.35, 3)
+    sting_words = [[w, (s if k == 0 else s - trim), (e if k == 0 else e - trim)] for k, (w, s, e) in enumerate(WS)]
+    sting_words[0][2] = min(sting_words[0][2], sy_voice_end + 0.05)
+    cues['W2'] = round(cues['S'] + 0.4, 3); cues['CARD'] = round(cues['S'] + sting_words[-1][2] + 0.12, 3); cues['END'] = round(cues['CARD'] + 4.5, 3)
+else:
+    # 05–07: the end card without a button rises 0.45 s after the hinge line and holds 4.0 s (Anexa G)
+    cues['CARD'] = round(t_last + 0.45, 3); cues['END'] = round(cues['CARD'] + 4.0, 3)
 total = cues['END']
 
 def soft_limit(seg, thr=0.5):
@@ -124,13 +138,18 @@ def place(buf, x, s0, e0, off, gain_db=0.0, fade=0.008):
 fix_gain = 4.0 if FIXW else 0.0
 # per-line clip gain: 02 L12 („Așa facem cu toții.”) is a soft, quick aside, ~5 LU under the body;
 # +1.5 dB brings it level with the same slot in 01 and 03 (~-17 LUFS). Placement and timing do not change.
-LINE_GAIN = {'ep02': {'L12': 1.5}}.get(EP, {})
+# 05–07 (QA 22 Dec): the [softly] hooks and asides came out far under the body (~-20 LUFS per line): 05 L1 -25.6,
+# L9 -28.0; 06 L1 -32.5, L2 -25.7, L12 -30.2; 07 L1 -27.9, L10 -27.5. Lifted to about -23 (hooks) and -22 (asides),
+# still a touch softer than the body, as in 01–03; the soft limiter keeps the peaks.
+LINE_GAIN = {'ep02': {'L12': 1.5}, 'ep05': {'L1': 2.5, 'L9': 6.0}, 'ep06': {'L1': 9.0, 'L2': 2.5, 'L12': 8.0},
+             'ep07': {'L1': 5.0, 'L10': 5.5}}.get(EP, {})
 buf = np.zeros(int(total * SR) + SR, np.float32)
 for lid, src, s0, e0, off in plan:
     place(buf, fix if src == 'fix' else main, s0, e0, off, gain_db=(fix_gain if src == 'fix' else 0.0) + LINE_GAIN.get(lid, 0.0))
-cut = sy_voice_end + 0.14
-place(buf, sting, 0.0, cut, cues['S'])
-place(buf, sting, cut + trim, len(sting) / SR, cues['S'] - trim)
+if STING:
+    cut = sy_voice_end + 0.14
+    place(buf, sting, 0.0, cut, cues['S'])
+    place(buf, sting, cut + trim, len(sting) / SR, cues['S'] - trim)
 buf = buf[:int(total * SR)]
 rng = np.random.default_rng(7)
 bed = np.convolve(rng.standard_normal(len(buf)).astype(np.float32), np.ones(48, np.float32) / 48, 'same')
@@ -142,6 +161,6 @@ words = []
 for lid, src, s0, e0, off in plan:
     ws = FIXW[lid] if src == 'fix' else MAINW[lid]
     words.append({'line': lid, 'w': [[w, round(s + off, 3), round(min(e, lines[lid][1] - off) + off, 3)] for w, s, e in ws]})
-words.append({'line': 'STING', 'w': [[w, round(s + cues['S'], 3), round(e + cues['S'], 3)] for w, s, e in sting_words]})
+if STING: words.append({'line': 'STING', 'w': [[w, round(s + cues['S'], 3), round(e + cues['S'], 3)] for w, s, e in sting_words]})
 json.dump({'cues': cues, 'lines': lines, 'words': words, 'fixGainDb': round(fix_gain, 2)}, open(OUT_JSON, 'w'), ensure_ascii=False, indent=1)
 print('cues', cues); print('lines', lines); print('fix gain dB', round(fix_gain, 2), 'total', total)

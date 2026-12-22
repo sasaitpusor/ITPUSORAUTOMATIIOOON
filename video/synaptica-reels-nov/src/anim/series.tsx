@@ -1,10 +1,10 @@
-// „Drumuri de zi cu zi”, shared pieces for Episodes 02 and 03 (the pilot, Pilot01.tsx, keeps its own copy, frozen as
+// „Drumuri de zi cu zi”, shared pieces for Episodes 02, 03 and 05–07 (the pilot, Pilot01.tsx, keeps its own copy, frozen as
 // approved on 20 Dec 2026). Same look and motion rules: Anexa C (motion) and Anexa D (text) of
 // video/synaptica-anim/docs/Directie_serie_animata.md. Image assets live in gitignored public/ folders.
 import React from 'react';
 import { AbsoluteFill, Easing, Img, staticFile } from 'remotion';
 import { B, H, W } from '../brand';
-import { GoldBar, Word, display, label, mix, p } from '../lib';
+import { GoldBar, Word, display, label, mix, p, useT } from '../lib';
 
 export const sine = Easing.inOut(Easing.sin);
 export const DARK = B.c.goldDark, CHAR = B.c.charcoal;
@@ -291,3 +291,106 @@ export const Ring: React.FC<{ x: number; y: number; r: number; k: number; o: num
   <circle cx={x} cy={y} r={r} fill="none" stroke={DARK} strokeWidth={4 * px} pathLength={1} strokeDasharray="1" strokeDashoffset={1 - k}
     opacity={o} transform={`rotate(-90 ${x} ${y})`} />
 );
+
+// ─── Episodes 05–07 („de seară”: no sting, no button, no site, no neurofeedback; Anexa G) ──────────────────────
+
+// Episode 03's world on the model, reused by 05–07: the chair's road (dayC in Ep03.tsx) and the three props at its junction
+export const J3: Pt = [620, 816];
+export const DAY03: Pt[] = [[CHAIR_PLACE[0], CHAIR_PLACE[1]], [714, 800], [690, 810], [655, 818], J3, [590, 812], [560, 820], [535, 840], [515, 865]];
+export const PROPS03 = [
+  { src: 'anim_pilot/envelope.png', x: 497, y: 758, w: 62, h: 46, road: [J3, [585, 800], [548, 784], [515, 770]] as Pt[] },
+  { src: 'anim_pilot/bell.png', x: 552, y: 700, w: 46, h: 52, road: [J3, [610, 780], [599, 752], [586, 728]] as Pt[] },
+  { src: 'anim_pilot/calendar.png', x: 578, y: 892, w: 50, h: 52, road: [J3, [612, 846], [596, 868], [584, 876]] as Pt[] },
+];
+export const MOON03 = { x: 664, y: 636, w: 40, h: 41 };            // on the sage pond (upper lake), as hidden in 03
+export const SHOES02 = { x: ROUTE02[0][0], y: ROUTE02[0][1] - 10, w: 44, h: 52 };   // where the daily road of 02 starts
+// the hidden objects of 05–07 and the places the tissue lifts from in their teasers
+export const LEFT_TIP: Pt = [160, 1236];                              // cream tip at the far left: the cards (hidden in 05)
+export const LOW_ISLET: Pt = [598, 1418];                             // cream islet in the lower lake: the spinning top (hidden in 06)
+export const RIGHT_STREAM: Pt = [905, 893];                           // the small stream on the right spit: the bridge (hidden in 07)
+
+/** Bead moves: hold before the first move and between moves, eased (sine) along each segment. */
+export type Move = { a: number; b: number; c: Curve; u0: number; u1: number };
+export const mover = (moves: Move[], start: Pt, dy = 12) => {
+  moves.forEach((g, i) => { if (g.b <= g.a || (i > 0 && g.a < moves[i - 1].b)) throw new Error(`bead move ${i} overlaps or is empty`); });
+  return (t: number): Pt => {
+    if (!moves.length || t < moves[0].a) return start;
+    let last = moves[0];
+    for (const m of moves) {
+      if (t < m.a) break;
+      last = m;
+      if (t < m.b) { const [x, y] = at(m.c, mix(m.u0, m.u1, p(t, m.a, m.b, sine))); return [x, y - dy]; }
+    }
+    const [x, y] = at(last.c, last.u1);
+    return [x, y - dy];
+  };
+};
+export const reverse = (pts: Pt[]) => [...pts].reverse();
+
+/** Evening veil over the plate (navy, k = 0–1 of `max`). */
+export const Veil: React.FC<{ k: number; max: number }> = ({ k, max }) => k <= 0 ? null : (
+  <div style={{ position: 'absolute', left: 0, top: 0, width: W, height: H, background: B.c.navy, opacity: max * k }} />
+);
+
+/** A small paper card on the model: face up (the cream cut-out) or face down (a plain navy back, drawn in code).
+ *  It turns over with a 300 ms crossfade (no rotation, Anexa C). */
+export const PaperCard: React.FC<{ x: number; y: number; w: number; o?: number; up?: number; lift?: number }> = ({ x, y, w, o = 1, up = 1, lift = 0 }) => {
+  const h = w * 850 / 798;
+  return (
+    <>
+      <div style={{ position: 'absolute', left: x - w * 0.5 + 2, top: y + h * 0.18, width: w * 1.05, height: h * 0.4, borderRadius: '50%',
+        background: 'radial-gradient(closest-side, rgba(59,54,49,0.30), rgba(59,54,49,0))', opacity: o * (1 - 0.4 * Math.min(1, lift / 10)) }} />
+      {up < 1 && <div style={{ position: 'absolute', left: x - w * 0.36, top: y - h * 0.4 - lift, width: w * 0.72, height: h * 0.8, borderRadius: w * 0.06,
+        background: B.c.navy, boxShadow: `inset 0 0 0 ${Math.max(1, w * 0.035)}px rgba(250,247,241,0.55)`, transform: 'skewX(-6deg) rotate(14deg)',
+        opacity: o * (1 - up) }} />}
+      {up > 0 && <Img src={staticFile('anim_ep57/card.png')} style={{ position: 'absolute', left: x - w / 2, top: y - h / 2 - lift, width: w, height: h, opacity: o * up }} />}
+    </>
+  );
+};
+
+/** Small navy card for the keep line of 07 („Un pas pentru diseară.”): sentence case, no voice, in place of a label. */
+export const KeepCard: React.FC<{ x: number; y: number; k: number; slide: number; text: string }> = ({ x, y, k, slide, text }) => {
+  const half = (text.length * 15.5 + 52) / 2;
+  return (
+    <div style={{ position: 'absolute', left: Math.max(B.x.left + half, Math.min(B.x.safeRight - half, x)), top: y, background: B.c.navy,
+      borderRadius: B.r.card, padding: '14px 26px 18px', opacity: k, transform: `translate(-50%, -100%) translateY(${(1 - slide) * 16}px)`, whiteSpace: 'nowrap' }}>
+      <GoldBar />
+      <div style={{ fontFamily: B.f.sans, fontWeight: 600, fontSize: 30, color: B.c.cream, marginTop: 10 }}>{text}</div>
+    </div>
+  );
+};
+
+/** End card without a button (05–07, 4.0 s): gold logo on navy, the series line, the next episode, the AI row with the
+ *  (provisional) EU pictogram and „Conținut educativ, cu caracter general.”. No button, site, address, neurofeedback or
+ *  golden rule. The navy curtain rises like the card with a button; the AI row shows below the curtain edge from its
+ *  first frame, while the HUD's AI line is still on screen above it. */
+export const EndCardEvening: React.FC<{ s: number; next: string }> = ({ s, next }) => {
+  const t = useT();
+  if (t < s) return null;
+  const wipe = p(t, s, s + 0.36), edge = (1 - wipe) * H;
+  const e = (dl: number): React.CSSProperties => { const k = p(t, s + dl, s + dl + 0.45); return { opacity: k, transform: `translateY(${(1 - k) * 16}px)` }; };
+  return (
+    <>
+      <AbsoluteFill style={{ background: B.c.navy, transform: `translateY(${edge}px)` }}>
+        <Img src={staticFile('logo_full.png')} style={{ position: 'absolute', left: (W - 520) / 2, top: 500, width: 520, height: 'auto', ...e(0.3) }} />
+        <div style={{ position: 'absolute', left: 0, width: W, top: 800, display: 'flex', flexDirection: 'column', alignItems: 'center', ...e(0.45) }}>
+          <GoldBar />
+          <div style={{ fontFamily: B.f.sans, fontWeight: 600, fontSize: 32, color: B.c.cream, marginTop: 22, whiteSpace: 'nowrap' }}>
+            Drumuri de zi cu zi · o serie Synaptica Cluj</div>
+        </div>
+        <div style={{ position: 'absolute', left: B.x.left, width: B.x.safeRight - B.x.left, top: 940, textAlign: 'center', ...e(0.6) }}>
+          <div style={{ fontFamily: B.f.sans, fontWeight: 600, fontSize: 26, letterSpacing: '0.16em', textTransform: 'uppercase', color: B.c.cream, opacity: 0.8 }}>Episodul următor</div>
+          <div style={{ ...display(60), marginTop: 14, textWrap: 'balance' } as React.CSSProperties}>{next}</div>
+        </div>
+        <div style={{ position: 'absolute', left: 0, width: W, top: 1460, textAlign: 'center', fontFamily: B.f.sans, fontWeight: 400, fontSize: 28,
+          color: B.c.cream, opacity: 0.88, ...e(0.5) }}>Conținut educativ, cu caracter general.</div>
+      </AbsoluteFill>
+      <AbsoluteFill style={{ clipPath: `inset(${edge}px 0 0 0)` }}>
+        <div style={{ position: 'absolute', left: 0, width: W, top: 1370, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 16 }}>
+          <AiIcon size={40} color={B.c.cream} />
+          <span style={{ fontFamily: B.f.sans, fontWeight: 600, fontSize: 28, color: B.c.cream }}>Imagini și voce generate cu AI.</span>
+        </div>
+      </AbsoluteFill>
+    </>
+  );
+};
