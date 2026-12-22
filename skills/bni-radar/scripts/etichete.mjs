@@ -25,12 +25,16 @@ export const CONSIMTAMANT = [
 
 // Meta: scriptul fbevents.js, fbq('init', …) sau eticheta Facebook Pixel din galeria Tag Manager.
 // În containerele GTM codul e scăpat (\"), de aici \\? din expresii.
-// Eticheta din galerie se vede după permisiunea ei („key":"fbq").
-const RE_META = /connect\.facebook\.net\\?\/[A-Za-z_]+\\?\/fbevents\.js|fbq\(\s*\\?['"]init|"vtp_pixelId"|"key":"fbq"/;
-const RE_META_ID = /fbq\(\s*\\?['"]init\\?['"]\s*,\s*\\?['"]?(\d{10,17})|"vtp_pixelIds?"\s*:\s*"(\d{10,17})|PIXEL_?ID\s*[:=]\s*['"]?(\d{10,17})/gi;
+// Eticheta din galerie se vede după permisiunea ei („key":"fbq"); pixelul pus ca imagine, după adresa
+// facebook.com/tr?id=; pluginul WordPress PixelYourSite, după „pixelIds” din pysOptions.
+const RE_META = /connect\.facebook\.net\\?\/[A-Za-z_]+\\?\/fbevents\.js|fbq\(\s*\\?['"]init|"vtp_pixelId"|"key":"fbq"|facebook\.com\\?\/tr\?id=|"pixelIds"\s*:\s*\[\s*"\d{10,17}"/;
+const RE_META_ID = /fbq\(\s*\\?['"]init\\?['"]\s*,\s*\\?['"]?(\d{10,17})|"vtp_pixelIds?"\s*:\s*"(\d{10,17})|PIXEL_?ID\s*[:=]\s*['"]?(\d{10,17})|"pixelIds"\s*:\s*\[\s*"(\d{10,17})"/gi;
+const RE_META_IMG = /facebook\.com\\?\/tr\?id=/g;
 const RE_GTM = /\bGTM-[A-Z0-9]{4,9}\b/g;
 const RE_GA4 = /\bG-[A-Z0-9]{8,12}\b/g;
 const RE_GT = /\bGT-[A-Z0-9]{6,12}\b/g;
+// Universal Analytics (UA-…): Google l-a oprit, dar eticheta lui încarcă des proprietatea GA4 legată.
+const RE_UA = /\bUA-\d{4,10}-\d{1,4}\b/g;
 const RE_AW = /\bAW-\d{8,12}\b/g;
 // Evenimentele trimise (Lead, Purchase…): spun dacă se măsoară cererile, nu doar vizitele.
 const RE_EV_META = /fbq\(\s*\\?['"]track(?:Custom)?\\?['"]\s*,\s*\\?['"]([A-Za-z_]+)/g;
@@ -52,7 +56,7 @@ const idBun = (s) => /[A-Z]/.test(s.slice(2)) && /\d/.test(s);
 
 function nou() {
   return { gasit: new Map(), id: { gtm: new Set(), ga4: new Set(), gt: new Set(), aw: new Set(), meta: new Set() },
-    ev: { meta: new Set(), ga4: new Set() }, consimtamant: new Set(), containere: [] };
+    ev: { meta: new Set(), ga4: new Set() }, ua: new Set(), consimtamant: new Set(), containere: [] };
 }
 function noteaza(acc, cheie, sursa) { if (!acc.gasit.has(cheie)) acc.gasit.set(cheie, new Set()); acc.gasit.get(cheie).add(sursa); }
 
@@ -68,7 +72,9 @@ export function citeste(text, acc, sursa = "pagina", propriu = "") {
   if (sursa === "pagina" && RE_GA4_PAGINA.test(text)) noteaza(acc, "ga4", sursa);
   if (RE_META.test(text)) noteaza(acc, "meta", sursa);
   // Pixelul pus din Tag Manager cu ID-ul într-o variabilă: există, dar ID-ul nu se vede.
-  for (const m of text.matchAll(RE_META_ID)) acc.id.meta.add(m[1] || m[2] || m[3]);
+  for (const m of text.matchAll(RE_META_ID)) acc.id.meta.add(m[1] || m[2] || m[3] || m[4]);
+  for (const m of text.matchAll(RE_META_IMG)) { const e = text.slice(m.index, m.index + 240).match(/ev=([A-Za-z_]+)/); if (e) acc.ev.meta.add(e[1]); }
+  if (sursa === "pagina") for (const m of text.matchAll(RE_UA)) { acc.ua.add(m[0]); noteaza(acc, "ga4", sursa); }
   for (const m of text.matchAll(RE_EV_META)) acc.ev.meta.add(m[1]);
   for (const m of text.matchAll(RE_EV_GA4)) acc.ev.ga4.add(m[1] || m[2]);
   for (const [k, re] of Object.entries(ALTE)) if (re.test(text)) noteaza(acc, k, sursa);
@@ -102,7 +108,7 @@ export async function etichete(texte, { get = getText, maxGtm = 4, maxGtag = 3 }
     acc.containere.push({ id, ok: !!r.ok, status: r.status });
     if (r.ok) citeste(r.text, acc, "container", id);
   }
-  for (const id of [...acc.id.gt, ...acc.id.ga4].slice(0, maxGtag)) {
+  for (const id of [...acc.id.gt, ...acc.ua, ...acc.id.ga4].slice(0, maxGtag)) {
     const r = await get(`https://www.googletagmanager.com/gtag/js?id=${id}`);
     acc.containere.push({ id, ok: !!r.ok, status: r.status });
     if (r.ok) citeste(r.text, acc, "container", id);
@@ -118,7 +124,7 @@ function rezultat(acc) {
     meta: are("meta"), ga4: are("ga4") || are("google_tag"), google_ads: are("google_ads"), gtm: are("gtm"),
     tiktok: are("tiktok"), clarity: are("clarity"), hotjar: are("hotjar"), linkedin: are("linkedin"),
     // ID-urile rămân interne: nu intră în raportul pentru client.
-    id: { meta: [...acc.id.meta], gtm: [...acc.id.gtm], ga4: [...acc.id.ga4], google_tag: [...acc.id.gt], google_ads: [...acc.id.aw] },
+    id: { meta: [...acc.id.meta], gtm: [...acc.id.gtm], ga4: [...acc.id.ga4], google_tag: [...acc.id.gt], google_ads: [...acc.id.aw], universal: [...acc.ua] },
     evenimente: { meta: [...acc.ev.meta], ga4: [...acc.ev.ga4] },
     din_tag_manager: chei.filter(doarContainer),
     consimtamant: [...acc.consimtamant],
