@@ -70,6 +70,8 @@ un semnal cu `sursa` unde ai încercat și textul începând cu „neverificat: 
   ce reclamă aduce clienți): 2. Pagina o afli din Meta Ad Library (domeniul de sub reclamă) și o verifici
   cu `scripts/funnel.mjs`. Dacă știi doar că site-ul principal n-are pixel, rămâi la 1 cu semnal „de
   verificat”: multe afaceri trimit reclamele pe o pagină de ofertă separată, cu pixelul acolo.
+  Un pixel care pornește doar după acordul pentru cookie-uri (starea `dupa_acord` din funnel.mjs) există:
+  nu e semnal de „n-are pixel”. Doar starea `lipsa` (nici în cod, nici în Tag Manager) dă nivelul 2.
 - Spune în profil că vrea creștere sau clienți noi: semnal în plus.
 
 ### `social` (social media management)

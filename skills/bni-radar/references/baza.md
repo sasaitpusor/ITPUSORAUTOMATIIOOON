@@ -54,6 +54,7 @@ La etapa `colectat` completezi ce ai din BNI Connect; restul câmpurilor lipsesc
 {"la": "AAAA-LL-ZZ",
  "site": {"stare": "ok|eroare_http|nescanat", "https": true, "telefon_mobil": true, "formular": true,
           "programare": ["calendly"], "whatsapp": true, "pixel_meta": false, "ga4": false, "gtm": false,
+          "google_ads": false, "banner_cookie": true,
           "constructor": "WordPress", "an_subsol": 2021, "blog": true},
  "pagespeed": {"performanta": 54, "seo": 92, "lcp_s": 4.1},
  "google": {"rating": 4.8, "recenzii": 61, "potrivire": "site|nume|nesigur", "link": "https://maps.google.com/?cid=..."}}

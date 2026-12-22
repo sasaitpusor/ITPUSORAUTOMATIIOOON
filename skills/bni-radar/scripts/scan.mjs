@@ -17,6 +17,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
+import { etichete } from "./etichete.mjs";
 
 // fetch-ul din Node nu citește HTTPS_PROXY decât cu NODE_USE_ENV_PROXY=1 (Node 22.21+).
 // În spatele unui proxy (de ex. sesiunile din cloud) ne repornim o dată cu setarea pusă.
@@ -82,16 +83,8 @@ const strip = (s) => s.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style
 const all = (re, s) => [...s.matchAll(re)];
 
 // ---------- ce căutăm în pagină ----------
-const TAGS = {
-  meta_pixel: /fbq\(\s*['"]init|connect\.facebook\.net\/[^"']*fbevents/i,
-  // G- e Google Analytics; GT- e eticheta Google pusă de pluginul Site Kit, care încarcă tot Analytics.
-  ga4: /gtag\(\s*['"]config['"]\s*,\s*['"]GT?-|googletagmanager\.com\/gtag\/js\?id=GT?-/i,
-  gtm: /googletagmanager\.com\/gtm\.js|GTM-[A-Z0-9]{4,}/,
-  google_ads: /gtag\(\s*['"]config['"]\s*,\s*['"]AW-|googleadservices\.com/i,
-  tiktok_pixel: /analytics\.tiktok\.com|ttq\.load\(/i,
-  linkedin_insight: /snap\.licdn\.com|_linkedin_partner_id/i,
-  hotjar_clarity: /static\.hotjar\.com|clarity\.ms\/tag/i,
-};
+// Pixelii și Google Analytics îi caută etichete.mjs: în HTML, în scripturile site-ului și în containerele
+// Tag Manager, ca să-i vadă și pe cei care pornesc doar după acordul pentru cookie-uri.
 const CRM = {
   gohighlevel: /leadconnectorhq\.com|msgsndr\.com|gohighlevel/i,
   hubspot: /js\.hs-scripts\.com|hsforms\.net/i,
@@ -154,12 +147,15 @@ function readPage(html, base) {
   };
 }
 function detect(blob) {
-  const tags = {}, crm = [];
-  for (const [k, re] of Object.entries(TAGS)) tags[k] = re.test(blob);
+  const crm = [];
   for (const [k, re] of Object.entries(CRM)) if (re.test(blob)) crm.push(k);
   const builder = (BUILDERS.find(([, re]) => re.test(blob)) || [""])[0];
-  return { tags, crm, builder };
+  return { crm, builder };
 }
+// Bibliotecile cunoscute nu au ID-uri de măsurare: nu le mai descărcăm.
+// Are banner de cookie: o unealtă de consimțământ (modul de consimțământ Google singur nu e banner).
+const cereAcord = (d) => (d.consimtamant || []).some((k) => k !== "consent_mode");
+const LIBRARIE = /jquery|wp-includes\/js|swiper|slick|bootstrap|owl\.carousel|lodash|gsap|lottie|elementor\/assets\/lib|polyfill|recaptcha|fontawesome|aos\.js/i;
 
 async function scanSite(url) {
   const home = await get(url, { timeout: 20000 });
@@ -169,18 +165,24 @@ async function scanSite(url) {
   if (!home.ok) return out;
   const p = readPage(home.text, base);
   let blob = home.text;
-  // Site-urile făcute ca aplicații JS încarcă pixelii din pachetul de script: citim până la 3 scripturi proprii.
-  const own = p.scripturi.filter((s) => host(s) === host(base)).slice(0, 3);
-  for (const s of own) { const r = await get(s, { timeout: 15000 }); if (r.ok && r.text.length < 3_000_000) blob += "\n" + r.text; }
+  const texte = [home.text];
+  // Pixelii pot sta în scripturile site-ului (aplicații JS, bannere de cookie făcute de mână, care pornesc
+  // Google Analytics doar după „Accept”): citim până la 10 scripturi proprii, fără biblioteci cunoscute.
+  const own = p.scripturi.filter((s) => host(s) === host(base) && !LIBRARIE.test(s)).slice(0, 10);
+  for (const s of own) { const r = await get(s, { timeout: 15000 }); if (r.ok && r.text.length < 3_000_000) { blob += "\n" + r.text; texte.push(r.text); } }
   blob += "\n" + p.scripturi.join("\n");
+  texte.push(p.scripturi.join("\n"));
   let contact = null;
   if (p.contact_url && p.contact_url !== base) {
     const c = await get(p.contact_url, { timeout: 15000 });
-    if (c.ok) { const cp = readPage(c.text, c.url || p.contact_url); contact = { url: c.url || p.contact_url, formulare: cp.formulare, whatsapp: cp.whatsapp, telefon: cp.telefon }; blob += "\n" + c.text; }
+    if (c.ok) { const cp = readPage(c.text, c.url || p.contact_url); contact = { url: c.url || p.contact_url, formulare: cp.formulare, whatsapp: cp.whatsapp, telefon: cp.telefon }; blob += "\n" + c.text; texte.push(c.text); }
   }
   const d = detect(blob);
+  const e = await etichete(texte, { get: async (u) => get(u, { timeout: 15000 }) });
+  const tags = { meta_pixel: e.meta, ga4: e.ga4, gtm: e.gtm, google_ads: e.google_ads, tiktok_pixel: e.tiktok, linkedin_insight: e.linkedin, hotjar_clarity: e.hotjar || e.clarity };
   delete p.scripturi;
-  return { ...out, ...p, contact, ...d };
+  // ID-urile rămân în fișierul scanerului (intern), nu în baza de date și nu în raport.
+  return { ...out, ...p, contact, ...d, tags, consimtamant: e.consimtamant, din_tag_manager: e.din_tag_manager, etichete_id: e.id };
 }
 
 // ---------- PageSpeed Insights ----------
@@ -270,10 +272,13 @@ function evaluate(m, s) {
     const t = d.tags;
     // Reclamele pot ateriza pe alt domeniu (o pagină de ofertă), cu pixelul acolo. Din site-ul principal
     // nu tragem concluzii despre reclame: nivelul 2 vine doar din funnel.mjs rulat pe destinația reclamelor.
-    if (!t.meta_pixel && !t.ga4 && !t.gtm) add("reclame", "site", m.reclame_active
-      ? `${host(d.url)} nu are pixel Meta, Google Analytics sau Tag Manager. Reclamele pot duce pe altă pagină: de verificat cu funnel.mjs pe destinația lor.`
-      : `${host(d.url)} nu are pixel Meta, Google Analytics sau Tag Manager: vizitele nu se măsoară.`, 1);
-    else if (m.reclame_active && !t.meta_pixel) add("reclame", "site", `${host(d.url)} nu are pixel Meta. Reclamele pot duce pe altă pagină: de verificat cu funnel.mjs pe destinația lor.`, 1);
+    // „Nu are” înseamnă: nici în codul paginii, nici în scripturile ei, nici în Tag Manager. Un pixel
+    // care pornește doar după acordul pentru cookie-uri se socotește că există.
+    const unde = cereAcord(d) ? " (nici în codul care pornește după acordul pentru cookie-uri)" : "";
+    if (!t.meta_pixel && !t.ga4 && !t.gtm && !t.google_ads) add("reclame", "site", m.reclame_active
+      ? `${host(d.url)} nu are pixel Meta, Google Analytics sau Tag Manager${unde}. Reclamele pot duce pe altă pagină: de verificat cu funnel.mjs pe destinația lor.`
+      : `${host(d.url)} nu are pixel Meta, Google Analytics sau Tag Manager${unde}: vizitele nu se măsoară.`, 1);
+    else if (m.reclame_active && !t.meta_pixel) add("reclame", "site", `${host(d.url)} nu are pixel Meta, nici în Tag Manager${unde}. Reclamele pot duce pe altă pagină: de verificat cu funnel.mjs pe destinația lor.`, 1);
     if (!d.titlu || !d.descriere) add("google", "site", `Pagina principală nu are ${!d.titlu ? "titlu" : "descriere"} pentru Google.`, 1);
     if (LOCALE.includes(ind) && !d.schema.some((x) => /LocalBusiness|Store|Clinic|Dentist|Restaurant|AutoRepair|HealthClub|Hotel|RealEstateAgent|ProfessionalService|MedicalBusiness|BeautySalon|LegalService|Accounting/i.test(x)))
       add("google", "site", `Site-ul nu spune lui Google ce fel de afacere locală e (lipsește schema LocalBusiness).`, 1);
@@ -331,7 +336,8 @@ function compact(s) {
     const d = s.site, x = { stare: d.stare };
     if (d.stare === "ok") Object.assign(x, { https: d.https, telefon_mobil: d.viewport, formular: !!(d.formulare || (d.contact && d.contact.formulare)),
       programare: d.crm.filter((c) => c !== "whatsapp_widget"), whatsapp: !!(d.whatsapp || (d.contact && d.contact.whatsapp) || d.crm.includes("whatsapp_widget")),
-      pixel_meta: d.tags.meta_pixel, ga4: d.tags.ga4, gtm: d.tags.gtm, constructor: d.builder || "", an_subsol: d.an_subsol, blog: d.blog });
+      pixel_meta: d.tags.meta_pixel, ga4: d.tags.ga4, gtm: d.tags.gtm, google_ads: d.tags.google_ads, banner_cookie: cereAcord(d),
+      constructor: d.builder || "", an_subsol: d.an_subsol, blog: d.blog });
     else if (d.status) x.status = d.status;
     o.site = x;
   }

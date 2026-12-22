@@ -87,6 +87,11 @@ Google Maps. Pentru PageSpeed și Google Maps are nevoie de o cheie Google (`GOO
 partea asta dă eroare și o faci manual. Fișierul lui are pentru fiecare membru `scan_baza`, semnale
 cu dovezi și un scor preliminar. Semnalele lui sunt dovezi, dar nevoile și scorul final le decizi tu.
 
+Multe site-uri pornesc pixelul și Google Analytics abia după ce vizitatorul acceptă cookie-urile. Scanerul
+și `funnel.mjs` le găsesc fără să accepte nimic: citesc HTML-ul, scripturile site-ului și containerele
+publice Tag Manager (`scripts/etichete.mjs`). Funnel dă pentru fiecare etichetă o stare: `activ`,
+`dupa_acord`, `in_cod` sau `lipsa`. Doar `lipsa` înseamnă „n-are pixel”.
+
 O eroare de rețea la scanare nu înseamnă că site-ul e căzut: proxy-ul sau un firewall pot bloca
 cererea. Asemenea cazuri le marchezi „neverificat” și nu le pui în mesaj.
 

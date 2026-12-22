@@ -45,6 +45,10 @@ Reclamele nu duc mereu pe site-ul principal. Des trimit pe o pagină de ofertă 
 domeniu, cu pixelul și plata acolo. De aceea măsurarea reclamelor se judecă doar pe pagina unde
 aterizează reclamele, niciodată doar pe site-ul principal.
 
+Măsurarea care pornește doar după acordul pentru cookie-uri contează ca măsurare. Nu accepta cookie-urile
+ca s-o vezi: `scan.mjs` și `funnel.mjs` citesc codul paginii și containerele Tag Manager și o găsesc
+fără acord. Scrie „n-are pixel” doar când starea e `lipsa`.
+
 1. Din Meta Ad Library notezi, la fiecare reclamă activă, domeniul scris sub ea și dacă e formular Meta.
    Le pui în `fapte.ads.destinatii`, cu câte reclame are fiecare.
 2. Rulezi `node scripts/funnel.mjs <destinație> <site principal>`. Scriptul parcurge pagina ca un

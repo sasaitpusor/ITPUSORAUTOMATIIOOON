@@ -9,6 +9,8 @@
 //     pixeli Meta (ID-uri și evenimente), GA4, GTM, Google Ads, TikTok, Clarity, Hotjar,
 //     Stripe, Calendly, GoHighLevel/LeadConnector, Supabase și alte unelte;
 //   - verifică dacă are banner de cookie și dacă pixelul pornește înainte de acord;
+//   - caută pixelii și în codul paginii și în containerele Tag Manager (etichete.mjs): fără să
+//     accepte cookie-urile, vede și măsurarea care pornește doar după „Accept”;
 //   - apasă pe butoanele principale (o dată fiecare, pe pagină proaspătă) și notează
 //     ce deschid: fereastră cu formular, altă pagină, plată, WhatsApp;
 //   - citește codul paginii (scripturile site-ului) ca să vadă pașii de după formular
@@ -31,6 +33,7 @@ import { writeFileSync, mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 import tls from "node:tls";
 import { execFile } from "node:child_process";
+import { etichete, stare } from "./etichete.mjs";
 
 const require = createRequire(import.meta.url);
 let chromium, devices;
@@ -148,9 +151,18 @@ async function newCtx(browser, log) {
   ctx.on("request", (r) => log.cereri.push(r.url()));
   ctx.on("requestfinished", async (r) => { try { const s = await r.sizes(); const u = r.url().split("?")[0]; if (log.vazute.has(u)) return; log.vazute.add(u); log.octeti += s.responseBodySize; log.mari.push([u, s.responseBodySize]); } catch {} });
   ctx.on("page", (p) => log.popups.push(p.url()));
+  // Codul încărcat (HTML și scripturi), ca să găsim pixelii care așteaptă acordul pentru cookie-uri.
+  if (log.corpuri) ctx.on("response", async (rs) => {
+    try {
+      const tip = rs.request().resourceType();
+      if ((tip !== "script" && tip !== "document") || log.corpuri.length >= 80 || log.corpuri_kb > 30000) return;
+      const t = await rs.text();
+      if (t.length < 3_000_000) { log.corpuri.push([rs.url(), t]); log.corpuri_kb += t.length / 1024; }
+    } catch {}
+  });
   return ctx;
 }
-const freshLog = () => ({ beacons: [], cereri: [], oprite: [], popups: [], octeti: 0, mari: [], vazute: new Set() });
+const freshLog = (cuCod = false) => ({ beacons: [], cereri: [], oprite: [], popups: [], octeti: 0, mari: [], vazute: new Set(), ...(cuCod ? { corpuri: [], corpuri_kb: 0 } : {}) });
 
 const vizibil = `(el)=>{const r=el.getBoundingClientRect();const s=getComputedStyle(el);return r.width>0&&r.height>0&&s.visibility!=="hidden"&&s.display!=="none"}`;
 
@@ -222,7 +234,7 @@ const timerVal = (txt) => { const m = txt.match(TIMER); if (!m) return null; ret
 
 async function analizeaza(browser, url) {
   const r = { url, la: new Date().toISOString() };
-  const log = freshLog();
+  const log = freshLog(true);
   const ctx = await newCtx(browser, log);
   const page = await ctx.newPage();
   const t0 = Date.now();
@@ -259,6 +271,12 @@ async function analizeaza(browser, url) {
   }
 
   r.cod = await citesteCod(page, new URL(r.url_final).origin);
+  // Măsurarea din cod: HTML-ul paginii, scripturile de pe domeniul ei și containerele Tag Manager.
+  // Scripturile altor firme (widgeturi, hărți) pot avea ID-urile lor: nu le citim.
+  const dom = await page.content().catch(() => "");
+  const reg0 = registrabil(new URL(r.url_final).hostname);
+  const proprii = log.corpuri.filter(([u]) => { try { const h = new URL(u).hostname; return h === reg0 || h.endsWith("." + reg0); } catch { return false; } }).map(([, t]) => t);
+  r.etichete_cod = await etichete([dom, ...proprii, log.cereri.join("\n")]);
   const ctas = FARA_CLICK ? [] : await butoane(page);
   await ctx.close();
 
@@ -303,6 +321,16 @@ async function analizeaza(browser, url) {
     gtm: [...new Set(log.cereri.map((u) => (u.match(/gtm\.js\?id=(GTM-[A-Z0-9]+)/) || [])[1]).filter(Boolean))],
     gtag: [...new Set(log.cereri.map((u) => (u.match(/gtag\/js\?id=([A-Z]+-[A-Z0-9]+)/) || [])[1]).filter(Boolean))],
   };
+  // Starea fiecărei etichete: activ (pornește fără acord), după acord, în cod, lipsă. Vezi etichete.mjs.
+  const e = r.etichete_cod || { id: {}, evenimente: {}, consimtamant: [], din_tag_manager: [] };
+  const cereAcord = !!(r.legal.banner_cookie || (e.consimtamant || []).some((k) => k !== "consent_mode"));
+  const M = r.masurare;
+  const pornit = { meta: M.meta_pixeli.length > 0 || meta.length > 0, ga4: M.ga4.length > 0, google_ads: M.google_ads.length > 0 || log.beacons.some((b) => b.tip === "google_ads"),
+    gtm: M.gtm.length > 0, tiktok: M.tiktok, clarity: M.clarity };
+  M.stare = Object.fromEntries(Object.entries(pornit).map(([k, v]) => [k, stare(v, v || !!e[k], cereAcord)]));
+  M.in_cod = { meta_pixeli: e.id.meta || [], gtm: e.id.gtm || [], ga4: e.id.ga4 || [], google_tag: e.id.google_tag || [], google_ads: e.id.google_ads || [],
+    evenimente: e.evenimente, din_tag_manager: e.din_tag_manager };
+  r.legal.consimtamant = e.consimtamant;
   r.unelte = UNELTE.filter(([, re]) => log.cereri.some((u) => re.test(u)) || r.cod.plati.some((u) => re.test(u))).map(([n]) => n);
   if (/lovable|gpteng/i.test(log.cereri.join(" "))) r.unelte.push("lovable");
   r.greutate = { kb: Math.round(log.octeti / 1024), cereri: log.cereri.length,
@@ -344,13 +372,30 @@ async function analizeaza(browser, url) {
 
 // Constatări scurte, gata de pus în audit. Doar ce s-a văzut; restul rămâne neverificat.
 function semnale(r) {
-  const s = [], m = r.masurare || {};
+  const s = [], m = r.masurare || {}, st = m.stare || {}, inc = m.in_cod || {};
+  const tm = (k) => (inc.din_tag_manager || []).includes(k) ? ", pus din Tag Manager" : "";
   if (m.meta_pixeli?.length) s.push(`Pixel Meta activ (${m.meta_pixeli.length} ${m.meta_pixeli.length > 1 ? "pixeli" : "pixel"}), pornește la încărcare: ${m.meta_evenimente_la_incarcare.join(", ")}`);
-  else s.push("Niciun pixel Meta nu pornește pe această pagină");
+  else if (st.meta === "dupa_acord") s.push(`Pixel Meta prezent${tm("meta")}: pornește doar după acordul pentru cookie-uri`);
+  else if (st.meta === "in_cod") s.push(`Pixel Meta în cod${tm("meta")}, dar nu a pornit la încărcare (poate porni la un clic sau pe altă pagină)`);
+  else s.push("Niciun pixel Meta pe această pagină, nici în cod, nici în Tag Manager");
   const ev = r.cod?.evenimente || [];
   if (ev.length) s.push(`În cod sunt evenimente de conversie: ${ev.join("; ")}`);
-  if (m.meta_pixeli?.length && !ev.some((e) => /^Lead/.test(e))) s.push("Nu există eveniment Lead la trimiterea formularului");
-  if (m.ga4?.length || m.gtag?.length || m.gtm?.length) s.push(`Google: ${[...m.gtm, ...m.gtag, ...m.ga4].join(", ")}`); else s.push("Fără Google Analytics sau Tag Manager");
+  const evTm = { meta: inc.evenimente?.meta || [], ga4: inc.evenimente?.ga4 || [] };
+  if (evTm.meta.length || evTm.ga4.length) s.push(`Evenimente în cod și în Tag Manager: ${[...evTm.meta.map((x) => "Meta " + x), ...evTm.ga4.map((x) => "GA4 " + x)].slice(0, 12).join(", ")}`);
+  const areMeta = m.meta_pixeli?.length || st.meta === "dupa_acord" || st.meta === "in_cod";
+  const LEAD = /^(Lead|CompleteRegistration|Contact|Schedule|SubmitApplication)/;
+  if (areMeta && !ev.some((e) => LEAD.test(e)) && !evTm.meta.some((e) => LEAD.test(e))) s.push("Nu se vede un eveniment Lead la trimiterea formularului, nici în cod, nici în Tag Manager (poate fi setat direct din Meta)");
+  const uniq = (a) => [...new Set(a)];
+  const gActiv = uniq([...(m.gtm || []), ...(m.gtag || []), ...(m.ga4 || []), ...(m.google_ads || [])]);
+  const gCod = uniq([...(inc.gtm || []), ...(inc.ga4 || []), ...(inc.google_tag || []), ...(inc.google_ads || [])]).filter((x) => !gActiv.includes(x));
+  const gDupa = ["ga4", "google_ads", "gtm"].some((k) => st[k] === "dupa_acord"), gInCod = ["ga4", "google_ads", "gtm"].some((k) => st[k] === "in_cod");
+  const rest = gCod.length ? `; ${gDupa ? "după acordul pentru cookie-uri" : "în cod, nepornite la încărcare"}: ${gCod.join(", ")}` : "";
+  if (gActiv.length) s.push(`Google: ${gActiv.join(", ")}${rest}`);
+  else if (gDupa || gInCod) {
+    const ce = [st.ga4 !== "lipsa" && "Google Analytics", st.google_ads !== "lipsa" && "Google Ads", st.gtm !== "lipsa" && "Tag Manager"].filter(Boolean).join(", ");
+    s.push(gDupa ? `${ce} în cod (${gCod.join(", ")}): pornește doar după acordul pentru cookie-uri` : `${ce} în cod (${gCod.join(", ")}), dar nu a pornit la încărcare`);
+  }
+  else s.push("Fără Google Analytics sau Tag Manager, nici în cod");
   if (r.legal?.privacy?.rupt) s.push(`Linkul „${r.legal.privacy.text}” nu duce nicăieri`);
   if (!r.legal?.privacy) s.push("Nu există link de politică de confidențialitate");
   if (r.legal?.pixel_fara_acord) s.push(r.legal.banner_cookie ? "Pixelul pornește înainte ca vizitatorul să accepte cookie-urile" : "Fără banner de cookie: pixelul pornește fără acordul vizitatorului");
