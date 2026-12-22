@@ -33,7 +33,8 @@ const RE_META_IMG = /facebook\.com\\?\/tr\?id=/g;
 const RE_GTM = /\bGTM-[A-Z0-9]{4,9}\b/g;
 const RE_GA4 = /\bG-[A-Z0-9]{8,12}\b/g;
 const RE_GT = /\bGT-[A-Z0-9]{6,12}\b/g;
-// Universal Analytics (UA-…): Google l-a oprit, dar eticheta lui încarcă des proprietatea GA4 legată.
+// Universal Analytics (UA-…): Google l-a oprit în 2024 și nu mai măsoară nimic. Contează doar dacă
+// eticheta lui încarcă o proprietate GA4 legată (G-…), pe care o găsim citindu-i containerul.
 const RE_UA = /\bUA-\d{4,10}-\d{1,4}\b/g;
 const RE_AW = /\bAW-\d{8,12}\b/g;
 // Evenimentele trimise (Lead, Purchase…): spun dacă se măsoară cererile, nu doar vizitele.
@@ -74,7 +75,7 @@ export function citeste(text, acc, sursa = "pagina", propriu = "") {
   // Pixelul pus din Tag Manager cu ID-ul într-o variabilă: există, dar ID-ul nu se vede.
   for (const m of text.matchAll(RE_META_ID)) acc.id.meta.add(m[1] || m[2] || m[3] || m[4]);
   for (const m of text.matchAll(RE_META_IMG)) { const e = text.slice(m.index, m.index + 240).match(/ev=([A-Za-z_]+)/); if (e) acc.ev.meta.add(e[1]); }
-  if (sursa === "pagina") for (const m of text.matchAll(RE_UA)) { acc.ua.add(m[0]); noteaza(acc, "ga4", sursa); }
+  if (sursa === "pagina") for (const m of text.matchAll(RE_UA)) acc.ua.add(m[0]);
   for (const m of text.matchAll(RE_EV_META)) acc.ev.meta.add(m[1]);
   for (const m of text.matchAll(RE_EV_GA4)) acc.ev.ga4.add(m[1] || m[2]);
   for (const [k, re] of Object.entries(ALTE)) if (re.test(text)) noteaza(acc, k, sursa);
