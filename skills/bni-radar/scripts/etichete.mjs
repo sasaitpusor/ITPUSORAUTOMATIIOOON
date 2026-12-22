@@ -20,14 +20,14 @@ export const CONSIMTAMANT = [
   // Modul de consimțământ Google: etichetele Google așteaptă acordul.
   ["consent_mode", /gtag\(\s*\\?['"]consent\\?['"]\s*,\s*\\?['"]default/],
   // Banner făcut de mână: alegerea vizitatorului ținută în localStorage sau într-un cookie cu „consent”.
-  ["banner_propriu", /localStorage\.(?:get|set)Item\(\s*['"][^'"]*(?:consent|cookie)[^'"]*['"]/i],
+  ["banner_propriu", /localStorage\.(?:get|set)Item\(\s*['"][^'"]*(?:consent|cookie)[^'"]*['"]|['"]cookie[-_](?:banner|consent|notice)['"]|hasMarketingConsent|marketing_consent/i],
 ];
 
 // Meta: scriptul fbevents.js, fbq('init', …) sau eticheta Facebook Pixel din galeria Tag Manager.
 // În containerele GTM codul e scăpat (\"), de aici \\? din expresii.
 // Eticheta din galerie se vede după permisiunea ei („key":"fbq").
 const RE_META = /connect\.facebook\.net\\?\/[A-Za-z_]+\\?\/fbevents\.js|fbq\(\s*\\?['"]init|"vtp_pixelId"|"key":"fbq"/;
-const RE_META_ID = /fbq\(\s*\\?['"]init\\?['"]\s*,\s*\\?['"]?(\d{10,17})|"vtp_pixelIds?"\s*:\s*"(\d{10,17})/g;
+const RE_META_ID = /fbq\(\s*\\?['"]init\\?['"]\s*,\s*\\?['"]?(\d{10,17})|"vtp_pixelIds?"\s*:\s*"(\d{10,17})|PIXEL_?ID\s*[:=]\s*['"]?(\d{10,17})/gi;
 const RE_GTM = /\bGTM-[A-Z0-9]{4,9}\b/g;
 const RE_GA4 = /\bG-[A-Z0-9]{8,12}\b/g;
 const RE_GT = /\bGT-[A-Z0-9]{6,12}\b/g;
@@ -68,7 +68,7 @@ export function citeste(text, acc, sursa = "pagina", propriu = "") {
   if (sursa === "pagina" && RE_GA4_PAGINA.test(text)) noteaza(acc, "ga4", sursa);
   if (RE_META.test(text)) noteaza(acc, "meta", sursa);
   // Pixelul pus din Tag Manager cu ID-ul într-o variabilă: există, dar ID-ul nu se vede.
-  for (const m of text.matchAll(RE_META_ID)) acc.id.meta.add(m[1] || m[2]);
+  for (const m of text.matchAll(RE_META_ID)) acc.id.meta.add(m[1] || m[2] || m[3]);
   for (const m of text.matchAll(RE_EV_META)) acc.ev.meta.add(m[1]);
   for (const m of text.matchAll(RE_EV_GA4)) acc.ev.ga4.add(m[1] || m[2]);
   for (const [k, re] of Object.entries(ALTE)) if (re.test(text)) noteaza(acc, k, sursa);
