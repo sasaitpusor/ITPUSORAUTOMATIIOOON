@@ -15,6 +15,7 @@ Linkul îl trimiteți voi din BNI Connect. GoHighLevel preia omul din momentul �
 | 5. Programarea | calendarul GHL de pe pagină | membrul; GHL face contactul din ce scrie el |
 | 6. Confirmare, remindere, oportunitate în pipeline | GHL, workflow | automat |
 | 7. Cine n-a răspuns în 7 zile | panoul arată „trimis · 8 zile” | voi reveniți în BNI Connect |
+| 8. Cine s-a programat ajunge și în panou | `skills/bni-radar/scripts/ghl.mjs programari` | Claude, cu merge în bază |
 
 ## Ce nu intră în GoHighLevel, și de ce
 
@@ -24,41 +25,92 @@ Linkul îl trimiteți voi din BNI Connect. GoHighLevel preia omul din momentul �
 - **Mesaje automate către cine n-a răspuns.** În capitol, un follow-up automat se simte ca spam și
   strică relația. Revenirea o face omul care a semnat, din BNI Connect. Panoul vă arată pe cine.
 
-## Ce creați în GoHighLevel, o singură dată
+## Subcontul și cheia
 
-Numele meniurilor diferă puțin de la un cont la altul; pașii sunt aceiași.
+Radar BNI stă într-un subcont separat, „Romicat Marketing”, în contul vostru de agenție. Clienții au fiecare
+subcontul lor, făcut după `docs/01-ghl-schema-si-taguri.md`; programările din Radar nu se amestecă cu ale lor.
 
-### 1. Calendarul „1-2-1 Radar BNI”
+1. În contul de agenție: **Sub-Accounts > Create Sub-Account**, numele „Romicat Marketing”, fusul orar
+   **Europe/Bucharest** (altfel orele din calendar ies decalate).
+2. În subcont: **Settings > Private Integrations > Create new Integration**, numele „Radar BNI”, cu
+   permisiunile de mai jos. Tokenul (începe cu `pit-`) se vede o singură dată: îl dați lui Claude doar prin
+   formularul securizat pe care vi-l deschide în sesiune, niciodată în chat. Pe calculatorul vostru îl
+   puneți în variabila de mediu `GHL_PIT`.
+3. ID-ul subcontului (nu e secret): **Settings > Business Profile**, „Location ID”, sau din adresa paginii,
+   după `/location/`. Îl dați la `--locatie` sau în `GHL_LOCATION_ID`.
 
-În **Calendars**, un calendar nou, de tip personal (o singură persoană: cine semnează rapoartele).
+Permisiunile integrării:
 
-- **Durata**: 20 de minute, ca pe pagină. Dacă alegeți alta, generați paginile cu `--minute 30`.
-- **Pauză între întâlniri**: 10 minute. **Preaviz minim**: 12 ore. **Cât de departe în viitor**: 14 zile.
-- **Locul**: Google Meet sau Zoom, ori „la tine sau la o cafea în Cluj”, cum faceți de obicei 1-2-1.
-- **Formularul de programare**: prenume, nume, email, telefon și **numele firmei, obligatoriu**.
-  Numele firmei e cheia după care știți cine s-a programat: GoHighLevel nu transmite sigur sursa
-  dintr-un calendar pus pe altă pagină ([cererea deschisă la GHL](https://ideas.gohighlevel.com/ad-reporting-and-attribution/p/utm-parameters-for-calendars)),
-  așa că nu vă bazați pe UTM-uri. Adăugați și bifa de acord pentru mesajele de reminder.
-- **După programare**: mesaj pe ecran, de exemplu „Mulțumesc! Ne vedem la 1-2-1. Îți trimit și un
-  reminder cu o zi înainte.”
-- **Codul de pus pe pagină**: la calendar, **Share** sau **Embed**. Din codul afișat vă trebuie doar
-  adresa din `src="…"` (arată ca `https://api.leadconnectorhq.com/widget/booking/…`). Pe ea o dați lui
-  `pagina.mjs` la `--calendar`.
+| Pentru | Permisiuni |
+|---|---|
+| subcont, utilizatori | View Locations, View Users |
+| taguri, câmpuri, valori | View/Edit Tags, View/Edit Custom Fields, View/Edit Custom Values |
+| calendar și programări | View/Edit Calendars, View Calendar Events |
+| pipeline | View Opportunities și, dacă apare în listă, Create Pipelines |
+| verificare | View Forms, View Workflows |
+| contactele celor programați | View/Edit Contacts |
+
+Nu bifați nimic pentru conversații, SMS sau email: scriptul nu trimite mesaje.
+
+## Ce creează Claude, cu `ghl.mjs`
+
+```bash
+node skills/bni-radar/scripts/ghl.mjs verifica --locatie ID-UL-SUBCONTULUI
+```
+
+```bash
+node skills/bni-radar/scripts/ghl.mjs pregateste --locatie ID-UL-SUBCONTULUI --meet https://meet.google.com/xxx-xxxx-xxx --scrie
+```
+
+`verifica` arată ce există și ce lipsește, iar la o secțiune refuzată spune ce permisiune îi lipsește
+tokenului. `pregateste` fără `--scrie` doar arată ce ar crea. Ce există deja nu atinge. Creează:
+
+- tagurile `radar-bni`, `radar-audit`, `radar-propunere`;
+- câmpurile contactului „Radar pagina”, „Radar tip” și „Radar id baza” (în mesaje:
+  `{{contact.radar_pagina}}`);
+- valorile „Radar semnatura” (Romică, BNI Crystal Cluj · Romicat Marketing) și „Radar link 1-2-1”
+  (linkul de la `--meet`), de folosit în remindere ca `{{custom_values.radar_semnatura}}`;
+- pipeline-ul „Radar BNI”, cu etapele **1-2-1 programat → 1-2-1 făcut → Ofertă trimisă → Client →
+  Nu acum**. Dacă tokenul n-are voie să creeze pipeline-uri, scriptul spune asta și îl faceți voi, în
+  **Opportunities > Pipelines**, cu aceleași etape;
+- calendarul „1-2-1 cu Romică”, de tip personal, pe numele celui care semnează (`--utilizator` dacă în
+  subcont sunt mai mulți): 20 de minute, 10 minute pauză între întâlniri, preaviz de 12 ore, programări pe
+  cel mult 14 zile înainte, luni–vineri 10–17 (orele le potriviți apoi în interfață), mesajul „Mulțumesc!
+  Ne vedem la 1-2-1. Îți trimit și un reminder cu o zi înainte.” și bifa de acord pentru remindere.
+  Numele calendarului apare pe pagina membrului, de aceea nu conține „BNI”: nu suntem afiliați BNI.
+  Durata e aceeași ca pe pagină; dacă o schimbați, generați paginile cu `--minute 30`.
+
+La final, `verifica` dă linkul calendarului (`https://api.leadconnectorhq.com/widget/booking/…`), pe care
+îl primește `pagina.mjs` la `--calendar`. Comparați-l o dată cu cel din **Calendars > Share > Embed**.
+
+„Trimis” și „deschis” nu sunt etape în pipeline: până se programează, omul nu e contact în GHL. Ele stau
+în panoul Radar BNI, la status.
+
+## Ce faceți voi în interfață
+
+API-ul GoHighLevel nu creează formulare și workflow-uri. Numele meniurilor diferă puțin de la un cont
+la altul; pașii sunt aceiași.
+
+### 1. Formularul de programare
+
+În **Sites > Forms**, un formular numit „Formular 1-2-1 Radar”: prenume, nume, email, telefon și **numele
+firmei (Company Name), obligatoriu**, plus bifa de acord pentru mesajele de reminder. Numele firmei e cheia
+după care `ghl.mjs programari` știe cine s-a programat: GoHighLevel nu transmite sigur sursa dintr-un
+calendar pus pe altă pagină ([cererea deschisă la GHL](https://ideas.gohighlevel.com/ad-reporting-and-attribution/p/utm-parameters-for-calendars)),
+așa că nu vă bazați pe UTM-uri.
+
+Dacă îl faceți înainte de `pregateste`, calendarul îl ia singur (după „Radar” sau „1-2-1” din nume, ori
+`--formular <id>`). Dacă îl faceți după, îl alegeți în setările calendarului, la **Forms**.
+
+### 2. Programarea de probă
 
 Faceți o programare de probă pe calendarul vostru, de pe o pagină generată, și verificați că apare
 contactul cu numele firmei. Apoi o ștergeți.
 
-### 2. Pipeline-ul „Radar BNI”
-
-Etapele: **1-2-1 programat → 1-2-1 făcut → Ofertă trimisă → Client → Nu acum**.
-
-„Trimis” și „deschis” nu sunt etape aici: până se programează, omul nu e contact în GHL. Ele stau în
-panoul Radar BNI, la status.
-
 ### 3. Workflow „Radar BNI · programare”
 
 - **Declanșator**: *Customer Booked Appointment* (sau *Appointment Status*: booked), filtrat pe
-  calendarul „1-2-1 Radar BNI”.
+  calendarul „1-2-1 cu Romică”.
 - **Acțiuni**:
   1. tag `radar-bni`;
   2. oportunitate în pipeline-ul „Radar BNI”, etapa „1-2-1 programat”, cu numele firmei;
@@ -66,12 +118,31 @@ panoul Radar BNI, la status.
      {{appointment.start_time}}”;
   4. reminder pentru membru cu 24 de ore și cu o oră înainte, pe email și, dacă îl aveți activ, pe SMS
      sau WhatsApp. El și-a lăsat datele și a bifat acordul, deci aici mesajele automate sunt în regulă.
+     În text: linkul întâlnirii, `{{custom_values.radar_link_1_2_1}}`, și semnătura,
+     `{{custom_values.radar_semnatura}}`.
 
 ### 4. Workflow „Radar BNI · după 1-2-1”
 
 - **Declanșator**: *Appointment Status* schimbat în *Showed* sau *No Show*, pe același calendar.
 - **Showed**: oportunitatea trece la „1-2-1 făcut” și apare o sarcină pentru voi: „Trimite oferta în 48 de ore”.
 - **No Show**: o sarcină „Scrie-i în BNI Connect pentru altă oră”. Fără mesaj automat.
+
+## Cine s-a programat, înapoi în panou
+
+```bash
+node skills/bni-radar/scripts/ghl.mjs programari content/exports/db-AAAA-LL-ZZ.jsonl --locatie ID-UL-SUBCONTULUI --completeaza
+```
+
+Scriptul citește programările din calendarul „1-2-1 cu Romică” (ultimele 60 de zile și următoarele 30) și
+găsește fiecare firmă în bază: întâi după site, apoi după numele firmei din formular. Pentru fiecare
+membru găsit scrie `content/exports/ghl/db/<bni_id>.json` cu câmpul `ghl` (data programării, starea:
+confirmed, showed, noshow, cancelled), pe care Claude îl pune în bază cu merge. Statusul din panou îl
+schimbați tot voi.
+
+Din GoHighLevel nu ajunge în bază nici numele omului, nici telefonul, nici emailul. Cu `--completeaza`,
+contactul din GoHighLevel primește linkul paginii lui, tipul (audit sau propunere), id-ul din bază și
+tagurile, ca să le aveți la 1-2-1 și în workflow. Programările la care firma nu se potrivește sigur cu un
+singur membru le arată separat, ca să le potriviți de mână.
 
 ## Paginile: unde le urcați
 

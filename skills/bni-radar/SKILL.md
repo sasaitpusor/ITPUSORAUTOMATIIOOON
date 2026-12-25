@@ -167,6 +167,23 @@ de etichetă Google, cifra de afaceri, „fișa internă”) sau dacă lipsește
 Nu copiezi în GoHighLevel telefoane sau emailuri din BNI Connect. Contactul apare acolo doar când membrul
 se programează singur, iar revenirea la cine n-a răspuns o face omul, din BNI Connect.
 
+### 5e. Subcontul GoHighLevel și programările
+
+`scripts/ghl.mjs` vorbește cu subcontul prin API. Tokenul vine din `GHL_PIT` sau, în cloud, din cheia
+salvată pe mediu (o ceri cu formularul securizat, niciodată în chat). ID-ul subcontului îl dă `--locatie`.
+
+```bash
+node scripts/ghl.mjs verifica --locatie ID
+node scripts/ghl.mjs pregateste --locatie ID --meet https://meet.google.com/... --scrie
+node scripts/ghl.mjs programari export.jsonl --locatie ID --completeaza
+```
+
+`verifica` arată ce există și linkul calendarului pentru `pagina.mjs --calendar`. `pregateste` creează
+tagurile, câmpurile contactului, valorile, pipeline-ul și calendarul „1-2-1 cu Romică”; fără `--scrie`
+doar arată planul. Formularul și workflow-urile le face utilizatorul în interfață. `programari` scrie
+`ghl/db/<bni_id>.json` cu câmpul `ghl`, pe care îl pui în bază cu `merge`; programările la care firma nu
+se potrivește sigur cu un singur membru i le arăți utilizatorului. Statusul din panou nu-l schimbi tu.
+
 ### 6. Raportează în chat
 
 Scurt, în limba utilizatorului:

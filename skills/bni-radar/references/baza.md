@@ -43,6 +43,7 @@
 | `audit` | obiect | auditul în detaliu și cele două rapoarte, vezi `audit.md` |
 | `propunere` | obiect | propunerea scurtă pentru membru, vezi `propunere.md` |
 | `pagina` | obiect | pagina personală: `url`, `slug`, `tip` (`audit` sau `propunere`), `la`; o scrie `scripts/pagina.mjs` |
+| `ghl` | obiect | programarea din GoHighLevel: `programare` (data și ora), `stare` (confirmed, showed, noshow, cancelled), `contact` și `calendar` (id-urile din GoHighLevel), `actualizat`; o scrie `scripts/ghl.mjs programari`. Fără nume, telefon sau email |
 | `date_firma` | obiect | date publice despre firmă, din audit, vezi `audit.md` |
 
 La etapa `colectat` completezi ce ai din BNI Connect; restul câmpurilor lipsesc până la analiză.
