@@ -26,6 +26,14 @@
 
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
+import { spawnSync } from "node:child_process";
+
+// fetch-ul din Node nu citește HTTPS_PROXY decât cu NODE_USE_ENV_PROXY=1 (Node 22.21+). În spatele unui
+// proxy (sesiunile din cloud, unde proxy-ul pune și cheia) ne repornim o dată cu setarea pusă.
+if ((process.env.HTTPS_PROXY || process.env.https_proxy) && !process.env.NODE_USE_ENV_PROXY) {
+  const r = spawnSync(process.execPath, ["--no-warnings", ...process.argv.slice(1)], { stdio: "inherit", env: { ...process.env, NODE_USE_ENV_PROXY: "1" } });
+  process.exit(r.status ?? 1);
+}
 
 // Ce așteptăm în subcont. Numele câmpurilor și ale valorilor sunt fără diacritice: GoHighLevel face din
 // ele cheile pentru merge tags ({{contact.radar_pagina}}, {{custom_values.radar_semnatura}}).
@@ -207,7 +215,8 @@ async function verifica() {
   if (cal) {
     console.log(`\nLinkul calendarului, pentru pagina.mjs --calendar (comparați-l cu Calendars > Share > Embed):\n  ${linkCalendar(cal)}`);
   }
-  if (lipsuri.length) console.log(`\nTokenului îi lipsesc permisiuni pentru: ${lipsuri.join(", ")}. Le bifați la integrare, apoi rulați din nou.`);
+  if (lipsuri.length >= 8) console.log("\nToate secțiunile au fost refuzate: cheia lipsește, e greșită sau e din alt subcont decât --locatie.");
+  else if (lipsuri.length) console.log(`\nTokenului îi lipsesc permisiuni pentru: ${lipsuri.join(", ")}. Le bifați la integrare, apoi rulați din nou.`);
 }
 
 function corpCalendar(utilizator, meet, formId) {
