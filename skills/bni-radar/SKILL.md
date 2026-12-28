@@ -179,8 +179,8 @@ node scripts/ghl.mjs programari export.jsonl --locatie ID --completeaza
 ```
 
 `verifica` arată ce există și linkul calendarului pentru `pagina.mjs --calendar`. `pregateste` creează
-tagurile, câmpurile contactului, valorile, pipeline-ul și calendarul „1-2-1 cu Romică”; fără `--scrie`
-doar arată planul. Formularul și workflow-urile le face utilizatorul în interfață. `programari` scrie
+tagurile, câmpurile contactului, valorile, pipeline-urile (Radar BNI, Recomandări, Marketing ITP) și
+calendarul „1-2-1 cu Romică”; fără `--scrie` doar arată planul. Formularul și workflow-urile le face utilizatorul în interfață. `programari` scrie
 `ghl/db/<bni_id>.json` cu câmpul `ghl`, pe care îl pui în bază cu `merge`; programările la care firma nu
 se potrivește sigur cu un singur membru i le arăți utilizatorului. Statusul din panou nu-l schimbi tu.
 
