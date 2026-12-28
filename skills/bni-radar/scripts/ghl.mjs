@@ -2,7 +2,7 @@
 // Radar BNI · ghl: legătura cu subcontul vostru din GoHighLevel.
 //
 //   node scripts/ghl.mjs verifica   [--locatie <id>]
-//   node scripts/ghl.mjs pregateste [--locatie <id>] [--meet <link>] [--utilizator <nume>] [--formular <id>] [--scrie]
+//   node scripts/ghl.mjs pregateste [--locatie <id>] [--meet google|zoom|<link>] [--utilizator <nume>] [--formular <id>] [--scrie]
 //   node scripts/ghl.mjs programari <export.jsonl> [--locatie <id>] [--zile 60] [--out content/exports/ghl] [--completeaza]
 //
 // Tokenul: GHL_PIT în mediu, un Private Integration Token din subcont (Settings > Private Integrations).
@@ -15,7 +15,9 @@
 // pregateste  creează ce lipsește: tagurile, câmpurile contactului, valorile, cele trei pipeline-uri
 //             (Radar BNI, Recomandări, Marketing ITP) și calendarul.
 //             Fără --scrie doar arată ce ar trimite. Ce există deja nu se atinge.
-//             Calendarul cere --meet (linkul fix de Google Meet sau Zoom pentru 1-2-1).
+//             Calendarul pune implicit Google Meet: GoHighLevel face un link nou la fiecare programare, dacă
+//             utilizatorul are Google Calendar legat. --meet zoom face la fel cu Zoom; --meet <link> pune un
+//             link fix, care ajunge și în valoarea „Radar link 1-2-1”.
 // programari  citește programările din calendarul Radar, găsește fiecare firmă în bază după site sau nume și
 //             scrie în <out>/db/<bni_id>.json câmpul `ghl` (data, starea), de pus în bază cu merge.
 //             Din GoHighLevel nu ajunge în bază nici numele omului, nici telefonul, nici emailul.
@@ -50,22 +52,25 @@ const RADAR = {
   ],
   valori: [
     { name: "Radar semnatura", value: "Romică, BNI Crystal Cluj · Romicat Marketing" },
-    { name: "Radar link 1-2-1", din: "meet" },
+    // Doar cu --meet <link>. Cu Meet sau Zoom generat, linkul vine pe fiecare programare:
+    // {{appointment.meeting_location}} în remindere.
+    { name: "Radar link 1-2-1", din: "meet", optional: true },
   ],
   // Radar BNI: membrii care se programează din pagina personală (rece–mediu). Recomandări: recomandări și
   // cunoștințe din BNI, adăugate de mână, cu acordul lor (calde). Marketing ITP: stațiile ITP care sunt
   // deja clientele noastre, pentru upsell de marketing.
   pipelineuri: [
-    { name: "Radar BNI", etape: ["1-2-1 programat", "1-2-1 făcut", "Ofertă trimisă", "Client", "Nu acum"] },
-    { name: "Recomandări", etape: ["Recomandare primită", "Primul contact", "Întâlnire", "Ofertă", "Client", "Nu acum"] },
-    { name: "Marketing ITP", etape: ["Client ITP", "Discuție marketing", "Ofertă", "Client marketing", "Nu acum"] },
+    // sanse: probabilitatea de câștig pe etapă, pentru prognoză (Client 100, Nu acum 0).
+    { name: "Radar BNI", etape: ["1-2-1 programat", "1-2-1 făcut", "Ofertă trimisă", "Client", "Nu acum"], sanse: [20, 40, 60, 100, 0] },
+    { name: "Recomandări", etape: ["Recomandare primită", "Primul contact", "Întâlnire", "Ofertă", "Client", "Nu acum"], sanse: [20, 35, 50, 70, 100, 0] },
+    { name: "Marketing ITP", etape: ["Client ITP", "Discuție marketing", "Ofertă", "Client marketing", "Nu acum"], sanse: [15, 35, 60, 100, 0] },
   ],
   // Numele calendarului apare pe pagina membrului, deci nu conține „BNI”: nu suntem afiliați BNI.
   calendar: {
     name: "1-2-1 cu Romică",
     slug: "radar-1-2-1",
-    description: "20 de minute despre ce am găsit și ce ai putea schimba. Online sau la o cafea în Cluj.",
-    multumire: "Mulțumesc! Ne vedem la 1-2-1. Îți trimit și un reminder cu o zi înainte.",
+    description: "20 de minute despre ce am găsit și ce ai putea schimba. Online, pe Google Meet: linkul vine în confirmare.",
+    multumire: "Mulțumesc! Ne vedem la 1-2-1. Linkul de Google Meet e în confirmare; îți trimit și un reminder cu o zi înainte.",
     acord: "Sunt de acord să primesc confirmarea și reminderele pentru această întâlnire.",
   },
   workflowuri: ["Radar BNI · programare", "Radar BNI · după 1-2-1"],
@@ -223,7 +228,7 @@ async function verifica() {
   }
   if (s.valori) {
     const nume = new Map(s.valori.map((v) => [norm(v.name), v]));
-    console.log(`  ${bifa(RADAR.valori.every((v) => nume.has(norm(v.name))))} valori: ${RADAR.valori.map((v) => `„${v.name}”${nume.has(norm(v.name)) ? "" : " (lipsește)"}`).join(", ")}`);
+    console.log(`  ${bifa(RADAR.valori.every((v) => v.optional || nume.has(norm(v.name))))} valori: ${RADAR.valori.map((v) => `„${v.name}”${nume.has(norm(v.name)) ? "" : v.optional ? " (doar cu un link fix; cu Meet generat nu trebuie)" : " (lipsește)"}`).join(", ")}`);
   }
   if (cal) {
     console.log(`\nLinkul calendarului, pentru pagina.mjs --calendar (comparați-l cu Calendars > Share > Embed):\n  ${linkCalendar(cal)}`);
@@ -232,28 +237,42 @@ async function verifica() {
   else if (lipsuri.length) console.log(`\nTokenului îi lipsesc permisiuni pentru: ${lipsuri.join(", ")}. Le bifați la integrare, apoi rulați din nou.`);
 }
 
+// --meet: „google” (implicit) sau „zoom” = link nou la fiecare programare; altfel un link fix.
+function locMeet(meet) {
+  const m = (meet || "google").toLowerCase();
+  if (m === "google" || m === "meet") return { kind: "google_conference" };
+  if (m === "zoom") return { kind: "zoom_conference" };
+  return { kind: "custom", location: meet };
+}
+const linkFix = (meet) => (/^https?:\/\//i.test(meet || "") ? meet : "");
+
 function corpCalendar(utilizator, meet, formId) {
+  const loc = locMeet(meet);
+  const descriere = loc.kind === "google_conference" ? RADAR.calendar.description
+    : RADAR.calendar.description.replace("pe Google Meet", loc.kind === "zoom_conference" ? "pe Zoom" : "pe video");
+  const multumire = loc.kind === "google_conference" ? RADAR.calendar.multumire
+    : RADAR.calendar.multumire.replace("de Google Meet", loc.kind === "zoom_conference" ? "de Zoom" : "întâlnirii");
   return {
     locationId: LOC,
     name: RADAR.calendar.name,
-    description: RADAR.calendar.description,
+    description: descriere,
     slug: RADAR.calendar.slug,
     widgetSlug: RADAR.calendar.slug,
     calendarType: "personal",
     widgetType: "default",
     eventTitle: "1-2-1 · {{contact.company_name}}",
-    teamMembers: [{ userId: utilizator.id, priority: 1, isPrimary: true, locationConfigurations: [{ kind: "custom", location: meet }] }],
-    locationConfigurations: [{ kind: "custom", location: meet }],
+    teamMembers: [{ userId: utilizator.id, priority: 1, isPrimary: true, locationConfigurations: [loc] }],
     slotDuration: 20, slotDurationUnit: "mins",
     slotInterval: 30, slotIntervalUnit: "mins",
     slotBuffer: 10, slotBufferUnit: "mins",
-    appoinmentPerSlot: 1, appointmentPerSlot: 1,
+    appointmentPerSlot: 1,
     allowBookingAfter: 12, allowBookingAfterUnit: "hours",
     allowBookingFor: 14, allowBookingForUnit: "days",
-    openHours: [{ daysOfTheWeek: [1, 2, 3, 4, 5], hours: [{ openHour: 10, openMinute: 0, closeHour: 17, closeMinute: 0 }] }],
+    // GoHighLevel cere câte o intrare pe zi; cu mai multe zile într-una răspunde 422.
+    openHours: [1, 2, 3, 4, 5].map((zi) => ({ daysOfTheWeek: [zi], hours: [{ openHour: 10, openMinute: 0, closeHour: 17, closeMinute: 0 }] })),
     autoConfirm: true, allowReschedule: true, allowCancellation: true,
     stickyContact: true, googleInvitationEmails: true,
-    formSubmitType: "ThankYouMessage", formSubmitThanksMessage: RADAR.calendar.multumire,
+    formSubmitType: "ThankYouMessage", formSubmitThanksMessage: multumire,
     consentLabel: RADAR.calendar.acord,
     ...(formId ? { formId } : {}),
   };
@@ -279,9 +298,9 @@ async function pregateste() {
   if (s.valori) {
     const nume = new Map(s.valori.map((v) => [norm(v.name), v]));
     for (const v of RADAR.valori) {
-      const valoare = v.din === "meet" ? meet : v.value;
+      const valoare = v.din === "meet" ? linkFix(meet) : v.value;
       const are_ = nume.get(norm(v.name));
-      if (!valoare) { if (!are_) console.log(`  · valoarea „${v.name}” o pun când dați --meet`); continue; }
+      if (!valoare) continue;
       if (!are_) pasi.push({ ce: `valoarea „${v.name}”`, metoda: "POST", cale: `/locations/${LOC}/customValues`, body: { name: v.name, value: valoare } });
       else if (String(are_.value) !== valoare) pasi.push({ ce: `valoarea „${v.name}”: „${are_.value}” → „${valoare}”`, metoda: "PUT", cale: `/locations/${LOC}/customValues/${are_.id}`, body: { name: v.name, value: valoare } });
     }
@@ -289,7 +308,7 @@ async function pregateste() {
   if (s.pipelineuri) {
     for (const dorit of RADAR.pipelineuri) {
       const p = gasestePipeline(s.pipelineuri, dorit.name);
-      if (!p) pasi.push({ ce: `pipeline-ul „${dorit.name}” (${dorit.etape.join(" → ")})`, metoda: "POST", cale: "/opportunities/pipelines", body: { locationId: LOC, name: dorit.name, stages: dorit.etape.map((name, i) => ({ name, position: i, showInFunnel: true, showInPieChart: true })), showInFunnel: true, showInPieChart: true }, ui: `Opportunities > Pipelines > Create new pipeline „${dorit.name}”, cu etapele ${dorit.etape.join(" → ")}` });
+      if (!p) pasi.push({ ce: `pipeline-ul „${dorit.name}” (${dorit.etape.join(" → ")})`, metoda: "POST", cale: "/opportunities/pipelines", body: { locationId: LOC, name: dorit.name, stages: dorit.etape.map((name, i) => ({ name, position: i, ...(dorit.sanse ? { stageWinProbability: dorit.sanse[i] } : {}), showInFunnel: true, showInPieChart: true })), showInFunnel: true, showInPieChart: true }, ui: `Opportunities > Pipelines > Create new pipeline „${dorit.name}”, cu etapele ${dorit.etape.join(" → ")}` });
       else if (etapeLipsa(p, dorit).length) console.log(`  ! pipeline-ul „${dorit.name}” există, dar îi lipsesc etapele ${etapeLipsa(p, dorit).join(", ")}: le adăugați în interfață (nu le schimb eu, ca să nu mut oportunități)`);
     }
   }
@@ -297,8 +316,7 @@ async function pregateste() {
     const u = alegeUtilizator(s.utilizatori);
     const formulare = (s.formulare || []).filter((x) => /radar|1-2-1/i.test(x.name || ""));
     const formId = opt("--formular", formulare.length === 1 ? formulare[0].id : "");
-    if (!meet) console.log("  · calendarul îl creez când dați --meet <linkul fix de Google Meet sau Zoom pentru 1-2-1>");
-    else if (!u) console.log(`  · calendarul: nu știu pe cine să pun în el. Dați --utilizator <numele> (unul din: ${(s.utilizatori || []).map((x) => x.name).join(", ") || "lista nu s-a putut citi"})`);
+    if (!u) console.log(`  · calendarul: nu știu pe cine să pun în el. Dați --utilizator <numele> (unul din: ${(s.utilizatori || []).map((x) => x.name).join(", ") || "lista nu s-a putut citi"})`);
     else {
       if (!formId) console.log("  ! nu găsesc un formular „Radar” sau „1-2-1”: calendarul ar folosi formularul implicit, fără numele firmei. Faceți formularul (docs/bni-radar-ghl.md) și dați --formular <id>.");
       pasi.push({ ce: `calendarul „${RADAR.calendar.name}” pentru ${u.name}${formId ? `, cu formularul ${formId}` : ""}`, metoda: "POST", cale: "/calendars/", body: corpCalendar(u, meet, formId) });

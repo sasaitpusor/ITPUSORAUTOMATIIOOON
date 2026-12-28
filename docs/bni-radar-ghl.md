@@ -33,9 +33,11 @@ programările din Radar nu se amestecă cu ale lor. Subcontul „BNI Romania Clu
 scrie acolo.
 
 Pe 28 decembrie 2026 Claude a creat în subcont, prin conectorul GoHighLevel din sesiune (fără token): cele
-trei pipeline-uri, cele șase taguri, cele trei câmpuri și valoarea „Radar semnatura”. Mai lipsesc valoarea
-„Radar link 1-2-1” și calendarul, care așteaptă linkul de Meet/Zoom. Tokenul de mai jos trebuie doar ca
-`ghl.mjs` să ruleze în afara unei sesiuni cu conector.
+trei pipeline-uri, cele șase taguri, cele trei câmpuri, valoarea „Radar semnatura” și calendarul „1-2-1 cu
+Romică”, cu Google Meet generat la fiecare programare. Linkul de programare, pentru `pagina.mjs --calendar`:
+`https://api.leadconnectorhq.com/widget/booking/1xIINVGjq0EzPE1VsnIr` (sau, mai scurt,
+`…/widget/bookings/radar-1-2-1`). Mai rămân în interfață formularul și workflow-urile (mai jos). Tokenul de
+mai jos trebuie doar ca `ghl.mjs` să ruleze în afara unei sesiuni cu conector.
 
 1. Fusul orar al subcontului: **Europe/Bucharest** (altfel orele din calendar ies decalate).
 2. În subcont: **Settings > Private Integrations > Create new Integration**, numele „Radar BNI”, cu
@@ -65,7 +67,7 @@ node skills/bni-radar/scripts/ghl.mjs verifica --locatie ID-UL-SUBCONTULUI
 ```
 
 ```bash
-node skills/bni-radar/scripts/ghl.mjs pregateste --locatie ID-UL-SUBCONTULUI --meet https://meet.google.com/xxx-xxxx-xxx --scrie
+node skills/bni-radar/scripts/ghl.mjs pregateste --locatie ID-UL-SUBCONTULUI --scrie
 ```
 
 `verifica` arată ce există și ce lipsește, iar la o secțiune refuzată spune ce permisiune îi lipsește
@@ -74,8 +76,9 @@ tokenului. `pregateste` fără `--scrie` doar arată ce ar crea. Ce există deja
 - tagurile `radar-bni`, `radar-audit`, `radar-propunere`;
 - câmpurile contactului „Radar pagina”, „Radar tip” și „Radar id baza” (în mesaje:
   `{{contact.radar_pagina}}`);
-- valorile „Radar semnatura” (Romică, BNI Crystal Cluj · Romicat Marketing) și „Radar link 1-2-1”
-  (linkul de la `--meet`), de folosit în remindere ca `{{custom_values.radar_semnatura}}`;
+- valoarea „Radar semnatura” (Romică, BNI Crystal Cluj · Romicat Marketing), de folosit în remindere ca
+  `{{custom_values.radar_semnatura}}`. „Radar link 1-2-1” apare doar dacă dați un link fix cu
+  `--meet https://…`; altfel linkul vine pe fiecare programare;
 - tagurile de sursă `sursa-radar`, `sursa-recomandare`, `sursa-itp`, ca rapoartele să arate ce canal
   aduce clienți (cei programați din Radar îl primesc singuri, cu `programari --completeaza`);
 - trei pipeline-uri, fiecare cu etapele lui:
@@ -92,7 +95,10 @@ tokenului. `pregateste` fără `--scrie` doar arată ce ar crea. Ce există deja
 - calendarul „1-2-1 cu Romică”, de tip personal, pe numele celui care semnează (`--utilizator` dacă în
   subcont sunt mai mulți): 20 de minute, 10 minute pauză între întâlniri, preaviz de 12 ore, programări pe
   cel mult 14 zile înainte, luni–vineri 10–17 (orele le potriviți apoi în interfață), mesajul „Mulțumesc!
-  Ne vedem la 1-2-1. Îți trimit și un reminder cu o zi înainte.” și bifa de acord pentru remindere.
+  Ne vedem la 1-2-1. Linkul de Google Meet e în confirmare; îți trimit și un reminder cu o zi înainte.” și
+  bifa de acord pentru remindere. Locul întâlnirii e Google Meet: GoHighLevel face un link nou la fiecare
+  programare și îl trimite în invitația Google, dacă utilizatorul are Google Calendar legat (**Settings >
+  Calendars > Connections**). `--meet zoom` face la fel cu Zoom, `--meet https://…` pune un link fix.
   Numele calendarului apare pe pagina membrului, de aceea nu conține „BNI”: nu suntem afiliați BNI.
   Durata e aceeași ca pe pagină; dacă o schimbați, generați paginile cu `--minute 30`.
 
@@ -115,13 +121,14 @@ după care `ghl.mjs programari` știe cine s-a programat: GoHighLevel nu transmi
 calendar pus pe altă pagină ([cererea deschisă la GHL](https://ideas.gohighlevel.com/ad-reporting-and-attribution/p/utm-parameters-for-calendars)),
 așa că nu vă bazați pe UTM-uri.
 
-Dacă îl faceți înainte de `pregateste`, calendarul îl ia singur (după „Radar” sau „1-2-1” din nume, ori
-`--formular <id>`). Dacă îl faceți după, îl alegeți în setările calendarului, la **Forms**.
+Calendarul există deja, deci formularul îl alegeți în setările lui: **Calendars > „1-2-1 cu Romică” >
+Forms & Payment**. (La un subcont nou, făcut înainte de `pregateste`, calendarul îl ia singur, după
+„Radar” sau „1-2-1” din nume, ori `--formular <id>`.)
 
 ### 2. Programarea de probă
 
 Faceți o programare de probă pe calendarul vostru, de pe o pagină generată, și verificați că apare
-contactul cu numele firmei. Apoi o ștergeți.
+contactul cu numele firmei și că invitația are un link de Google Meet. Apoi o ștergeți.
 
 ### 3. Workflow „Radar BNI · programare”
 
@@ -134,8 +141,8 @@ contactul cu numele firmei. Apoi o ștergeți.
      {{appointment.start_time}}”;
   4. reminder pentru membru cu 24 de ore și cu o oră înainte, pe email și, dacă îl aveți activ, pe SMS
      sau WhatsApp. El și-a lăsat datele și a bifat acordul, deci aici mesajele automate sunt în regulă.
-     În text: linkul întâlnirii, `{{custom_values.radar_link_1_2_1}}`, și semnătura,
-     `{{custom_values.radar_semnatura}}`.
+     În text: linkul de Google Meet al programării, `{{appointment.meeting_location}}` (verificați-l pe
+     programarea de probă), și semnătura, `{{custom_values.radar_semnatura}}`.
 
 ### 4. Workflow „Radar BNI · după 1-2-1”
 

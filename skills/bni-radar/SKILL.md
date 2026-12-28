@@ -174,7 +174,7 @@ salvată pe mediu (o ceri cu formularul securizat, niciodată în chat). ID-ul s
 
 ```bash
 node scripts/ghl.mjs verifica --locatie ID
-node scripts/ghl.mjs pregateste --locatie ID --meet https://meet.google.com/... --scrie
+node scripts/ghl.mjs pregateste --locatie ID --scrie   # Meet generat; --meet zoom|<link> altfel
 node scripts/ghl.mjs programari export.jsonl --locatie ID --completeaza
 ```
 
