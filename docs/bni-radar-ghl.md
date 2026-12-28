@@ -27,11 +27,17 @@ Linkul îl trimiteți voi din BNI Connect. GoHighLevel preia omul din momentul �
 
 ## Subcontul și cheia
 
-Radar BNI stă într-un subcont separat, „Romicat Marketing”, în contul vostru de agenție. Clienții au fiecare
-subcontul lor, făcut după `docs/01-ghl-schema-si-taguri.md`; programările din Radar nu se amestecă cu ale lor.
+Radar BNI stă în subcontul nostru „Romicat Sites / Marketing Clients”, lângă pipeline-urile „Site-uri (ITP &
+Service Auto)” și „Marketing”. Clienții au fiecare subcontul lor, făcut după `docs/01-ghl-schema-si-taguri.md`;
+programările din Radar nu se amestecă cu ale lor. Subcontul „BNI Romania Cluj” e al capitolului: Radar nu
+scrie acolo.
 
-1. În contul de agenție: **Sub-Accounts > Create Sub-Account**, numele „Romicat Marketing”, fusul orar
-   **Europe/Bucharest** (altfel orele din calendar ies decalate).
+Pe 28 decembrie 2026 Claude a creat în subcont, prin conectorul GoHighLevel din sesiune (fără token): cele
+trei pipeline-uri, cele șase taguri, cele trei câmpuri și valoarea „Radar semnatura”. Mai lipsesc valoarea
+„Radar link 1-2-1” și calendarul, care așteaptă linkul de Meet/Zoom. Tokenul de mai jos trebuie doar ca
+`ghl.mjs` să ruleze în afara unei sesiuni cu conector.
+
+1. Fusul orar al subcontului: **Europe/Bucharest** (altfel orele din calendar ies decalate).
 2. În subcont: **Settings > Private Integrations > Create new Integration**, numele „Radar BNI”, cu
    permisiunile de mai jos. Tokenul (începe cu `pit-`) se vede o singură dată: îl dați lui Claude doar prin
    formularul securizat pe care vi-l deschide în sesiune, niciodată în chat. Pe calculatorul vostru îl
