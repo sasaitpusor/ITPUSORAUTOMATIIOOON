@@ -175,12 +175,15 @@ contactul cu numele firmei și că invitația are un link de Google Meet. Apoi o
    Verifică telefoanele (le scrie E.164, +40…) și emailurile, sare peste clienți, staff BNI, profiluri
    indisponibile și nume care nu se potrivesc, și unește doi membri cu același email sau telefon. Pe
    ecran arată doar numărători și bni_id-urile sărite, cu motivul.
-4. **Importul**, de Claude, prin conectorul GoHighLevel: caută întâi fiecare contact după email și telefon.
-   Un contact nou îl creează (prenume, nume, firmă, telefon, email, site, câmpurile Radar, „Acord contact”)
-   și îi pune tagurile `radar-bni`, `sursa-radar`, `import-bni-2027-01` și `radar-audit` sau
-   `radar-propunere`. Unui contact care există deja nu-i schimbă nimic din ce are: îi adaugă doar tagurile
-   și câmpurile Radar, iar lista lor v-o arată. Apoi pune oportunitatea în „Radar BNI”, etapa „De contactat”.
-   După import, lotul și fișierele Cowork se șterg.
+4. **Importul**, de Claude, prin conectorul GoHighLevel. Un contact nou îl creează (prenume, nume, firmă,
+   telefon, email, site, câmpurile Radar, „Acord contact”) și îi pune tagurile `radar-bni`, `sursa-radar`,
+   `import-bni-2027-01` și `radar-audit` sau `radar-propunere`. Subcontul nu primește dubluri: dacă
+   telefonul sau emailul e deja pe un contact, GHL refuză crearea și dă id-ul contactului existent. Acelui
+   contact nu-i schimbă nimic din ce are, nici numele: îi completează doar câmpurile goale (email, firmă,
+   site), îi pune câmpurile Radar și tagurile, iar lista lor v-o arată. Uitați-vă la numele lor înainte să
+   scrieți: contactele venite din WhatsApp au uneori numele salvat altfel (cu firma în nume, sau prenumele
+   greșit). Apoi pune oportunitatea în „Radar BNI”, etapa „De contactat”; doi membri de la aceeași firmă
+   primesc oportunități cu numele omului în titlu. După import, lotul și fișierele Cowork se șterg.
 5. **Când scrieți**, mutați oportunitatea din „De contactat” doar când omul se programează: o face
    workflow-ul „Radar BNI · programare” (acțiunea *Create/Update Opportunity*, care găsește oportunitatea
    existentă și o mută la „1-2-1 programat”).

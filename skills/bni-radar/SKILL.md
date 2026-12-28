@@ -168,7 +168,9 @@ Telefoanele și emailurile intră în GoHighLevel doar pe drumul din `docs/bni-r
 GoHighLevel”: Cowork le citește din BNI Connect, `scripts/contacte.mjs` face lotul, iar tu îl imporți prin
 conector, cu „Acord contact” completat (utilizatorul a hotărât pe 28 decembrie 2026 că are acordul
 membrilor). În baza panoului și în git nu intră niciodată; lotul și fișierele Cowork le ștergi după import.
-Unui contact care există deja în GHL nu-i schimbi datele: îi adaugi doar tagurile și câmpurile Radar.
+Unui contact care există deja în GHL (crearea e refuzată ca dublură și primești id-ul lui) nu-i schimbi
+datele, nici numele: îi completezi doar câmpurile goale (email, firmă, site), îi pui câmpurile Radar și
+tagurile, și îi arăți utilizatorului lista, cu numele care par greșit salvate.
 Revenirea la cine n-a răspuns o face omul, personal: fără secvențe automate.
 
 ### 5e. Subcontul GoHighLevel și programările
