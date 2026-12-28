@@ -2,7 +2,8 @@
 
 Fiecare membru cu audit (primii 50) sau cu propunere scurtă (locurile 51–150) primește o pagină a lui:
 raportul, semnat de voi, și dedesubt calendarul din GoHighLevel în care își alege ora de 1-2-1.
-Linkul îl trimiteți voi din BNI Connect. GoHighLevel preia omul din momentul în care se programează.
+Linkul îl trimiteți voi, personal. Membrii din primul val sunt în GoHighLevel dinainte, cu telefon și email,
+în etapa „De contactat”; ceilalți intră când se programează.
 
 ## Cum curge
 
@@ -10,18 +11,21 @@ Linkul îl trimiteți voi din BNI Connect. GoHighLevel preia omul din momentul �
 |---|---|---|
 | 1. Auditul sau propunerea scurtă intră în bază | panoul Radar BNI | Claude, cu skill-ul `bni-radar` |
 | 2. Pagina personală, cu calendarul | `skills/bni-radar/scripts/pagina.mjs`, apoi hostingul | Claude face fișierele, voi le urcați |
-| 3. Mesajul cu linkul | BNI Connect | voi, de mână; statusul din panou devine „trimis” |
+| 3. Contactele (telefon, email) în GHL, etapa „De contactat” | Cowork din BNI Connect, apoi `contacte.mjs` și conectorul GHL | Cowork noaptea, Claude importul |
+| 3b. Mesajul cu linkul | BNI Connect, WhatsApp sau email | voi, de mână; statusul din panou devine „trimis” |
 | 4. Deschiderea paginii (opțional) | o notificare pe telefon, prin n8n | automat |
 | 5. Programarea | calendarul GHL de pe pagină | membrul; GHL face contactul din ce scrie el |
 | 6. Confirmare, remindere, oportunitate în pipeline | GHL, workflow | automat |
 | 7. Cine n-a răspuns în 7 zile | panoul arată „trimis · 8 zile” | voi reveniți în BNI Connect |
 | 8. Cine s-a programat ajunge și în panou | `skills/bni-radar/scripts/ghl.mjs programari` | Claude, cu merge în bază |
 
-## Ce nu intră în GoHighLevel, și de ce
+## Telefoanele și emailurile: unde stau
 
-- **Telefoanele și emailurile din BNI Connect.** Contactul apare în GHL doar când membrul se programează
-  și își scrie singur datele. Datele din BNI Connect sunt ale rețelei, nu ale noastre, iar un membru care
-  primește un SMS de la un CRM în care nu s-a trecut niciodată nu mai vine la 1-2-1.
+- **În GoHighLevel, da, cu acordul.** Pe 28 decembrie 2026 Romică a hotărât să pună membrii în GHL cu
+  telefon și email: are acordul lor. Fiecare contact are câmpul „Acord contact” (cum și când), ca dovadă
+  dacă întreabă cineva. Pașii: „Contactele în GoHighLevel”, mai jos.
+- **În panoul Radar și în git, nu.** Baza panoului ține doar date de firmă. Fișierele cu contacte (de la
+  Cowork și lotul de import) stau în afara repository-ului și se șterg după import.
 - **Mesaje automate către cine n-a răspuns.** În capitol, un follow-up automat se simte ca spam și
   strică relația. Revenirea o face omul care a semnat, din BNI Connect. Panoul vă arată pe cine.
 
@@ -136,7 +140,8 @@ contactul cu numele firmei și că invitația are un link de Google Meet. Apoi o
   calendarul „1-2-1 cu Romică”.
 - **Acțiuni**:
   1. tag `radar-bni`;
-  2. oportunitate în pipeline-ul „Radar BNI”, etapa „1-2-1 programat”, cu numele firmei;
+  2. *Create/Update Opportunity* în pipeline-ul „Radar BNI”, etapa „1-2-1 programat”, cu numele firmei
+     (la cei importați, mută oportunitatea din „De contactat”; la ceilalți o creează);
   3. notificare internă către cine semnează: „{{contact.company_name}} și-a ales 1-2-1 pe
      {{appointment.start_time}}”;
   4. reminder pentru membru cu 24 de ore și cu o oră înainte, pe email și, dacă îl aveți activ, pe SMS
@@ -149,6 +154,34 @@ contactul cu numele firmei și că invitația are un link de Google Meet. Apoi o
 - **Declanșator**: *Appointment Status* schimbat în *Showed* sau *No Show*, pe același calendar.
 - **Showed**: oportunitatea trece la „1-2-1 făcut” și apare o sarcină pentru voi: „Trimite oferta în 48 de ore”.
 - **No Show**: o sarcină „Scrie-i în BNI Connect pentru altă oră”. Fără mesaj automat.
+
+## Contactele în GoHighLevel
+
+1. **Înainte de primul import**, în **Automation > Workflows**, verificați fiecare workflow publicat:
+   unul cu declanșatorul *Contact Created*, *Contact Tag* sau *Opportunity Created* ar trimite mesaje la
+   toți cei importați deodată. Îl opriți sau îi puneți un filtru care exclude tagul `import-bni-2027-01`.
+   (API-ul de workflow-uri nu e pornit în subcont, deci Claude nu le poate vedea singur.)
+2. **Cowork, noaptea**: din profilul BNI Connect al fiecărui membru din listă notează numele, telefoanele
+   și emailul, nimic altceva, cel mult 100 de profiluri pe noapte, în ritm de om. Lasă
+   `contacte-AAAA-LL-ZZ-NN.json` și un raport fără date de contact, în `contacte-AAAA-LL-ZZ.zip`.
+3. **Lotul**, cu arhiva dezarhivată într-un folder din afara repository-ului:
+
+   ```bash
+   node skills/bni-radar/scripts/contacte.mjs content/exports/db-AAAA-LL-ZZ.jsonl <folderul> --clasament clasament.json --acord "<cum și când>" --out <folderul>/lot.json
+   ```
+
+   Verifică telefoanele (le scrie E.164, +40…) și emailurile, sare peste clienți, staff BNI, profiluri
+   indisponibile și nume care nu se potrivesc, și unește doi membri cu același email sau telefon. Pe
+   ecran arată doar numărători și bni_id-urile sărite, cu motivul.
+4. **Importul**, de Claude, prin conectorul GoHighLevel: caută întâi fiecare contact după email și telefon.
+   Un contact nou îl creează (prenume, nume, firmă, telefon, email, site, câmpurile Radar, „Acord contact”)
+   și îi pune tagurile `radar-bni`, `sursa-radar`, `import-bni-2027-01` și `radar-audit` sau
+   `radar-propunere`. Unui contact care există deja nu-i schimbă nimic din ce are: îi adaugă doar tagurile
+   și câmpurile Radar, iar lista lor v-o arată. Apoi pune oportunitatea în „Radar BNI”, etapa „De contactat”.
+   După import, lotul și fișierele Cowork se șterg.
+5. **Când scrieți**, mutați oportunitatea din „De contactat” doar când omul se programează: o face
+   workflow-ul „Radar BNI · programare” (acțiunea *Create/Update Opportunity*, care găsește oportunitatea
+   existentă și o mută la „1-2-1 programat”).
 
 ## Cine s-a programat, înapoi în panou
 

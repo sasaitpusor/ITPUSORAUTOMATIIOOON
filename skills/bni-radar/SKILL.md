@@ -164,8 +164,12 @@ Exportul e `db_list` cu `as_file`. Scriptul scrie folderul `site/` de urcat pe h
 de etichetă Google, cifra de afaceri, „fișa internă”) sau dacă lipsește semnătura. Pașii din GoHighLevel
 (calendar, pipeline, workflow) și notificarea la deschidere: `docs/bni-radar-ghl.md` din repository.
 
-Nu copiezi în GoHighLevel telefoane sau emailuri din BNI Connect. Contactul apare acolo doar când membrul
-se programează singur, iar revenirea la cine n-a răspuns o face omul, din BNI Connect.
+Telefoanele și emailurile intră în GoHighLevel doar pe drumul din `docs/bni-radar-ghl.md`, „Contactele în
+GoHighLevel”: Cowork le citește din BNI Connect, `scripts/contacte.mjs` face lotul, iar tu îl imporți prin
+conector, cu „Acord contact” completat (utilizatorul a hotărât pe 28 decembrie 2026 că are acordul
+membrilor). În baza panoului și în git nu intră niciodată; lotul și fișierele Cowork le ștergi după import.
+Unui contact care există deja în GHL nu-i schimbi datele: îi adaugi doar tagurile și câmpurile Radar.
+Revenirea la cine n-a răspuns o face omul, personal: fără secvențe automate.
 
 ### 5e. Subcontul GoHighLevel și programările
 

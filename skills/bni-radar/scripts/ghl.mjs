@@ -45,10 +45,13 @@ const RADAR = {
   taguriTip: { audit: "radar-audit", propunere: "radar-propunere" },
   // De unde vine contactul, ca rapoartele să arate ce canal aduce clienți.
   taguriSursa: { radar: "sursa-radar", recomandare: "sursa-recomandare", itp: "sursa-itp" },
+  // Lotul de membri importați cu telefon și email (scripts/contacte.mjs), ca să poată fi găsiți sau scoși.
+  taguriImport: ["import-bni-2027-01"],
   campuri: [
     { cheie: "pagina", name: "Radar pagina", dataType: "TEXT", placeholder: "linkul paginii personale" },
     { cheie: "tip", name: "Radar tip", dataType: "TEXT", placeholder: "audit sau propunere" },
     { cheie: "id", name: "Radar id baza", dataType: "TEXT", placeholder: "bni-…" },
+    { cheie: "acord", name: "Acord contact", dataType: "TEXT", placeholder: "cum și când a fost dat acordul" },
   ],
   valori: [
     { name: "Radar semnatura", value: "Romică, BNI Crystal Cluj · Romicat Marketing" },
@@ -61,7 +64,8 @@ const RADAR = {
   // deja clientele noastre, pentru upsell de marketing.
   pipelineuri: [
     // sanse: probabilitatea de câștig pe etapă, pentru prognoză (Client 100, Nu acum 0).
-    { name: "Radar BNI", etape: ["1-2-1 programat", "1-2-1 făcut", "Ofertă trimisă", "Client", "Nu acum"], sanse: [20, 40, 60, 100, 0] },
+    // „De contactat”: membrii importați cu contacte (scripts/contacte.mjs), cărora încă nu le-ați scris.
+    { name: "Radar BNI", etape: ["De contactat", "1-2-1 programat", "1-2-1 făcut", "Ofertă trimisă", "Client", "Nu acum"], sanse: [10, 20, 40, 60, 100, 0] },
     { name: "Recomandări", etape: ["Recomandare primită", "Primul contact", "Întâlnire", "Ofertă", "Client", "Nu acum"], sanse: [20, 35, 50, 70, 100, 0] },
     { name: "Marketing ITP", etape: ["Client ITP", "Discuție marketing", "Ofertă", "Client marketing", "Nu acum"], sanse: [15, 35, 60, 100, 0] },
   ],
@@ -178,7 +182,7 @@ async function stare() {
 
 const calendarRadar = (cal) => (cal || []).find((c) => c.id === opt("--calendar", "") || c.slug === RADAR.calendar.slug || c.widgetSlug === RADAR.calendar.slug || norm(c.name) === norm(RADAR.calendar.name));
 const gasestePipeline = (lista, nume) => (lista || []).find((x) => norm(x.name) === norm(nume));
-const toateTagurile = () => [RADAR.tag, ...Object.values(RADAR.taguriTip), ...Object.values(RADAR.taguriSursa)];
+const toateTagurile = () => [RADAR.tag, ...Object.values(RADAR.taguriTip), ...Object.values(RADAR.taguriSursa), ...RADAR.taguriImport];
 const linkCalendar = (c) => `https://api.leadconnectorhq.com/widget/booking/${c.id}`;
 const bifa = (ok) => (ok ? "✓" : "·");
 
