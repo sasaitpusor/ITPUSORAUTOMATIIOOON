@@ -22,8 +22,10 @@ Linkul îl trimiteți voi, personal. Membrii din primul val sunt în GoHighLevel
 ## Telefoanele și emailurile: unde stau
 
 - **În GoHighLevel, da, cu acordul.** Pe 28 decembrie 2026 Romică a hotărât să pună membrii în GHL cu
-  telefon și email: are acordul lor. Fiecare contact are câmpul „Acord contact” (cum și când), ca dovadă
-  dacă întreabă cineva. Pașii: „Contactele în GoHighLevel”, mai jos.
+  telefon și email: are acordul lor, dat telefonic și prin BNI Connect. Fiecare contact are câmpul „Acord
+  contact” (cum și când), ca dovadă dacă întreabă cineva; la lotul `import-bni-2027-01` textul e „Acord
+  dat telefonic și prin BNI Connect · notat de Romică pe 28.12.2026”. Pașii: „Contactele în GoHighLevel”,
+  mai jos.
 - **În panoul Radar și în git, nu.** Baza panoului ține doar date de firmă. Fișierele cu contacte (de la
   Cowork și lotul de import) stau în afara repository-ului și se șterg după import.
 - **Mesaje automate către cine n-a răspuns.** În capitol, un follow-up automat se simte ca spam și
