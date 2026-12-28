@@ -9,10 +9,11 @@
 // Într-o sesiune Claude din cloud cu cheia salvată pe mediu, proxy-ul o pune singur pe cereri, iar scriptul
 // trimite doar un înlocuitor. ID-ul subcontului (nu e secret): --locatie sau GHL_LOCATION_ID.
 //
-// verifica    arată ce există: subcontul și fusul lui orar, utilizatorii, calendarul, pipeline-ul, formularele,
+// verifica    arată ce există: subcontul și fusul lui orar, utilizatorii, calendarul, pipeline-urile, formularele,
 //             workflow-urile, tagul, câmpurile și valorile Radar. La final dă linkul calendarului pentru
 //             pagina.mjs --calendar. La o secțiune refuzată spune ce permisiune îi lipsește tokenului.
-// pregateste  creează ce lipsește: tagurile, câmpurile contactului, valorile, pipeline-ul și calendarul.
+// pregateste  creează ce lipsește: tagurile, câmpurile contactului, valorile, cele trei pipeline-uri
+//             (Radar BNI, Recomandări, Marketing ITP) și calendarul.
 //             Fără --scrie doar arată ce ar trimite. Ce există deja nu se atinge.
 //             Calendarul cere --meet (linkul fix de Google Meet sau Zoom pentru 1-2-1).
 // programari  citește programările din calendarul Radar, găsește fiecare firmă în bază după site sau nume și
@@ -40,6 +41,8 @@ if ((process.env.HTTPS_PROXY || process.env.https_proxy) && !process.env.NODE_US
 const RADAR = {
   tag: "radar-bni",
   taguriTip: { audit: "radar-audit", propunere: "radar-propunere" },
+  // De unde vine contactul, ca rapoartele să arate ce canal aduce clienți.
+  taguriSursa: { radar: "sursa-radar", recomandare: "sursa-recomandare", itp: "sursa-itp" },
   campuri: [
     { cheie: "pagina", name: "Radar pagina", dataType: "TEXT", placeholder: "linkul paginii personale" },
     { cheie: "tip", name: "Radar tip", dataType: "TEXT", placeholder: "audit sau propunere" },
@@ -49,7 +52,14 @@ const RADAR = {
     { name: "Radar semnatura", value: "Romică, BNI Crystal Cluj · Romicat Marketing" },
     { name: "Radar link 1-2-1", din: "meet" },
   ],
-  pipeline: { name: "Radar BNI", etape: ["1-2-1 programat", "1-2-1 făcut", "Ofertă trimisă", "Client", "Nu acum"] },
+  // Radar BNI: membrii care se programează din pagina personală (rece–mediu). Recomandări: recomandări și
+  // cunoștințe din BNI, adăugate de mână, cu acordul lor (calde). Marketing ITP: stațiile ITP care sunt
+  // deja clientele noastre, pentru upsell de marketing.
+  pipelineuri: [
+    { name: "Radar BNI", etape: ["1-2-1 programat", "1-2-1 făcut", "Ofertă trimisă", "Client", "Nu acum"] },
+    { name: "Recomandări", etape: ["Recomandare primită", "Primul contact", "Întâlnire", "Ofertă", "Client", "Nu acum"] },
+    { name: "Marketing ITP", etape: ["Client ITP", "Discuție marketing", "Ofertă", "Client marketing", "Nu acum"] },
+  ],
   // Numele calendarului apare pe pagina membrului, deci nu conține „BNI”: nu suntem afiliați BNI.
   calendar: {
     name: "1-2-1 cu Romică",
@@ -162,13 +172,14 @@ async function stare() {
 }
 
 const calendarRadar = (cal) => (cal || []).find((c) => c.id === opt("--calendar", "") || c.slug === RADAR.calendar.slug || c.widgetSlug === RADAR.calendar.slug || norm(c.name) === norm(RADAR.calendar.name));
-const pipelineRadar = (p) => (p || []).find((x) => norm(x.name) === norm(RADAR.pipeline.name));
+const gasestePipeline = (lista, nume) => (lista || []).find((x) => norm(x.name) === norm(nume));
+const toateTagurile = () => [RADAR.tag, ...Object.values(RADAR.taguriTip), ...Object.values(RADAR.taguriSursa)];
 const linkCalendar = (c) => `https://api.leadconnectorhq.com/widget/booking/${c.id}`;
 const bifa = (ok) => (ok ? "✓" : "·");
 
-function etapeLipsa(p) {
-  const are = (p.stages || []).slice().sort((a, b) => (a.position ?? 0) - (b.position ?? 0)).map((s) => norm(s.name));
-  return RADAR.pipeline.etape.filter((e) => !are.includes(norm(e)));
+function etapeLipsa(p, dorit) {
+  const are = (p.stages || []).map((s) => norm(s.name));
+  return dorit.etape.filter((e) => !are.includes(norm(e)));
 }
 
 async function verifica() {
@@ -185,9 +196,11 @@ async function verifica() {
     console.log(`  ${bifa(cal)} calendarul „${RADAR.calendar.name}”${cal ? ` (${cal.id})${cal.formId ? "" : ": n-are formular propriu, deci nu cere numele firmei"}` : ": lipsește"}`);
   }
   if (s.pipelineuri) {
-    const p = pipelineRadar(s.pipelineuri);
-    const lipsa = p ? etapeLipsa(p) : RADAR.pipeline.etape;
-    console.log(`  ${bifa(p && !lipsa.length)} pipeline-ul „${RADAR.pipeline.name}”${p ? (lipsa.length ? `: îi lipsesc etapele ${lipsa.join(", ")}` : "") : ": lipsește"}`);
+    for (const dorit of RADAR.pipelineuri) {
+      const p = gasestePipeline(s.pipelineuri, dorit.name);
+      const lipsa = p ? etapeLipsa(p, dorit) : dorit.etape;
+      console.log(`  ${bifa(p && !lipsa.length)} pipeline-ul „${dorit.name}”${p ? (lipsa.length ? `: îi lipsesc etapele ${lipsa.join(", ")}` : "") : ": lipsește"}`);
+    }
   }
   if (s.formulare) {
     const f = s.formulare.filter((x) => /radar|1-2-1/i.test(x.name || ""));
@@ -201,7 +214,7 @@ async function verifica() {
   }
   if (s.taguri) {
     const nume = new Set(s.taguri.map((t) => norm(t.name)));
-    const toate = [RADAR.tag, ...Object.values(RADAR.taguriTip)];
+    const toate = toateTagurile();
     console.log(`  ${bifa(toate.every((t) => nume.has(t)))} taguri: ${toate.map((t) => `${t}${nume.has(t) ? "" : " (lipsește)"}`).join(", ")}`);
   }
   if (s.campuri) {
@@ -255,7 +268,7 @@ async function pregateste() {
 
   if (s.taguri) {
     const nume = new Set(s.taguri.map((t) => norm(t.name)));
-    for (const t of [RADAR.tag, ...Object.values(RADAR.taguriTip)])
+    for (const t of toateTagurile())
       if (!nume.has(t)) pasi.push({ ce: `tagul ${t}`, metoda: "POST", cale: `/locations/${LOC}/tags`, body: { name: t } });
   }
   if (s.campuri) {
@@ -274,9 +287,11 @@ async function pregateste() {
     }
   }
   if (s.pipelineuri) {
-    const p = pipelineRadar(s.pipelineuri);
-    if (!p) pasi.push({ ce: `pipeline-ul „${RADAR.pipeline.name}”`, metoda: "POST", cale: "/opportunities/pipelines", body: { locationId: LOC, name: RADAR.pipeline.name, stages: RADAR.pipeline.etape.map((name, i) => ({ name, position: i, showInFunnel: true, showInPieChart: true })), showInFunnel: true, showInPieChart: true }, ui: "Opportunities > Pipelines > Create new pipeline, cu etapele " + RADAR.pipeline.etape.join(" → ") });
-    else if (etapeLipsa(p).length) console.log(`  ! pipeline-ul există, dar îi lipsesc etapele ${etapeLipsa(p).join(", ")}: le adăugați în interfață (nu le schimb eu, ca să nu mut oportunități)`);
+    for (const dorit of RADAR.pipelineuri) {
+      const p = gasestePipeline(s.pipelineuri, dorit.name);
+      if (!p) pasi.push({ ce: `pipeline-ul „${dorit.name}” (${dorit.etape.join(" → ")})`, metoda: "POST", cale: "/opportunities/pipelines", body: { locationId: LOC, name: dorit.name, stages: dorit.etape.map((name, i) => ({ name, position: i, showInFunnel: true, showInPieChart: true })), showInFunnel: true, showInPieChart: true }, ui: `Opportunities > Pipelines > Create new pipeline „${dorit.name}”, cu etapele ${dorit.etape.join(" → ")}` });
+      else if (etapeLipsa(p, dorit).length) console.log(`  ! pipeline-ul „${dorit.name}” există, dar îi lipsesc etapele ${etapeLipsa(p, dorit).join(", ")}: le adăugați în interfață (nu le schimb eu, ca să nu mut oportunități)`);
+    }
   }
   if (s.calendare && !calendarRadar(s.calendare)) {
     const u = alegeUtilizator(s.utilizatori);
@@ -389,7 +404,7 @@ async function programari() {
       try {
         await ghl("PUT", `/contacts/${e.contactId}`, { body: { customFields: [
           { id: campuri.pagina, field_value: m.pagina.url }, { id: campuri.tip, field_value: tip }, { id: campuri.id, field_value: m.id }] } });
-        await ghl("POST", `/contacts/${e.contactId}/tags`, { body: { tags: [RADAR.tag, ...(RADAR.taguriTip[tip] ? [RADAR.taguriTip[tip]] : [])] } });
+        await ghl("POST", `/contacts/${e.contactId}/tags`, { body: { tags: [RADAR.tag, RADAR.taguriSursa.radar, ...(RADAR.taguriTip[tip] ? [RADAR.taguriTip[tip]] : [])] } });
         rand.completat = true;
       } catch (err) { console.log(`  ✗ ${m.id}: contactul nu s-a completat (${err.message})`); }
     }

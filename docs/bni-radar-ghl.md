@@ -70,9 +70,19 @@ tokenului. `pregateste` fără `--scrie` doar arată ce ar crea. Ce există deja
   `{{contact.radar_pagina}}`);
 - valorile „Radar semnatura” (Romică, BNI Crystal Cluj · Romicat Marketing) și „Radar link 1-2-1”
   (linkul de la `--meet`), de folosit în remindere ca `{{custom_values.radar_semnatura}}`;
-- pipeline-ul „Radar BNI”, cu etapele **1-2-1 programat → 1-2-1 făcut → Ofertă trimisă → Client →
-  Nu acum**. Dacă tokenul n-are voie să creeze pipeline-uri, scriptul spune asta și îl faceți voi, în
-  **Opportunities > Pipelines**, cu aceleași etape;
+- tagurile de sursă `sursa-radar`, `sursa-recomandare`, `sursa-itp`, ca rapoartele să arate ce canal
+  aduce clienți (cei programați din Radar îl primesc singuri, cu `programari --completeaza`);
+- trei pipeline-uri, fiecare cu etapele lui:
+
+  | Pipeline | Cine intră | Etapele |
+  |---|---|---|
+  | **Radar BNI** (rece–mediu) | membrii care se programează din pagina personală | 1-2-1 programat → 1-2-1 făcut → Ofertă trimisă → Client → Nu acum |
+  | **Recomandări** (calde) | recomandări primite în BNI și cunoștințe, adăugate de voi, de mână, când omul e de acord să-l contactați | Recomandare primită → Primul contact → Întâlnire → Ofertă → Client → Nu acum |
+  | **Marketing ITP** (upsell) | stațiile ITP care sunt deja clientele voastre și au fost de acord să le scrieți | Client ITP → Discuție marketing → Ofertă → Client marketing → Nu acum |
+
+  Dacă tokenul n-are voie să creeze pipeline-uri, scriptul spune asta și le faceți voi, în
+  **Opportunities > Pipelines**, cu aceleași nume și etape. Un pipeline care există deja nu-l schimbă:
+  dacă îi lipsesc etape, vi le spune, ca să nu mute oportunități;
 - calendarul „1-2-1 cu Romică”, de tip personal, pe numele celui care semnează (`--utilizator` dacă în
   subcont sunt mai mulți): 20 de minute, 10 minute pauză între întâlniri, preaviz de 12 ore, programări pe
   cel mult 14 zile înainte, luni–vineri 10–17 (orele le potriviți apoi în interfață), mesajul „Mulțumesc!
